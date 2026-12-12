@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Teammate heat map</title>
+<meta name="claude:search" content="Heat map of how many games each player has been on the same team as every other player in the Tuesday football group during 2026. Hover a cell to see the pair; lists show the most and least frequent teammates among regulars. Similar to a co-occurrence matrix.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--h:15,110,86;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px;max-width:1100px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
+#info{min-height:24px;font-weight:600;margin:8px 0}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px}
+table{border-collapse:separate;border-spacing:2px;margin:auto}
+th{font-weight:500;font-size:11px;color:var(--mut);padding:0 4px;white-space:nowrap}
+th.c{writing-mode:vertical-rl;transform:rotate(180deg);height:62px;text-align:left;vertical-align:bottom}
+th.r{text-align:right}
+td{width:30px;height:28px;text-align:center;font-size:11px;border-radius:4px;cursor:default;padding:0}
+td.d{background:transparent;border:1px dashed var(--bd);color:var(--mut)}
+.leg{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px;margin-top:8px}
+.leg i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(var(--h),.06),rgba(var(--h),1))}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:12px 14px}
+.card h2{font-size:15px;margin:0 0 8px}ol{margin:0;padding-left:22px}li{display:flex;justify-content:space-between;padding:2px 0}li span{color:var(--mut)}
+.n{color:var(--mut);font-size:12px;margin-top:6px}
+</style></head><body>
+<h1>Who plays with whom</h1>
+<p class="s">Games on the same team in 2026, 44 matches. Diagonal (dashed) shows each player's games played. Players are ordered by games played.</p>
+<div id="info">Hover or tap a cell</div>
+<div class="wrap"><table id="t"></table></div>
+<div class="leg">fewer<i></i>more games together</div>
+<div class="cols"><div class="card"><h2>Most often teammates</h2><ol id="top"></ol></div>
+<div class="card"><h2>Least often teammates</h2><ol id="low"></ol><div class="n">Regulars only (15+ games). Several pairs have never shared a team, but only among occasional players.</div></div></div>
+<script>
+const D={"players":["Colin","Tony","Carl","Alex W","Joe","Jon G","Matt","Tom W","Jon C","Shrav","Alex P","Mitch","Ste","Aaron","Paul B","Tom H","Duncan","Paul G","Ian","Chris","James","Mark","Kieran","Matt new","Sam"],"games":[43,43,38,37,35,35,35,35,32,26,25,25,23,22,15,15,14,10,6,4,3,2,1,1,1],"mat":[[43,16,2,23,7,18,16,17,19,12,13,10,9,13,11,6,6,6,2,3,2,1,0,0,1],[16,43,21,9,22,11,20,15,1,10,12,19,10,15,6,11,5,6,1,1,1,0,1,1,1],[2,21,38,12,24,13,17,14,13,12,9,12,11,8,2,7,6,2,3,0,0,0,1,1,0],[23,9,12,37,7,15,15,13,21,8,10,8,10,5,7,3,7,5,3,1,1,1,0,0,0],[7,22,24,7,35,11,9,19,8,10,11,12,6,5,4,6,4,3,3,1,0,1,0,1,0],[18,11,13,15,11,35,13,14,16,9,8,4,7,8,10,4,4,2,2,3,3,0,0,0,0],[16,20,17,15,9,13,35,3,13,10,9,8,10,9,3,8,8,2,1,0,0,0,0,1,0],[17,15,14,13,19,14,3,35,9,11,9,12,9,7,4,2,4,4,2,2,1,1,1,0,1],[19,1,13,21,8,16,13,9,32,10,10,3,9,5,4,1,8,3,4,1,1,1,0,0,0],[12,10,12,8,10,9,10,11,10,26,4,6,6,2,3,5,4,3,2,3,1,0,0,0,1],[13,12,9,10,11,8,9,9,10,4,25,4,5,7,3,2,3,1,1,2,1,1,0,0,0],[10,19,12,8,12,4,8,12,3,6,4,25,5,5,2,6,3,1,3,0,0,0,1,0,1],[9,10,11,10,6,7,10,9,9,6,5,5,23,4,5,2,1,2,0,1,0,2,1,0,0],[13,15,8,5,5,8,9,7,5,2,7,5,4,22,4,7,1,3,2,0,1,0,0,0,0],[11,6,2,7,4,10,3,4,4,3,3,2,5,4,15,1,2,2,0,1,1,0,0,0,0],[6,11,7,3,6,4,8,2,1,5,2,6,2,7,1,15,1,3,0,0,0,0,0,1,0],[6,5,6,7,4,4,8,4,8,4,3,3,1,1,2,1,14,1,1,0,0,0,0,0,0],[6,6,2,5,3,2,2,4,3,3,1,1,2,3,2,3,1,10,0,0,0,1,0,0,0],[2,1,3,3,3,2,1,2,4,2,1,3,0,2,0,0,1,0,6,0,0,0,0,0,0],[3,1,0,1,1,3,0,2,1,3,2,0,1,0,1,0,0,0,0,4,1,0,0,0,0],[2,1,0,1,0,3,0,1,1,1,1,0,0,1,1,0,0,0,0,1,3,0,0,0,0],[1,0,0,1,1,0,0,1,1,0,1,0,2,0,0,0,0,1,0,0,0,2,0,0,0],[0,1,1,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0],[0,1,1,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0],[1,1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1]],"top":[[24,"Carl","Joe"],[23,"Colin","Alex W"],[22,"Tony","Joe"],[21,"Alex W","Jon C"],[21,"Tony","Carl"],[20,"Tony","Matt"],[19,"Colin","Jon C"],[19,"Joe","Tom W"],[19,"Tony","Mitch"],[18,"Colin","Jon G"]],"low":[[1,"Jon C","Tom H"],[1,"Paul B","Tom H"],[1,"Tony","Jon C"],[2,"Alex P","Tom H"],[2,"Carl","Paul B"],[2,"Colin","Carl"],[2,"Mitch","Paul B"],[2,"Shrav","Aaron"],[2,"Ste","Tom H"],[2,"Tom W","Tom H"]]};const P=D.players,M=D.mat,n=P.length;
+let max=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!=j&&M[i][j]>max)max=M[i][j];
+const t=document.getElementById('t'),info=document.getElementById('info');
+let h='<tr><th></th>'+P.map(p=>'<th class="c">'+p+'</th>').join('')+'</tr>';
+for(let i=0;i<n;i++){h+='<tr><th class="r">'+P[i]+'</th>';
+for(let j=0;j<n;j++){const v=M[i][j];
+if(i==j)h+='<td class="d" data-i="'+i+'" data-j="'+j+'">'+v+'</td>';
+else{const a=v/max,bg='rgba(var(--h),'+(v?(0.08+0.92*a).toFixed(2):0.04)+')',col=a>.55?'#fff':'inherit';
+h+='<td data-i="'+i+'" data-j="'+j+'" style="background:'+bg+';color:'+col+'">'+(v||'')+'</td>';}}
+h+='</tr>';}
+t.innerHTML=h;
+function show(e){const c=e.target.closest('td');if(!c)return;const i=+c.dataset.i,j=+c.dataset.j;
+info.textContent=i==j?P[i]+': '+M[i][i]+' games played':P[i]+' & '+P[j]+': '+M[i][j]+' game'+(M[i][j]==1?'':'s')+' as teammates (of '+Math.min(M[i][i],M[j][j])+' possible)';}
+t.addEventListener('mouseover',show);t.addEventListener('click',show);
+const li=a=>a.map(x=>'<li>'+x[1]+' &amp; '+x[2]+'<span>'+x[0]+'</span></li>').join('');
+document.getElementById('top').innerHTML=li(D.top);document.getElementById('low').innerHTML=li(D.low);
+</script></body></html>

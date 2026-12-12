@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Most common team combinations</title>
+<meta name="claude:search" content="Ranked lists of the most common groups of three, four and five regular players who were on the same team in the 2026 Tuesday football games, with games together, wins, draws, losses and win percentage. Only players with 15 or more games are included.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--card:#fff;--bar:#1b7f5c;--w:#1b7f5c;--l:#c0504d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--card:#1f1f1d;--bar:#3fb88f;--w:#3fb88f;--l:#e07a77}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--card:#1f1f1d;--bar:#3fb88f;--w:#3fb88f;--l:#e07a77}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px;max-width:900px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{font:inherit;padding:7px 14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;cursor:pointer}
+.tabs button.on{background:var(--bar);color:#fff;border-color:var(--bar)}
+.row{display:grid;grid-template-columns:24px 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--bd);background:var(--card);border-radius:10px;margin-bottom:8px}
+.rk{color:var(--mut);font-size:13px;text-align:right}
+.nm{font-weight:600}
+.rec{color:var(--mut);font-size:13px;text-align:right}
+.rec b{color:var(--fg)}
+.bar{grid-column:2/4;height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bar)}
+.pct.hi{color:var(--w)}.pct.lo{color:var(--l)}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:24px 1fr}.rec{grid-column:2;text-align:left}}
+</style></head><body>
+<h1>Most common team combinations</h1>
+<p class="s">Groups of regulars (the 16 players with 15+ games) who were on the same team most often in 2026. Bars show games together; win % counts outright wins only.</p>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<p class="note">Full six-player lineups almost never repeat: no complete team has played together more than twice, so this looks at the groups inside teams. Groups overlap, so a strong core of five also shows up in the lists of threes and fours. 10 of the 44 results were inferred from the season table, which affects win %.</p>
+<script>
+const D={"3":[{"p":["Carl","Joe","Tony"],"g":15,"w":5,"d":2},{"p":["Alex W","Colin","Jon C"],"g":14,"w":7,"d":2},{"p":["Joe","Mitch","Tony"],"g":11,"w":4,"d":1},{"p":["Carl","Joe","Tom W"],"g":11,"w":3,"d":0},{"p":["Carl","Matt","Tony"],"g":10,"w":6,"d":2},{"p":["Colin","Jon C","Jon G"],"g":10,"w":5,"d":1},{"p":["Joe","Tom W","Tony"],"g":10,"w":1,"d":0},{"p":["Alex W","Colin","Matt"],"g":9,"w":6,"d":1},{"p":["Alex W","Jon C","Matt"],"g":9,"w":6,"d":1},{"p":["Alex W","Colin","Jon G"],"g":9,"w":5,"d":1}],"4":[{"p":["Alex W","Colin","Jon C","Jon G"],"g":7,"w":4,"d":1},{"p":["Carl","Joe","Mitch","Tony"],"g":7,"w":2,"d":1},{"p":["Alex W","Colin","Jon C","Matt"],"g":6,"w":5,"d":0},{"p":["Joe","Mitch","Tom W","Tony"],"g":6,"w":1,"d":0},{"p":["Carl","Joe","Tom W","Tony"],"g":6,"w":0,"d":0},{"p":["Alex W","Colin","Jon G","Matt"],"g":5,"w":4,"d":0},{"p":["Carl","Joe","Matt","Tony"],"g":5,"w":3,"d":1},{"p":["Carl","Matt","Tom H","Tony"],"g":4,"w":4,"d":0},{"p":["Colin","Jon C","Jon G","Matt"],"g":4,"w":4,"d":0},{"p":["Alex P","Alex W","Colin","Jon C"],"g":4,"w":3,"d":0}],"5":[{"p":["Alex W","Colin","Jon C","Jon G","Matt"],"g":3,"w":3,"d":0},{"p":["Aaron","Carl","Joe","Mitch","Tony"],"g":3,"w":1,"d":1},{"p":["Aaron","Alex P","Colin","Tom W","Tony"],"g":3,"w":0,"d":1},{"p":["Carl","Joe","Mitch","Tom W","Tony"],"g":3,"w":0,"d":0},{"p":["Alex P","Alex W","Colin","Jon C","Matt"],"g":2,"w":2,"d":0},{"p":["Alex P","Carl","Joe","Jon G","Tom W"],"g":2,"w":2,"d":0},{"p":["Carl","Joe","Matt","Tom H","Tony"],"g":2,"w":2,"d":0},{"p":["Carl","Jon C","Jon G","Shrav","Ste"],"g":2,"w":2,"d":0},{"p":["Carl","Matt","Shrav","Tom H","Tony"],"g":2,"w":2,"d":0},{"p":["Colin","Mitch","Shrav","Tom W","Tony"],"g":2,"w":2,"d":0}]};let k='3';
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const names={3:'Trios',4:'Quartets',5:'Fives'};
+tabs.innerHTML=Object.keys(names).map(x=>'<button data-k="'+x+'">'+names[x]+'</button>').join('');
+function render(){
+ tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
+ const max=D[k][0].g;
+ list.innerHTML=D[k].map((r,i)=>{const l=r.g-r.w-r.d,pc=Math.round(100*r.w/r.g);
+ const cls=pc>=55?'hi':pc<=40?'lo':'';
+ return '<div class="row"><div class="rk">'+(i+1)+'</div><div class="nm">'+r.p.join(', ')+'</div><div class="rec"><b>'+r.g+'</b> games &middot; '+r.w+'W '+r.d+'D '+l+'L &middot; <b class="pct '+cls+'">'+pc+'%</b></div><div class="bar"><i style="width:'+(100*r.g/max)+'%"></i></div></div>';}).join('');
+}
+tabs.addEventListener('click',e=>{if(e.target.dataset.k){k=e.target.dataset.k;render();}});
+render();
+</script></body></html>

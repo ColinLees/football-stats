@@ -1,0 +1,1202 @@
+{
+    "schema_version": 2,
+    "season": 2026,
+    "matches": [
+        {
+            "team_sheet_date": "2026-01-09",
+            "match_date": "2026-01-13",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Mitch",
+                "Joe",
+                "Shrav",
+                "Ian"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Tom W",
+                "Jon G",
+                "Alex W",
+                "Paul B"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-01-16",
+            "match_date": "2026-01-20",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Shrav",
+                "Tom W",
+                "Sam",
+                "Mitch"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Ian",
+                "Duncan",
+                "Joe",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 15,
+                "colours_score": 13,
+                "raw_text": "15 -13 win whites scraped home.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-01-26",
+            "match_date": "2026-01-27",
+            "whites": [
+                "Tony",
+                "Paul B",
+                "Carl",
+                "Joe",
+                "Jon G",
+                "Alex W"
+            ],
+            "colours": [
+                "Jon C",
+                "Shrav",
+                "Colin",
+                "Mitch",
+                "Tom W",
+                "Duncan"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": "Colours scraped home a stuffy win.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-02-03",
+            "match_date": "2026-02-03",
+            "whites": [
+                "Tony",
+                "Jon G",
+                "Alex P",
+                "James",
+                "Shrav",
+                "Chris"
+            ],
+            "colours": [
+                "Carl",
+                "Tom W",
+                "Duncan",
+                "Mitch",
+                "Alex W",
+                "Matt"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            },
+            "notes": "Teams were 6 v 5 until Matt stepped in to make 6 v 6."
+        },
+        {
+            "team_sheet_date": "2026-02-09",
+            "match_date": "2026-02-10",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Tom W",
+                "Jon G",
+                "Joe",
+                "Duncan"
+            ],
+            "colours": [
+                "Paul B",
+                "Colin",
+                "Mitch",
+                "Alex W",
+                "Ste",
+                "Alex P"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 5,
+                "colours_score": 7,
+                "raw_text": "Good close game  7-5 colours ..thanks for retrieving balls Tom",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-02-16",
+            "match_date": "2026-02-17",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Mitch",
+                "Jon G",
+                "Joe",
+                "Matt"
+            ],
+            "colours": [
+                "Shrav",
+                "Colin",
+                "Tom W",
+                "Alex W",
+                "Ste",
+                "Chris"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 2,
+                "colours_score": 8,
+                "raw_text": "Sorry rubbish teams tonight.  Colours won in a canter 8-2",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-02-20",
+            "match_date": "2026-02-24",
+            "whites": [
+                "Tony",
+                "Joe",
+                "Alex W",
+                "Tom W",
+                "Mitch",
+                "Jon G"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Colin",
+                "Duncan",
+                "Matt",
+                "Shrav"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 6,
+                "colours_score": 10,
+                "raw_text": "Great game until last 5 minutes.  Went from 6 all to 10-6 to the colours.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-02-27",
+            "match_date": "2026-03-03",
+            "whites": [
+                "Tony",
+                "Shrav",
+                "Ste",
+                "Carl",
+                "Alex W",
+                "Matt"
+            ],
+            "colours": [
+                "Paul B",
+                "Chris",
+                "Joe",
+                "Colin",
+                "Jon G",
+                "Tom W"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-03-06",
+            "match_date": "2026-03-10",
+            "whites": [
+                "Tony",
+                "Kieran",
+                "Carl",
+                "Ste",
+                "Tom W",
+                "Mitch"
+            ],
+            "colours": [
+                "Jon C",
+                "Shrav",
+                "Colin",
+                "Jon G",
+                "Alex P",
+                "Chris"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 4,
+                "colours_score": 3,
+                "raw_text": "Closest ever game. Whites scraped a 4-3:win.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-03-13",
+            "match_date": "2026-03-17",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Jon G",
+                "Matt",
+                "Alex W",
+                "Mitch"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Joe",
+                "Shrav",
+                "Tom W",
+                "Ste"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-03-23",
+            "match_date": "2026-03-24",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Joe",
+                "Tom W",
+                "Shrav",
+                "Mitch"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Jon G",
+                "Duncan",
+                "Matt",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 4,
+                "colours_score": 8,
+                "raw_text": "Another nail biter 8-4 to the lucky colours.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-03-30",
+            "match_date": "2026-03-31",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Matt",
+                "Shrav",
+                "Alex P",
+                "Joe"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Ian",
+                "Mitch",
+                "Aaron",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            },
+            "notes": "Revised on the day: Ian replaced Tom W (dropped out); Matt and Mitch swapped sides."
+        },
+        {
+            "team_sheet_date": "2026-04-07",
+            "match_date": "2026-04-07",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Ste",
+                "Aaron",
+                "Matt",
+                "Tom H"
+            ],
+            "colours": [
+                "Ian",
+                "Colin",
+                "Mitch",
+                "Tom W",
+                "Shrav",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 11,
+                "colours_score": 9,
+                "raw_text": "Close game 11 9 to team whites. Claiming late win.",
+                "source": "chat"
+            },
+            "notes": "Revised sides on the day after Joe dropped out and Ian came in."
+        },
+        {
+            "team_sheet_date": "2026-04-13",
+            "match_date": "2026-04-14",
+            "whites": [
+                "Alex P",
+                "Carl",
+                "Tom W",
+                "Mitch",
+                "Joe",
+                "Tom H"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Matt",
+                "Aaron",
+                "Alex W",
+                "Ste"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 8,
+                "colours_score": 6,
+                "raw_text": "So whites won 8-6",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-04-27",
+            "match_date": "2026-04-28",
+            "whites": [
+                "Tony",
+                "Paul B",
+                "Colin",
+                "Jon G",
+                "Aaron",
+                "Matt"
+            ],
+            "colours": [
+                "Jon C",
+                "Ian",
+                "Joe",
+                "Alex W",
+                "Alex P",
+                "Tom W"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-05-05",
+            "match_date": "2026-05-05",
+            "whites": [
+                "Jon C",
+                "Tony",
+                "Mitch",
+                "Duncan",
+                "Matt",
+                "Alex P"
+            ],
+            "colours": [
+                "Colin",
+                "Tom W",
+                "Aaron",
+                "Jon G",
+                "James"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            },
+            "notes": "6 v 5."
+        },
+        {
+            "team_sheet_date": "2026-05-12",
+            "match_date": "2026-05-12",
+            "whites": [
+                "Tony",
+                "Ste",
+                "Joe",
+                "Paul B",
+                "Alex P",
+                "Duncan"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Jon G",
+                "Ian",
+                "Matt",
+                "Aaron"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-06-01",
+            "match_date": "2026-06-02",
+            "whites": [
+                "Tony",
+                "Ste",
+                "Joe",
+                "Tom W",
+                "Matt",
+                "Mitch"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Jon G",
+                "Alex W",
+                "Paul B",
+                "James"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-06-05",
+            "match_date": "2026-06-09",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Tom W",
+                "Joe",
+                "Mitch",
+                "Jon G"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Matt",
+                "Alex W",
+                "Duncan",
+                "Alex P"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 11,
+                "colours_score": 12,
+                "raw_text": "Close 12-11 win to the colours.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-06-15",
+            "match_date": "2026-06-16",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Mitch",
+                "Alex P",
+                "Tom H",
+                "Aaron"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Matt",
+                "Jon G",
+                "Alex W",
+                "Ste"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": "Very close draw good game",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-06-23",
+            "match_date": "2026-06-23",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Mitch",
+                "Tom H",
+                "Joe",
+                "Aaron"
+            ],
+            "colours": [
+                "Alex P",
+                "Colin",
+                "Matt",
+                "Tom W",
+                "Jon G",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 11,
+                "colours_score": 10,
+                "raw_text": "In too good close game 11-10 to the whites",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-06-30",
+            "match_date": "2026-06-30",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Joe",
+                "Matt",
+                "Tom H",
+                "Mitch"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Alex W",
+                "Jon G",
+                "Ste",
+                "Tom W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 12,
+                "colours_score": 8,
+                "raw_text": "12 8 win to the whites.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-07-07",
+            "match_date": "2026-07-07",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Joe",
+                "Ste",
+                "Tom W",
+                "Alex P"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Alex W",
+                "Tom H",
+                "Matt",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 8,
+                "colours_score": 10,
+                "raw_text": "Close game 8 all until 2 late Argentinian type goals. 10 - 8 to the colours",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-07-10",
+            "match_date": "2026-07-14",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Alex W",
+                "Mitch",
+                "Matt",
+                "Ste"
+            ],
+            "colours": [
+                "Shrav",
+                "Colin",
+                "Jon G",
+                "Aaron",
+                "Tom W",
+                "Tom H"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 8,
+                "colours_score": 7,
+                "raw_text": "Another close one 8-7 to the whites..",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-07-21",
+            "match_date": "2026-07-21",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Tom W",
+                "Paul B",
+                "Jon G",
+                "Aaron"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Matt",
+                "Shrav",
+                "Alex P",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": "Colours win table out tomorrow",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-07-26",
+            "match_date": "2026-07-28",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Alex P",
+                "Matt",
+                "Joe",
+                "Aaron"
+            ],
+            "colours": [
+                "Shrav",
+                "Colin",
+                "Paul B",
+                "Tom W",
+                "Ste",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": null,
+                "colours_score": null,
+                "raw_text": null,
+                "source": "inferred"
+            }
+        },
+        {
+            "team_sheet_date": "2026-07-31",
+            "match_date": "2026-08-04",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Tom W",
+                "Alex P",
+                "Aaron",
+                "Paul G"
+            ],
+            "colours": [
+                "Paul B",
+                "Tom H",
+                "Duncan",
+                "Jon G",
+                "Alex W",
+                "Shrav"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": 7,
+                "colours_score": 7,
+                "raw_text": "Close 7-7 draw in a deluge ..",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-08-09",
+            "match_date": "2026-08-11",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Mitch",
+                "Aaron",
+                "Tom H",
+                "Joe"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Jon G",
+                "Alex W",
+                "Tom W",
+                "Ste"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": 7,
+                "colours_score": 7,
+                "raw_text": "Players in next week pls. After a 7-7 draw again last night",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-08-18",
+            "match_date": "2026-08-18",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Tom W",
+                "Mitch",
+                "Shrav",
+                "Joe"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Matt",
+                "Duncan",
+                "Aaron",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 12,
+                "colours_score": 9,
+                "raw_text": "Close 12-9 whites win",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-08-25",
+            "match_date": "2026-08-25",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Tom W",
+                "Mitch",
+                "Joe",
+                "Aaron"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Matt",
+                "Duncan",
+                "Alex W",
+                "Shrav"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 8,
+                "colours_score": 12,
+                "raw_text": "Close game colours stormed ahead last 15 mins to seal 12 -8 victory.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-09-01",
+            "match_date": "2026-09-01",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Matt new",
+                "Joe",
+                "Matt",
+                "Tom H"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Paul G",
+                "Ste",
+                "Paul B",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 11,
+                "colours_score": 8,
+                "raw_text": "11-8 to a rare whites win.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-09-07",
+            "match_date": "2026-09-08",
+            "whites": [
+                "Tony",
+                "Paul B",
+                "Colin",
+                "Mitch",
+                "Paul G",
+                "Alex W"
+            ],
+            "colours": [
+                "Jon C",
+                "Shrav",
+                "Carl",
+                "Ste",
+                "Jon G",
+                "Joe"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 5,
+                "colours_score": 10,
+                "raw_text": "10-5 colours win.  Super sub edged it",
+                "source": "chat"
+            },
+            "notes": "Ste replaced Aaron (who couldn't get there in time) on the day."
+        },
+        {
+            "team_sheet_date": "2026-09-14",
+            "match_date": "2026-09-15",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Shrav",
+                "Paul G",
+                "Tom H",
+                "Matt"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Paul B",
+                "Alex P",
+                "Aaron",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 15,
+                "colours_score": 10,
+                "raw_text": "Whites 15 - 10 win",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-09-21",
+            "match_date": "2026-09-22",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Ste",
+                "Paul B",
+                "Matt",
+                "Aaron"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Joe",
+                "Shrav",
+                "Tom W",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 12,
+                "colours_score": 9,
+                "raw_text": "12 - 9 whites win.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-09-28",
+            "match_date": "2026-09-29",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Alex W",
+                "Alex P",
+                "Aaron",
+                "Tom W"
+            ],
+            "colours": [
+                "Paul B",
+                "Carl",
+                "Joe",
+                "Shrav",
+                "Jon G",
+                "Matt"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 9,
+                "colours_score": 11,
+                "raw_text": "Close game colours pinched it late 11-9.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-10-06",
+            "match_date": "2026-10-06",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Matt",
+                "Ste",
+                "Aaron",
+                "Alex P",
+                "Jon G"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Tom W",
+                "Joe",
+                "Alex W",
+                "Shrav",
+                "Paul G"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": 6,
+                "colours_score": 6,
+                "raw_text": "Strange game ended up 6 all.",
+                "source": "chat"
+            },
+            "notes": "7 a side."
+        },
+        {
+            "team_sheet_date": "2026-10-10",
+            "match_date": "2026-10-13",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Joe",
+                "Tom W",
+                "Alex P",
+                "Aaron"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Ste",
+                "Matt",
+                "Shrav",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 3,
+                "colours_score": 5,
+                "raw_text": "5-3 colours win. Low scoring game.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-10-20",
+            "match_date": "2026-10-20",
+            "whites": [
+                "Tony",
+                "Carl",
+                "Matt",
+                "Alex P",
+                "Joe"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Jon G",
+                "Paul G",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 13,
+                "colours_score": 11,
+                "raw_text": "Whites nicked it 13-11 late on.",
+                "source": "chat"
+            },
+            "notes": "5 a side."
+        },
+        {
+            "team_sheet_date": "2026-10-26",
+            "match_date": "2026-10-27",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Alex W",
+                "Matt",
+                "Duncan"
+            ],
+            "colours": [
+                "Mark",
+                "Ste",
+                "Joe",
+                "Tom W",
+                "Paul G"
+            ],
+            "result": {
+                "winner": "Draw",
+                "whites_score": 9,
+                "colours_score": 9,
+                "raw_text": "Close 9-9 draw last night.",
+                "source": "chat"
+            },
+            "notes": "5 a side. Mark replaced Paul B (dropped out) on colours."
+        },
+        {
+            "team_sheet_date": "2026-11-02",
+            "match_date": "2026-11-03",
+            "whites": [
+                "Tony",
+                "Tom W",
+                "Carl",
+                "Paul G",
+                "Joe",
+                "Duncan"
+            ],
+            "colours": [
+                "Jon C",
+                "Matt",
+                "Colin",
+                "Alex P",
+                "Alex W",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 9,
+                "colours_score": 10,
+                "raw_text": "10-9 to colours.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-11-10",
+            "match_date": "2026-11-10",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Ste",
+                "Matt",
+                "Tom H",
+                "Mitch"
+            ],
+            "colours": [
+                "Alex P",
+                "Carl",
+                "Joe",
+                "Tom W",
+                "Alex W",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 9,
+                "colours_score": 13,
+                "raw_text": "13-9 to colours",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-11-16",
+            "match_date": "2026-11-17",
+            "whites": [
+                "Tony",
+                "Colin",
+                "Tom H",
+                "Aaron",
+                "Paul G",
+                "Alex W"
+            ],
+            "colours": [
+                "Jon C",
+                "Carl",
+                "Joe",
+                "Tom W",
+                "Alex P",
+                "Jon G"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 9,
+                "colours_score": 11,
+                "raw_text": "11-9 win to the colours.",
+                "source": "chat"
+            }
+        },
+        {
+            "team_sheet_date": "2026-12-01",
+            "match_date": "2026-12-01",
+            "whites": [
+                "Tony",
+                "Aaron",
+                "Tom H",
+                "Paul G",
+                "Matt",
+                "Shrav",
+                "Jon G"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Carl",
+                "Joe",
+                "Alex P",
+                "Alex W"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 5,
+                "colours_score": 16,
+                "raw_text": "Total performance by the 6 v the 7 Destroyed 16-5",
+                "source": "chat"
+            },
+            "notes": "6 v 7 (Tom W and Duncan dropped out on the day); Alex W moved to colours and Aaron to whites."
+        },
+        {
+            "team_sheet_date": "2026-12-07",
+            "match_date": "2026-12-08",
+            "whites": [
+                "Shrav",
+                "Carl",
+                "Joe",
+                "Tom H",
+                "Matt",
+                "Tony"
+            ],
+            "colours": [
+                "Jon C",
+                "Colin",
+                "Alex W",
+                "Ste",
+                "Alex P",
+                "Mark"
+            ],
+            "result": {
+                "winner": "Whites",
+                "whites_score": 12,
+                "colours_score": 10,
+                "raw_text": "12-10 to whites...",
+                "source": "chat"
+            },
+            "notes": "Tony and Mark were added on the day, 6 a side."
+        }
+    ]
+}

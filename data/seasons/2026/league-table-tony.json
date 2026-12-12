@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "season": 2026,
+  "description": "Tony Blaikie's published league table as corrected by the owner. A snapshot taken before the 15 Dec 2026 match (44 matches). Two rows (Colin and Alex W) are known to have an arithmetic error: see docs/project-notes.md, section 6.",
+  "rows": [
+    {
+      "name": "Colin",
+      "played": 43,
+      "won": 20,
+      "drawn": 6,
+      "points": 66
+    },
+    {
+      "name": "Matt",
+      "played": 35,
+      "won": 20,
+      "drawn": 5,
+      "points": 65
+    },
+    {
+      "name": "Carl",
+      "played": 38,
+      "won": 19,
+      "drawn": 5,
+      "points": 62
+    },
+    {
+      "name": "Alex W",
+      "played": 37,
+      "won": 16,
+      "drawn": 5,
+      "points": 53
+    },
+    {
+      "name": "Joe",
+      "played": 35,
+      "won": 15,
+      "drawn": 5,
+      "points": 50
+    },
+    {
+      "name": "Jon C",
+      "played": 32,
+      "won": 15,
+      "drawn": 4,
+      "points": 49
+    },
+    {
+      "name": "Tony",
+      "played": 43,
+      "won": 14,
+      "drawn": 7,
+      "points": 49
+    },
+    {
+      "name": "Jon G",
+      "played": 35,
+      "won": 13,
+      "drawn": 5,
+      "points": 44
+    },
+    {
+      "name": "Shrav",
+      "played": 26,
+      "won": 13,
+      "drawn": 4,
+      "points": 43
+    },
+    {
+      "name": "Tom W",
+      "played": 35,
+      "won": 12,
+      "drawn": 5,
+      "points": 41
+    },
+    {
+      "name": "Mitch",
+      "played": 25,
+      "won": 12,
+      "drawn": 3,
+      "points": 39
+    },
+    {
+      "name": "Alex P",
+      "played": 25,
+      "won": 10,
+      "drawn": 5,
+      "points": 35
+    },
+    {
+      "name": "Ste",
+      "played": 23,
+      "won": 8,
+      "drawn": 5,
+      "points": 29
+    },
+    {
+      "name": "Tom H",
+      "played": 15,
+      "won": 8,
+      "drawn": 3,
+      "points": 27
+    },
+    {
+      "name": "Aaron",
+      "played": 22,
+      "won": 5,
+      "drawn": 6,
+      "points": 21
+    },
+    {
+      "name": "Duncan",
+      "played": 14,
+      "won": 6,
+      "drawn": 2,
+      "points": 20
+    },
+    {
+      "name": "Paul B",
+      "played": 15,
+      "won": 5,
+      "drawn": 2,
+      "points": 17
+    },
+    {
+      "name": "Ian",
+      "played": 6,
+      "won": 3,
+      "drawn": 1,
+      "points": 10
+    },
+    {
+      "name": "Chris",
+      "played": 4,
+      "won": 2,
+      "drawn": 0,
+      "points": 6
+    },
+    {
+      "name": "James",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "points": 6
+    },
+    {
+      "name": "Paul G",
+      "played": 10,
+      "won": 1,
+      "drawn": 3,
+      "points": 6
+    },
+    {
+      "name": "Sam",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "points": 3
+    },
+    {
+      "name": "Kieran",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "points": 3
+    },
+    {
+      "name": "Mark",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "points": 1
+    }
+  ]
+}

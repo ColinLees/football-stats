@@ -1,0 +1,65 @@
+# Tuesday football stats
+
+Statistics for the weekly Tuesday football group. Two teams, Whites and Colours, play each week.
+The project turns the match record into one web page with ten tabs: the league table, a title race chart,
+form and streaks, head to head records, a match predictor, a team picker, a teammate heat map,
+team combinations, a form to add a game day, and settings.
+
+## Quick start
+
+You need Python 3. Run these commands from the project folder.
+
+```powershell
+python tools/build_site.py
+```
+
+This writes the site to `dist/`. Open `dist/index.html` in a browser. It works offline.
+
+To build the Excel workbook, install the extra package first:
+
+```powershell
+pip install -r requirements.txt
+python tools/build_workbook.py
+```
+
+## Check the data and run the tests
+
+```powershell
+python tools/validate_data.py
+python -m unittest discover -s tests
+```
+
+The build also runs the data checks. It stops if the data has an error. To add a new player name, run `python tools/add_player.py "Name"` first.
+
+## Where things are
+
+| Folder | Content |
+|---|---|
+| `data/seasons/2026/` | The match data (`matches.json`) and Tony's league table. |
+| `data/players.json` | The list of known players and their aliases. |
+| `tests/` | The automatic tests and a frozen copy of the data. |
+| `src/` | The page templates. The build copies the data into them. Do not edit `dist/`. |
+| `tools/` | The build command and the other tools. |
+| `docs/` | `project-notes.md` (how the project works, decisions, known gaps) and `chat-reading-rules.md`. |
+| `private/` | The chat export and the phone number map. Never commit this folder. |
+| `dist/` | The built site. It is generated, so it is not committed. |
+
+## Add a match
+
+1. Open `dist/index.html` and go to the **Add a game day** tab.
+2. Enter the date, the players on each team, the winner, and the score if you have one.
+3. Press **Export all matches (JSON)** and save the file over `data/seasons/2026/matches.json`.
+4. Run `python tools/build_site.py` again.
+
+Matches that you add in the page are saved only in your browser. Export them to keep them.
+
+## Rules for the data
+
+- A result with `source` set to `inferred` was not posted in the chat. The league table gave it. Pages show these results as inferred.
+- Tony's league table has arithmetic errors for two players (Colin and Alex W). The league table page shows his figures with an asterisk. See `docs/project-notes.md`, section 6.
+- The match predictor has little proven skill. The page says so.
+
+## Privacy
+
+The chat export has phone numbers and personal messages. It must stay in `private/`. Do not publish it.
+Check the notes in `matches.json` for personal details before you publish the data.

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Player league table</title>
+<meta name="claude:search" content="League table for individual players in the 2026 Tuesday football games, ranked by points (3 for a win, 1 for a draw) with games played, wins, draws and losses. A dropdown steps through the table match by match, showing rank changes and points gained each week. Click a column heading to re-sort. Similar to football league standings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--h:15,110,86;--card:#fff;--up:#1b7f5c;--dn:#c0504d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d;--up:#3fb88f;--dn:#e07a77}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d;--up:#3fb88f;--dn:#e07a77}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px;max-width:1100px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+select,.ctl button{font:inherit;padding:7px 10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px}
+.ctl button{cursor:pointer;min-width:38px}.ctl button:disabled{opacity:.4;cursor:default}
+select{flex:1;min-width:200px;max-width:420px}
+#banner{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--mut)}
+#banner b{color:var(--fg);font-size:14px}#banner .t{margin-top:4px}#banner .t.res{color:var(--fg)}
+#info{min-height:24px;font-weight:600;margin:8px 0}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px}
+table{border-collapse:separate;border-spacing:2px;margin:auto;width:100%;max-width:720px}
+th{font-weight:500;font-size:11px;color:var(--mut);padding:6px 4px;white-space:nowrap;cursor:pointer;user-select:none}
+th.n{text-align:left}th.on{color:var(--fg);font-weight:700}
+td{text-align:center;font-size:13px;border-radius:4px;padding:6px 4px;cursor:default}
+td.p{text-align:left;font-weight:600;font-size:14px;white-space:nowrap}
+td.r{color:var(--mut);width:28px}td.c{font-size:11px;white-space:nowrap}
+td.pts{font-weight:700}
+tr.pl td.p{box-shadow:inset 3px 0 0 rgb(var(--h))}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mut)}
+.leg{color:var(--mut);font-size:12px;margin-top:8px}
+:root{--pw:#3b6fb6;--pc:#c98a1b}
+@media (prefers-color-scheme:dark){:root{--pw:#6f9fe0;--pc:#e0b04a}}
+#pred{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:12px;margin-top:12px}
+#pred h2{font-size:15px;margin:0 0 6px}
+#pred .pb{display:flex;height:18px;border-radius:5px;overflow:hidden;gap:2px;margin:8px 0}
+#pred .pb span{display:block;min-width:2px}
+#pred .pl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+#pred .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#pred .ok{color:var(--up);font-weight:700}#pred .bad{color:var(--dn);font-weight:700}
+#pred p{margin:6px 0}
+#pred table{border-collapse:collapse;width:100%;margin-top:6px;font-size:12px}
+#pred th,#pred td{padding:4px 6px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
+#pred th{color:var(--mut);font-weight:500}
+#pred tr.cur td{font-weight:700;background:rgba(var(--h),.12)}
+#pred summary{cursor:pointer;margin-top:8px}
+</style></head><body>
+<h1>Player league table</h1>
+<p class="s">3 points for a win, 1 for a draw, 0 for a loss. Pick a match to see the table as it stood after it. Ranked by points, then wins, then fewest games played. Click a heading to re-sort.</p>
+<div class="ctl"><button id="prev" title="Previous match">&#9664;</button><select id="sel"></select><button id="next" title="Next match">&#9654;</button></div>
+<div id="banner"></div>
+<div id="info">Hover or tap a row</div>
+<div class="wrap"><table id="t"></table></div>
+<div id="pred" hidden></div>
+<div class="leg">Change arrows compare each player's rank with the previous match. A green bar marks players who played in the selected match. 10 of the 44 results had no result in the chat and were inferred from the season table (marked "inferred"). * From match 44 (8 Dec) onward, Colin and Alex W include the figures from Tony's published table: one more win and one fewer draw each (after match 44: Colin 20 wins, 6 draws, 66 points; Alex W 16 wins, 5 draws, 53 points). Tony's table has an arithmetic error: it counts one draw as a win for each of them. The match data from the chat gives Colin 19 wins, 7 draws, 64 points and Alex W 15 wins, 6 draws, 51 points. Earlier matches use the chat data.</div>
+<script>
+const M=[["2026-01-13","W",null,null,1,["Tony","Carl","Mitch","Joe","Shrav","Ian"],["Jon C","Colin","Tom W","Jon G","Alex W","Paul B"]],["2026-01-20","W",15,13,0,["Tony","Colin","Shrav","Tom W","Sam","Mitch"],["Jon C","Carl","Ian","Duncan","Joe","Jon G"]],["2026-01-27","C",null,null,0,["Tony","Paul B","Carl","Joe","Jon G","Alex W"],["Jon C","Shrav","Colin","Mitch","Tom W","Duncan"]],["2026-02-03","C",null,null,1,["Tony","Jon G","Alex P","James","Shrav","Chris"],["Carl","Tom W","Duncan","Mitch","Alex W","Matt"]],["2026-02-10","C",5,7,0,["Tony","Carl","Tom W","Jon G","Joe","Duncan"],["Paul B","Colin","Mitch","Alex W","Ste","Alex P"]],["2026-02-17","C",2,8,0,["Tony","Carl","Mitch","Jon G","Joe","Matt"],["Shrav","Colin","Tom W","Alex W","Ste","Chris"]],["2026-02-24","C",6,10,0,["Tony","Joe","Alex W","Tom W","Mitch","Jon G"],["Jon C","Carl","Colin","Duncan","Matt","Shrav"]],["2026-03-03","C",null,null,1,["Tony","Shrav","Ste","Carl","Alex W","Matt"],["Paul B","Chris","Joe","Colin","Jon G","Tom W"]],["2026-03-10","W",4,3,0,["Tony","Kieran","Carl","Ste","Tom W","Mitch"],["Jon C","Shrav","Colin","Jon G","Alex P","Chris"]],["2026-03-17","W",null,null,1,["Tony","Colin","Jon G","Matt","Alex W","Mitch"],["Jon C","Carl","Joe","Shrav","Tom W","Ste"]],["2026-03-24","C",4,8,0,["Tony","Carl","Joe","Tom W","Shrav","Mitch"],["Jon C","Colin","Jon G","Duncan","Matt","Alex W"]],["2026-03-31","D",null,null,1,["Tony","Colin","Matt","Shrav","Alex P","Joe"],["Jon C","Carl","Ian","Mitch","Aaron","Alex W"]],["2026-04-07","W",11,9,0,["Tony","Carl","Ste","Aaron","Matt","Tom H"],["Ian","Colin","Mitch","Tom W","Shrav","Alex W"]],["2026-04-14","W",8,6,0,["Alex P","Carl","Tom W","Mitch","Joe","Tom H"],["Jon C","Colin","Matt","Aaron","Alex W","Ste"]],["2026-04-28","C",null,null,1,["Tony","Paul B","Colin","Jon G","Aaron","Matt"],["Jon C","Ian","Joe","Alex W","Alex P","Tom W"]],["2026-05-05","C",null,null,1,["Jon C","Tony","Mitch","Duncan","Matt","Alex P"],["Colin","Tom W","Aaron","Jon G","James"]],["2026-05-12","C",null,null,1,["Tony","Ste","Joe","Paul B","Alex P","Duncan"],["Jon C","Colin","Jon G","Ian","Matt","Aaron"]],["2026-06-02","C",null,null,1,["Tony","Ste","Joe","Tom W","Matt","Mitch"],["Jon C","Colin","Jon G","Alex W","Paul B","James"]],["2026-06-09","C",11,12,0,["Tony","Carl","Tom W","Joe","Mitch","Jon G"],["Jon C","Colin","Matt","Alex W","Duncan","Alex P"]],["2026-06-16","D",null,null,0,["Tony","Colin","Mitch","Alex P","Tom H","Aaron"],["Jon C","Carl","Matt","Jon G","Alex W","Ste"]],["2026-06-23","W",11,10,0,["Tony","Carl","Mitch","Tom H","Joe","Aaron"],["Alex P","Colin","Matt","Tom W","Jon G","Alex W"]],["2026-06-30","W",12,8,0,["Tony","Colin","Joe","Matt","Tom H","Mitch"],["Jon C","Carl","Alex W","Jon G","Ste","Tom W"]],["2026-07-07","C",8,10,0,["Tony","Carl","Joe","Ste","Tom W","Alex P"],["Jon C","Colin","Alex W","Tom H","Matt","Jon G"]],["2026-07-14","W",8,7,0,["Tony","Carl","Alex W","Mitch","Matt","Ste"],["Shrav","Colin","Jon G","Aaron","Tom W","Tom H"]],["2026-07-21","C",null,null,0,["Tony","Colin","Tom W","Paul B","Jon G","Aaron"],["Jon C","Carl","Matt","Shrav","Alex P","Alex W"]],["2026-07-28","D",null,null,1,["Tony","Carl","Alex P","Matt","Joe","Aaron"],["Shrav","Colin","Paul B","Tom W","Ste","Jon G"]],["2026-08-04","D",7,7,0,["Tony","Colin","Tom W","Alex P","Aaron","Paul G"],["Paul B","Tom H","Duncan","Jon G","Alex W","Shrav"]],["2026-08-11","D",7,7,0,["Tony","Carl","Mitch","Aaron","Tom H","Joe"],["Jon C","Colin","Jon G","Alex W","Tom W","Ste"]],["2026-08-18","W",12,9,0,["Tony","Colin","Tom W","Mitch","Shrav","Joe"],["Jon C","Carl","Matt","Duncan","Aaron","Alex W"]],["2026-08-25","C",8,12,0,["Tony","Carl","Tom W","Mitch","Joe","Aaron"],["Jon C","Colin","Matt","Duncan","Alex W","Shrav"]],["2026-09-01","W",11,8,0,["Tony","Carl","Matt new","Joe","Matt","Tom H"],["Jon C","Colin","Paul G","Ste","Paul B","Alex W"]],["2026-09-08","C",5,10,0,["Tony","Paul B","Colin","Mitch","Paul G","Alex W"],["Jon C","Shrav","Carl","Ste","Jon G","Joe"]],["2026-09-15","W",15,10,0,["Tony","Carl","Shrav","Paul G","Tom H","Matt"],["Jon C","Colin","Paul B","Alex P","Aaron","Jon G"]],["2026-09-22","W",12,9,0,["Tony","Colin","Ste","Paul B","Matt","Aaron"],["Jon C","Carl","Joe","Shrav","Tom W","Alex W"]],["2026-09-29","C",9,11,0,["Tony","Colin","Alex W","Alex P","Aaron","Tom W"],["Paul B","Carl","Joe","Shrav","Jon G","Matt"]],["2026-10-06","D",6,6,0,["Tony","Carl","Matt","Ste","Aaron","Alex P","Jon G"],["Jon C","Colin","Tom W","Joe","Alex W","Shrav","Paul G"]],["2026-10-13","C",3,5,0,["Tony","Colin","Joe","Tom W","Alex P","Aaron"],["Jon C","Carl","Ste","Matt","Shrav","Jon G"]],["2026-10-20","W",13,11,0,["Tony","Carl","Matt","Alex P","Joe"],["Jon C","Colin","Jon G","Paul G","Alex W"]],["2026-10-27","D",9,9,0,["Tony","Colin","Alex W","Matt","Duncan"],["Mark","Ste","Joe","Tom W","Paul G"]],["2026-11-03","C",9,10,0,["Tony","Tom W","Carl","Paul G","Joe","Duncan"],["Jon C","Matt","Colin","Alex P","Alex W","Jon G"]],["2026-11-10","C",9,13,0,["Tony","Colin","Ste","Matt","Tom H","Mitch"],["Alex P","Carl","Joe","Tom W","Alex W","Jon G"]],["2026-11-17","C",9,11,0,["Tony","Colin","Tom H","Aaron","Paul G","Alex W"],["Jon C","Carl","Joe","Tom W","Alex P","Jon G"]],["2026-12-01","C",5,16,0,["Tony","Aaron","Tom H","Paul G","Matt","Shrav","Jon G"],["Jon C","Colin","Carl","Joe","Alex P","Alex W"]],["2026-12-08","W",12,10,0,["Shrav","Carl","Joe","Tom H","Matt","Tony"],["Jon C","Colin","Alex W","Ste","Alex P","Mark"]]];
+const t=document.getElementById('t'),info=document.getElementById('info'),sel=document.getElementById('sel'),banner=document.getElementById('banner');
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+const fd=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const res=m=>m[1]==='D'?'Draw':(m[1]==='W'?'Whites':'Colours')+' won';
+const sc=m=>m[2]!=null?' '+Math.max(m[2],m[3])+'-'+Math.min(m[2],m[3]):'';
+sel.innerHTML=M.map((m,i)=>'<option value="'+i+'">Match '+(i+1)+' &middot; '+fd(m[0])+'</option>').join('');
+const ADJ=43,TT={'Colin':[1,-1],'Alex W':[1,-1]};
+function stand(k){
+ const S={};
+ for(let i=0;i<=k;i++){const m=M[i];
+  [['W',m[5]],['C',m[6]]].forEach(([side,ps])=>ps.forEach(p=>{
+   const s=S[p]||(S[p]={name:p,P:0,W:0,D:0,L:0,Pts:0});s.P++;
+   if(m[1]==='D'){s.D++;s.Pts++}else if(m[1]===side){s.W++;s.Pts+=3}else s.L++;}));}
+ if(k>=ADJ)for(const n in TT){const s=S[n];if(s){s.W+=TT[n][0];s.D+=TT[n][1];s.Pts=3*s.W+s.D;s.L=s.P-s.W-s.D;s.adj=true;}}
+ const a=Object.values(S).sort((x,y)=>y.Pts-x.Pts||y.W-x.W||x.P-y.P||x.name.localeCompare(y.name));
+ a.forEach((s,i)=>s.rank=i+1);return a;
+}
+let sk='rank',asc=true,cur=M.length-1,rows=[];
+const H=[['rank','#','Rank'],[null,'±','Rank change since the previous match'],['name','Player','Player'],['P','P','Played'],['W','W','Won'],['D','D','Drawn'],['L','L','Lost'],['Pts','Pts','Points']];
+let PR=null;
+function build(){
+ const a=stand(cur),pm=cur>0?stand(cur-1):null,m=M[cur];
+ const pr={};if(pm)pm.forEach(s=>pr[s.name]=s.rank);
+ const side={};m[5].forEach(p=>side[p]='W');m[6].forEach(p=>side[p]='C');
+ a.forEach(s=>{s.pl=side[s.name]||null;s.dp=s.pl?(m[1]==='D'?1:(m[1]===s.pl?3:0)):null;
+  s.chg=!pm?null:(pr[s.name]==null?'new':pr[s.name]-s.rank);});
+ rows=a;
+ const w=m[5].slice().sort().join(', '),c=m[6].slice().sort().join(', ');
+ banner.innerHTML='<b>Match '+(cur+1)+' &middot; '+fd(m[0])+' 2026</b>'+
+  '<div class="t res">'+res(m)+sc(m)+(m[4]?' <span class="mu">(inferred)</span>':'')+'</div>'+
+  '<div class="t"><span>Whites: '+w+'</span><br><span>Colours: '+c+'</span></div>';
+ prev.disabled=cur==0;next.disabled=cur==M.length-1;sel.value=cur;
+ render();renderPred();
+}
+function render(){
+ const maxp=Math.max(...rows.map(r=>r.Pts));
+ const v=r=>sk==='name'?r.name:(sk==='dp'?(r.dp==null?-1:r.dp):r[sk]);
+ const list=rows.slice().sort((x,y)=>{let c=sk==='name'?x.name.localeCompare(y.name):v(x)-v(y);if(!asc)c=-c;return c||x.rank-y.rank;});
+ let h='<tr>'+H.map((x,i)=>'<th title="'+x[2]+'" class="'+(i==2?'n ':'')+(x[0]===sk?'on':'')+'" data-k="'+x[0]+'">'+x[1]+(x[0]===sk?(asc?' ▲':' ▼'):'')+'</th>').join('')+'</tr>';
+ list.forEach(r=>{
+  const a=r.Pts/maxp,bg='rgba(var(--h),'+(0.06+0.94*a).toFixed(2)+')',col=a>.55?'#fff':'inherit';
+  let ch='';if(r.chg==='new')ch='<span class="mu">new</span>';else if(r.chg>0)ch='<span class="up">▲'+r.chg+'</span>';else if(r.chg<0)ch='<span class="dn">▼'+(-r.chg)+'</span>';else if(r.chg===0)ch='<span class="mu">–</span>';
+  h+='<tr data-n="'+r.name+'" class="'+(r.pl?'pl':'')+'"><td class="r">'+r.rank+'</td><td class="c">'+ch+'</td><td class="p">'+r.name+(r.adj?'*':'')+'</td><td>'+r.P+'</td><td>'+r.W+(r.adj?'*':'')+'</td><td>'+r.D+(r.adj?'*':'')+'</td><td>'+r.L+'</td><td class="pts" style="background:'+bg+';color:'+col+'">'+r.Pts+(r.adj?'*':'')+'</td></tr>';});
+ t.innerHTML=h;
+}
+t.addEventListener('click',e=>{const th=e.target.closest('th');if(th&&th.dataset.k!=='null'){const k=th.dataset.k;if(k===sk)asc=!asc;else{sk=k;asc=(k==='rank'||k==='name'||k==='L');}render();}});
+function show(e){const tr=e.target.closest('tr[data-n]');if(!tr)return;const r=rows.find(x=>x.name===tr.dataset.n);
+ info.textContent=(r.adj?'* Tony\'s table figures. ':'')+r.name+': '+r.P+' played, '+r.W+' won ('+Math.round(100*r.W/r.P)+'%), '+r.D+' drawn, '+r.L+' lost, '+r.Pts+' pts ('+(r.Pts/r.P).toFixed(2)+' per game)';}
+t.addEventListener('mouseover',show);t.addEventListener('click',show);
+sel.addEventListener('change',()=>{cur=+sel.value;build();});
+prev.addEventListener('click',()=>{if(cur>0){cur--;build();}});
+next.addEventListener('click',()=>{if(cur<M.length-1){cur++;build();}});
+function renderPred(){
+ const box=document.getElementById('pred');
+ if(!PR){box.hidden=true;return}
+ box.hidden=false;
+ const m=M[cur],p=PR[cur],nm=x=>x[1]==='D'?'Draw':(x[1]==='W'?'Whites':'Colours')+' won';
+ let h='<h2>Predicted outcome for match '+(cur+1)+'</h2>';
+ if(!p)h+='<p class="mu">There is no prediction for this match. The model needs at least 10 earlier matches.</p>';
+ else{
+  const W=Math.round(100*p.w),C=Math.round(100*p.c),D=100-W-C,pick=p.w>=p.c?'Whites':'Colours',close=Math.abs(W-C)<5;
+  h+='<div class="pb" aria-hidden="true"><span style="flex:'+W+';background:var(--pw)"></span><span style="flex:'+D+';background:var(--mut)"></span><span style="flex:'+C+';background:var(--pc)"></span></div>'+
+   '<div class="pl"><span><span class="dot" style="background:var(--pw)"></span>Whites win '+W+'%</span><span><span class="dot" style="background:var(--mut)"></span>Draw '+D+'%</span><span><span class="dot" style="background:var(--pc)"></span>Colours win '+C+'%</span></div>'+
+   '<p>Model pick: <b>'+pick+'</b> ('+Math.max(W,C)+'%)'+(close?' <span class="mu">(too close to call)</span>':'')+'. Actual: <b>'+nm(m)+'</b>'+(m[4]?' <span class="mu">(inferred)</span>':'')+'. '+
+   (m[1]==='D'?'<span class="mu">A draw, so the pick was not tested.</span>':((m[1]==='W')===(p.w>=p.c)?'<span class="ok">Pick was right</span>':'<span class="bad">Pick was wrong</span>'))+'</p>';
+ }
+ let dec=0,hit=0,hc=0,n=0,rows='';
+ PR.forEach((q,i)=>{if(!q)return;n++;const x=M[i];if(x[1]!=='D'){dec++;if((x[1]==='W')===(q.w>=q.c))hit++;if(x[1]==='C')hc++}
+  const W=Math.round(100*q.w),C=Math.round(100*q.c),pk=q.w>=q.c?'Whites':'Colours',ok=x[1]==='D'?'<span class="mu">draw</span>':((x[1]==='W')===(q.w>=q.c)?'<span class="ok">right</span>':'<span class="bad">wrong</span>');
+  rows+='<tr class="'+(i===cur?'cur':'')+'"><td>'+(i+1)+'</td><td>'+fd(x[0])+'</td><td>'+W+'%</td><td>'+(100-W-C)+'%</td><td>'+C+'%</td><td>'+pk+'</td><td>'+nm(x)+(x[4]?'*':'')+'</td><td>'+ok+'</td></tr>';});
+ if(n)h+='<p class="mu">Over the '+n+' matches with a prediction, the model picked the winner in '+hit+' of '+dec+' decisive matches ('+Math.round(100*hit/dec)+'%). Always picking Colours would have been right '+hc+' times ('+Math.round(100*hc/dec)+'%).</p>'+
+  '<details><summary>All predictions</summary><table><tr><th>#</th><th>Date</th><th>Whites</th><th>Draw</th><th>Colours</th><th>Pick</th><th>Actual</th><th>Pick</th></tr>'+rows+'</table></details>'+
+  '<p class="mu" style="font-size:12px">Each prediction uses only the matches before it and the teams that played. It uses the same ratings as the Match predictor tab. The model has little proven skill. * Result inferred.</p>';
+ box.innerHTML=h;
+}
+window.addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.type!=='preds')return;PR=e.data.preds;renderPred();});
+build();
+if(parent!==window)parent.postMessage({type:'ready'},'*');
+</script></body></html>
