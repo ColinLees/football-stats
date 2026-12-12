@@ -1,0 +1,128 @@
+"""Tests for tools/serve_local.py. They run the server on a copy of the project, with a local git remote."""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(*cmd, cwd):
+    return subprocess.run(cmd, cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+@unittest.skipUnless(shutil.which('git'), 'git is not installed')
+class ServeLocalTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.work = cls.tmp / 'work'
+        cls.remote = cls.tmp / 'remote.git'
+        for folder in ('data', 'tools', 'src'):
+            shutil.copytree(ROOT / folder, cls.work / folder, ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copy(ROOT / '.gitignore', cls.work / '.gitignore')
+        run('git', 'init', '-q', '-b', 'main', cls.work.as_posix(), cwd=cls.tmp)
+        for k, v in (('user.name', 'Test'), ('user.email', 'test@example.com')):
+            run('git', 'config', k, v, cwd=cls.work)
+        run('git', 'add', '-A', cwd=cls.work)
+        run('git', 'commit', '-q', '-m', 'start', cwd=cls.work)
+        run('git', 'init', '-q', '--bare', cls.remote.as_posix(), cwd=cls.tmp)
+        run('git', 'remote', 'add', 'origin', cls.remote.as_posix(), cwd=cls.work)
+        run('git', 'push', '-q', 'origin', 'main', cwd=cls.work)
+        cls.proc = subprocess.Popen([sys.executable, '-u', str(cls.work / 'tools' / 'serve_local.py'),
+                                     '--port', '0', '--no-open'], cwd=cls.tmp,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in cls.proc.stdout:
+            if line.startswith('Running at'):
+                cls.url = line.split()[2].rstrip('/')
+                break
+        else:
+            raise RuntimeError('server did not start')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.proc.terminate()
+        cls.proc.wait(timeout=10)
+        cls.proc.stdout.close()
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def call(self, path, body=None, origin=True):
+        headers = {'Content-Type': 'application/json'}
+        if origin:
+            headers['Origin'] = self.url
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(self.url + path, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            try:
+                return e.code, json.loads(e.read())
+            finally:
+                e.close()
+
+    def current(self):
+        return json.loads((self.work / 'data/seasons/2026/matches.json').read_text(encoding='utf-8'))['matches']
+
+    def new_match(self, date, **kw):
+        m = {'team_sheet_date': date, 'match_date': date, 'whites': ['Tony', 'Matt'], 'colours': ['Colin', 'Carl'],
+             'result': {'winner': 'Whites', 'whites_score': 5, 'colours_score': 3, 'raw_text': None, 'inferred': False},
+             'notes': 'Added in the app.'}
+        m.update(kw)
+        return m
+
+    def test_1_status_and_page(self):
+        code, st = self.call('/api/status')
+        self.assertEqual((code, st['ok'], st['matches'], st['branch']), (200, True, 44, 'main'))
+        with urllib.request.urlopen(self.url + '/') as r:
+            self.assertIn(b'Tuesday football stats', r.read())
+
+    def test_2_rejects_foreign_origin_and_bad_data(self):
+        old = self.current()
+        self.assertEqual(self.call('/api/save', {'matches': old}, origin=False)[0], 403)
+        unknown = self.new_match('2026-12-15', whites=['Tony', 'Nobody Known'])
+        code, res = self.call('/api/save', {'matches': old + [unknown]})
+        self.assertEqual(code, 422)
+        self.assertIn('Nobody Known', ' '.join(res['details']))
+        self.assertEqual(len(self.current()), 44)
+        changed = json.loads(json.dumps(old))
+        changed[0]['result']['winner'] = 'Colours'
+        self.assertEqual(self.call('/api/save', {'matches': changed + [self.new_match('2026-12-15')]})[0], 409)
+        self.assertEqual(self.call('/api/save', {'matches': old})[0], 400)
+
+    def test_3_save_then_publish(self):
+        old = self.current()
+        code, res = self.call('/api/save', {'matches': old + [self.new_match('2026-12-15')], 'publish': False})
+        self.assertEqual(code, 200, res)
+        self.assertTrue(res['committed'] and not res['pushed'])
+        saved = self.current()
+        self.assertEqual(len(saved), 45)
+        self.assertEqual(saved[44]['result']['source'], 'manual')
+        self.assertNotIn('inferred', saved[44]['result'])
+        self.assertEqual(run('git', 'log', '-1', '--format=%s', cwd=self.work).strip(), 'Add match: 2026-12-15')
+        self.assertEqual(run('git', 'status', '--porcelain', cwd=self.work).strip(), '')
+        code, res = self.call('/api/save', {'matches': saved + [self.new_match('2026-12-22')], 'publish': True})
+        self.assertEqual(code, 200, res)
+        self.assertTrue(res['pushed'])
+        self.assertEqual(run('git', 'rev-parse', 'main', cwd=self.work), run('git', 'rev-parse', 'main', cwd=self.remote))
+        with urllib.request.urlopen(self.url + '/league-table.html') as r:
+            self.assertIn(b'2026-12-22', r.read())
+
+    def test_4_refuses_when_file_has_uncommitted_changes(self):
+        path = self.work / 'data/seasons/2026/matches.json'
+        text = path.read_text(encoding='utf-8')
+        path.write_text(text + '\n', encoding='utf-8')
+        try:
+            code, res = self.call('/api/save', {'matches': self.current() + [self.new_match('2026-12-29')]})
+            self.assertEqual(code, 409, res)
+        finally:
+            run('git', 'checkout', '--', 'data', cwd=self.work)
+
+
+if __name__ == '__main__':
+    unittest.main()

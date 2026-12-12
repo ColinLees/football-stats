@@ -59,12 +59,18 @@ The site shows first names of the players. Ask the group before you publish.
 
 ## Add a match
 
-1. Open `dist/index.html` and go to the **Add a game day** tab.
-2. Enter the date, the players on each team, the winner, and the score if you have one.
-3. Press **Export all matches (JSON)** and save the file over `data/seasons/2026/matches.json`.
-4. Run `python tools/build_site.py` again.
+Use the local server. It saves the match into the project for you.
 
-Matches that you add in the page are saved only in your browser. Export them to keep them.
+1. Run `python tools/serve_local.py`. It opens the app in your browser.
+2. Go to the **Add a game day** tab. Enter the date, the players on each team, the winner, and the score if you have one.
+3. Press **Save to project** to write `matches.json`, rebuild and make a git commit. Press **Save and publish** to do the same and also push to GitHub. The workflow then updates the public site.
+4. Press Ctrl+C in the terminal to stop the server.
+
+The server checks the data first and stops on an error. It only adds matches after the last one. It does not change old matches. It refuses to save if `matches.json` has uncommitted changes, or if the branch is not `main`.
+
+A new player must be in `data/players.json` first. Run `python tools/add_player.py "Name"`, then commit that file.
+
+Without the server, press **Export all matches (JSON)** and save the file over `data/seasons/2026/matches.json`. Matches that you add in the page are kept only in your browser until you save them.
 
 ## Rules for the data
 

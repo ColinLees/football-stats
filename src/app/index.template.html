@@ -195,7 +195,9 @@ table.hg td.n{cursor:default;color:var(--mut)}
 </form>
 <div class="card"><h2>Matches you added</h2><div id="added"></div>
 <div class="row" style="margin-top:10px"><button type="button" id="exp">Export all matches (JSON)</button><button type="button" id="clr">Remove all added matches</button></div>
-<p class="s" style="margin:10px 0 0;font-size:13px">To keep the matches in the project, save the export over <code>data/seasons/2026/matches.json</code>, then run <code>python tools/build_site.py</code> from the project folder.</p></div>
+<div class="row" id="srv" style="margin-top:10px" hidden><button type="button" id="sv">Save to project</button><button type="button" id="sp">Save and publish</button></div>
+<p class="s" id="srvnote" style="margin:8px 0 0;font-size:13px" hidden>Connected to the local server. "Save to project" writes <code>matches.json</code>, rebuilds and makes a git commit. "Save and publish" also pushes to GitHub.</p>
+<p class="s" style="margin:10px 0 0;font-size:13px">To keep the matches without the local server, save the export over <code>data/seasons/2026/matches.json</code>, then run <code>python tools/build_site.py</code> from the project folder.</p></div>
 </div></section>
 <script>
 const META=@@META@@;
@@ -411,6 +413,28 @@ $('exp').addEventListener('click',()=>{
  const out={schema_version:META.schema_version,season:META.season,matches:merged().map(m=>{const r=Object.assign({},m.result);delete r.inferred;return Object.assign({},m,{result:r})})};
  const blob=new Blob([JSON.stringify(out,null,4)+'\n'],{type:'application/json'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='matches.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+
+// ---- Local server (tools/serve_local.py): save to the project
+(function(){
+ const sm=sessionStorage.getItem('tfMsg');if(sm){sessionStorage.removeItem('tfMsg');setTimeout(()=>say(sm,'ok'),0)}
+ if(!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)||location.protocol!=='http:')return;
+ fetch('/api/status').then(r=>r.json()).then(st=>{if(!st.ok)return;
+  $('srv').hidden=false;$('srvnote').hidden=false;if(!st.can_publish){$('sp').disabled=true;$('sp').title='This project has no GitHub remote.'}
+ }).catch(()=>{});
+ function go(pub){
+  if(!added.length)return say('Add a match first. There is nothing to save.','err');
+  const dates=added.map(m=>fmtD(m.match_date)).join(', ');
+  if(!confirm((pub?'Save and push to GitHub: ':'Save to the project: ')+added.length+' match(es) on '+dates+'.'+(pub?'\n\nThis updates the public site.':'')))return;
+  const out=merged().map(m=>{const r=Object.assign({},m.result);delete r.inferred;return Object.assign({},m,{result:r})});
+  $('sv').disabled=$('sp').disabled=true;say('Saving...','');
+  fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({matches:out,publish:pub})})
+   .then(r=>r.json()).then(res=>{
+    if(res.ok){added=[];save();sessionStorage.setItem('tfMsg',res.message+(res.details?' '+res.details.join(' '):''));location.reload()}
+    else{say(res.message+(res.details&&res.details.length?' '+res.details.join(' '):''),'err');$('sv').disabled=$('sp').disabled=false}})
+   .catch(()=>{say('The local server did not answer. Is tools/serve_local.py still running?','err');$('sv').disabled=$('sp').disabled=false});
+ }
+ $('sv').addEventListener('click',()=>go(false));$('sp').addEventListener('click',()=>go(true));
+})();
 
 $('mf').addEventListener('submit',e=>{
  e.preventDefault();

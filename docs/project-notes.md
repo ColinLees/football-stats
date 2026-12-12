@@ -122,6 +122,7 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 |---|---|
 | `tools/build_site.py` | Builds `dist/`: the combined page `index.html` and the three single pages. It reads `data/seasons/2026/matches.json` and the templates in `src/`. It also updates the match counts in the page text. It never changes the templates or the data. Use `--data` to build from a different match file. |
 | `tools/validate_data.py` | Checks the match data and `players.json`. The build runs the same checks and stops on an error. Run it alone with `python tools/validate_data.py`. |
+| `tools/serve_local.py` | Runs the app on `127.0.0.1` only. The Add tab gets Save buttons. The server adds new matches to `matches.json`, rebuilds, commits, and pushes if asked. It rejects a request that did not come from its own page. Tests: `tests/test_serve_local.py`, on a copy of the project with a local git remote. |
 | `tools/add_player.py` | Adds a name to `data/players.json`. It refuses a name or alias that is already in use. |
 | `tests/` | Run `python -m unittest discover -s tests`. The tests cover the data, the build, and the JavaScript calculations (Node is needed for those). `tests/fixtures/matches-2026-44.json` is a frozen copy of the data for 44 matches. |
 | `tools/infer_missing_results.py` | The inference in section 6. It reads the before-inference file and the league table. It writes `inputs/matches-reinferred.json` and never changes `matches.json`. It reproduces `matches.json` exactly (checked on 12 Dec). |
