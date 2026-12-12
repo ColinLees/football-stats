@@ -31,6 +31,19 @@ python -m unittest discover -s tests
 
 The build also runs the data checks. It stops if the data has an error. To add a new player name, run `python tools/add_player.py "Name"` first.
 
+## Publish on GitHub Pages
+
+The workflow `.github/workflows/pages.yml` checks the data, runs the tests, builds the site and publishes it. It runs on each push to `main`. Only the league table and the heat map are published. The combined page holds all match data, so it stays local.
+
+Set up once:
+
+1. Create a new GitHub repository. Choose a personal account, not a company account. Pages sites are public, even from a private repository, on most plans.
+2. Run `git remote add origin <repository URL>` and `git push -u origin main`.
+3. In the repository, open Settings, then Pages. Set Source to "GitHub Actions".
+4. Open the Actions tab. The first run publishes the site.
+
+The site shows first names of the players. Ask the group before you publish.
+
 ## Where things are
 
 | Folder | Content |
