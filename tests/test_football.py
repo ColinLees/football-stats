@@ -91,6 +91,25 @@ class BuildTests(unittest.TestCase):
         finally:
             shutil.rmtree(out, ignore_errors=True)
 
+    def test_public_site_links(self):
+        out = Path(tempfile.mkdtemp())
+        try:
+            # make_public_site.py reads the project dist/ folder, so build that one for this test.
+            subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py')], check=True, capture_output=True)
+            subprocess.run([sys.executable, str(ROOT / 'tools' / 'make_public_site.py')], check=True, capture_output=True)
+            pub = ROOT / 'public'
+            home = (pub / 'index.html').read_text(encoding='utf-8')
+            for page in ('league-table.html', 'teammate-heatmap.html'):
+                self.assertIn('href="%s"' % page, home)
+                text = (pub / page).read_text(encoding='utf-8')
+                for target in ('index.html', 'league-table.html', 'teammate-heatmap.html'):
+                    self.assertIn('href="%s"' % target, text, page)
+                self.assertEqual(text.count('aria-current="page"'), 1, page)
+            self.assertFalse((pub / 'team-combinations.html').exists())
+            self.assertFalse((pub / 'dist').exists())
+        finally:
+            shutil.rmtree(out, ignore_errors=True)
+
     def test_build_stops_on_bad_data(self):
         tmp = Path(tempfile.mkdtemp())
         try:
