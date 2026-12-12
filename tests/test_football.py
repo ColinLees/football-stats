@@ -112,7 +112,7 @@ class JavaScriptParityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         run = subprocess.run(['node', str(ROOT / 'tests' / 'js_harness.js'),
-                              str(ROOT / 'src' / 'app' / 'index.template.html'), str(FIXTURE)],
+                              str(ROOT / 'src' / 'app'), str(FIXTURE)],
                              check=True, capture_output=True, text=True)
         cls.js = json.loads(run.stdout)
         _, cls.matches = load(FIXTURE)

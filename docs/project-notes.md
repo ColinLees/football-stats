@@ -26,7 +26,9 @@ private/                          never committed (see .gitignore)
   phone-number-map.md             who each phone number is
   archive/                        two old versions of the match data, kept only for provenance
 src/
-  app/index.template.html         the combined page (ten tabs, all code)
+  app/index.template.html         the page shell and the tab markup (placeholders for CSS, JS and data)
+  app/app.css                     all styles
+  app/js/*.js                     the code, one file per area, joined in name order (10-data, 20-compute, 30-stats, 40-predict-model, 50-shell, 60-add-form, 70-local-server, 80-predictor-tab, 85-league-predictions, 90-team-picker, 95-stats-tabs, 99-settings)
   pages/                          templates for the league table, heat map, and combinations pages
 tools/
   build_site.py                   ONE command that builds everything into dist/
@@ -147,7 +149,7 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 - **Team combinations**: most common trios, quartets and fives among the regulars, with W/D/L and win %. Full six-player lineups hardly ever repeat (maximum twice), which is why groups inside teams are used.
 - **Add a game day**: a form with the date, the players on each team (the teams can be different sizes), the winner (Whites, Colours, or Draw), an optional score, and optional notes. It checks that the date is after the last match on file and not already used, that each team has a player, and that the score agrees with the winner. New players can be added by name.
 
-**How the predictor works.** The code is in `src/app/index.template.html` (the `// <predict>` block). Each player gets a rating. A team score is the sum of its player ratings, plus a fixed Whites v Colours effect. An ordered logistic model turns the score difference into three chances: Whites win, draw, Colours win. The ratings are fitted on all matches on file with a ridge penalty (lambda 8), so ratings stay small. The likely ranges are the 10th to 90th percentile of 40 refits on resampled matches. The user can leave out the inferred results with a checkbox.
+**How the predictor works.** The code is in `src/app/js/40-predict-model.js` (the `// <predict>` block). Each player gets a rating. A team score is the sum of its player ratings, plus a fixed Whites v Colours effect. An ordered logistic model turns the score difference into three chances: Whites win, draw, Colours win. The ratings are fitted on all matches on file with a ridge penalty (lambda 8), so ratings stay small. The likely ranges are the 10th to 90th percentile of 40 refits on resampled matches. The user can leave out the inferred results with a checkbox.
 
 **The predictor has little proven skill. Do not remove this warning.** Tests on the 44 matches replayed each match from 15 onward using only the earlier matches (the same test shows on the tab). The model picked the winner in 15 of 24 decisive matches (63%) with lambda 4. Always picking Colours also gave 15 of 24. Log loss was about the same as a simple guess from past win, draw, and loss rates. Alternative models (a shrunk win rate per player, other penalty sizes) did no better. With 44 matches the test is too small to prove or disprove skill. Tony's teams may already be balanced. The likely ranges show only resampling noise, not this weakness, so the tab adds a "Low confidence" note whenever the model does not beat the Colours guess. Rerun the test (`backtest`) as matches are added, and consider time weighting or more data before trusting the output.
 

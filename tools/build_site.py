@@ -122,6 +122,14 @@ def build_pages(d):
     return [counts(league), counts(heatmap), counts(comb)]
 
 
+def read_app_template():
+    """The app page: the shell in index.template.html with app.css and the js/*.js files put in."""
+    app = ROOT / 'src' / 'app'
+    css = read(app / 'app.css')
+    js = ''.join(read(f) for f in sorted((app / 'js').glob('*.js')))
+    return read(app / 'index.template.html').replace('@@CSS@@', css).replace('@@JS@@', js)
+
+
 def build_index(pages, d, meta, players):
     frames = ''.join('<iframe id="f%d" title="%s" srcdoc="%s"%s></iframe>\n' % (
         i, PAGES[i][0], html.escape(pages[i], quote=True), '' if i == 0 else ' hidden')
@@ -131,7 +139,7 @@ def build_index(pages, d, meta, players):
     def js(x):
         return json.dumps(x, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
     base, info, names = js(d), js(meta), js([p['name'] for p in players])
-    page = read(ROOT / 'src/app/index.template.html')
+    page = read_app_template()
     return page.replace('@@BUTTONS@@', buttons).replace('@@FRAMES@@', frames).replace('@@BASE@@', base).replace('@@META@@', info).replace('@@PLAYERS@@', names)
 
 

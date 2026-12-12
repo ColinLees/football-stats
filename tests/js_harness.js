@@ -1,8 +1,10 @@
 // Runs the pure functions from the app template in Node.
-// Usage: node js_harness.js <template.html> <matches.json>
+// Usage: node js_harness.js <src/app folder> <matches.json>
 // Prints one JSON object with results for the Python tests.
 const fs = require('fs');
-const html = fs.readFileSync(process.argv[2], 'utf8');
+// argv[2] is the folder src/app. The harness reads every file in js/ in name order.
+const jsDir = process.argv[2] + '/js';
+const html = fs.readdirSync(jsDir).sort().map(f => fs.readFileSync(jsDir + '/' + f, 'utf8')).join('');
 const data = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const d = data.matches;
 d.forEach(m => { m.result.inferred = m.result.source === 'inferred'; });
