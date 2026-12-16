@@ -150,6 +150,9 @@ class BuildTests(unittest.TestCase):
             self.assertIn('44 matches', (tmp / 'out' / 'index.html').read_text(encoding='utf-8'))
             league = (tmp / 'out' / 'league-table.html').read_text(encoding='utf-8')
             self.assertIn('const ADJ=43,TT=', league)
+            self.assertIn("type:'profile'", league)      # the Profile link handler
+            self.assertIn('Win %', league)
+            self.assertNotIn('Hover or tap a row', league)
             self.assertIn('Tony\'s published table', league)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
