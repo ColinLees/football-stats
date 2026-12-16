@@ -27,8 +27,8 @@ import validate_data  # noqa: E402
 
 # Tab order of the combined page: (label, pane id). f0 to f3 are the four single pages.
 TABS = [('Player league table', 'f0'), ('Title race', 'f3'),
+        ('Player profile', 'f2'), ('Teammate heat map', 'f1'),
         ('Match predictor', 'p-pred'), ('Team picker', 'p-pick'),
-        ('Teammate heat map', 'f1'), ('Player profile', 'f2'),
         ('Add a game day', 'add'), ('Settings', 'p-set')]
 PAGES = [('Player league table', 'league-table.html'),
          ('Teammate heat map', 'teammate-heatmap.html'),
