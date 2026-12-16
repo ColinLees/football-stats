@@ -1197,6 +1197,34 @@
                 "source": "chat"
             },
             "notes": "Tony and Mark were added on the day, 6 a side."
+        },
+        {
+            "team_sheet_date": "2026-12-15",
+            "match_date": "2026-12-15",
+            "whites": [
+                "Carl",
+                "Colin",
+                "Duncan",
+                "Shrav",
+                "Tom W",
+                "Tony"
+            ],
+            "colours": [
+                "Alex W",
+                "Joe",
+                "Jon C",
+                "Mark",
+                "Matt",
+                "Tom H"
+            ],
+            "result": {
+                "winner": "Colours",
+                "whites_score": 7,
+                "colours_score": 8,
+                "raw_text": null,
+                "source": "manual"
+            },
+            "notes": "Added in the app."
         }
     ]
 }
