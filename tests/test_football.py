@@ -18,7 +18,6 @@ import validate_data  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'matches-2026-44.json'
 LIVE = ROOT / 'data' / 'seasons' / '2026' / 'matches.json'
-TABLE = ROOT / 'data' / 'seasons' / '2026' / 'league-table-tony.json'
 
 
 ADJ_FIXTURE = ROOT / 'tests' / 'fixtures' / 'adjustments-2026.json'
@@ -78,11 +77,6 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual((sources.count('chat'), sources.count('inferred')), (34, 10))
         winners = [m['result']['winner'] for m in self.matches]
         self.assertEqual([winners.count(w) for w in ('Colours', 'Whites', 'Draw')], [22, 15, 7])
-
-    def test_table_differences_are_only_the_two_known_ones(self):
-        rows = json.loads(TABLE.read_text(encoding='utf-8'))['rows']
-        diffs = validate_data.check_table(self.matches, rows)
-        self.assertEqual(diffs, {'Colin': (0, 1, -1), 'Alex W': (0, 1, -1)})
 
     def test_validator_catches_faults(self):
         players = validate_data.load_players()

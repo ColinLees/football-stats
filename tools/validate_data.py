@@ -222,30 +222,6 @@ def games_by_player(matches):
     return g
 
 
-def check_table(matches, rows):
-    """Compare each player's games, wins and draws with Tony's table.
-    Return a dict {name: (games_diff, wins_diff, draws_diff)} for the players that differ.
-    A difference is the table value minus the match-data value."""
-    s = {}
-    for m in matches:
-        w = m['result']['winner']
-        for team, side in ((m['whites'], 'Whites'), (m['colours'], 'Colours')):
-            for p in team:
-                x = s.setdefault(p, [0, 0, 0])
-                x[0] += 1
-                if w == 'Draw':
-                    x[2] += 1
-                elif w == side:
-                    x[1] += 1
-    diffs = {}
-    for r in rows:
-        x = s.get(r['name'], [0, 0, 0])
-        d = (r['played'] - x[0], r['won'] - x[1], r['drawn'] - x[2])
-        if d != (0, 0, 0):
-            diffs[r['name']] = d
-    return diffs
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--season', help='check one season (default: every season)')

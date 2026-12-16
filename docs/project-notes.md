@@ -20,8 +20,6 @@ README.md                         how to build and use the project
 data/seasons/2026/
   matches.json                    CURRENT canonical dataset (44 matches; 10 flagged "inferred")
   adjustments.json                optional corrections to the league table from one date (wins and draws added to some players) plus the footnote text
-  league-table-tony.json          Tony's final table as corrected by the owner (the constraint used for inference)
-  inputs/matches-before-inference.json   same teams, the 10 unknown results set to null
 private/                          never committed (see .gitignore)
   2026-whatsapp-chat.md           the source chat (phone numbers of group members)
   phone-number-map.md             who each phone number is
@@ -33,7 +31,6 @@ src/
   pages/                          templates for the league table, heat map, and combinations pages
 tools/
   build_site.py                   ONE command that builds everything into dist/
-  infer_missing_results.py        fills the missing results from the league table
   build_workbook.py               builds the Excel workbook into dist/exports/
   chat/                           parse_chat.py and view_chat.py (read the private chat)
   archive/                        build_matches_from_chat.py (old, not maintained)
@@ -79,7 +76,7 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
 
 ## 3b. Seasons
 
-One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season. Table corrections for a season are in its `adjustments.json` (the build checks it). A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). 2026 was locked on 16 Dec 2026 with 45 matches. `tools/infer_missing_results.py` and `tools/build_workbook.py` still work on 2026 only.
+One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season. Table corrections for a season are in its `adjustments.json` (the build checks it). The working files for the 2026 inference (`inputs/matches-before-inference.json`, `league-table-tony.json`, `tools/infer_missing_results.py`, `tools/archive/migrate_to_v2.py`) were deleted on 16 Dec 2026 after the season was locked. They are still in git history, in commit `1b1d406`. A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). 2026 was locked on 16 Dec 2026 with 45 matches. `tools/build_workbook.py` still works on 2026 only.
 
 ## 4. Reading the chat: rules that matter
 
@@ -95,7 +92,7 @@ The chat was first converted into a file supplied by the owner (`raw_match_data_
 | `team_sheet_date` for 31 Mar and 8 Dec | Now the last full sheet date (30 Mar, 7 Dec), with the changes in `notes`. |
 | Missing results (null) | Filled by inference and marked `source: "inferred"` (section 6). v3 of the file had a first, weaker version of this. |
 | "Matt new" merged into Matt | Kept separate; the owner confirmed he isn't in the table. |
-| Alex P games played | Tony's table showed 24, the owner confirmed it should be 25, which matches the chat. `data/seasons/2026/league-table-tony.json` has 25. |
+| Alex P games played | Tony's table showed 24, the owner confirmed it should be 25, which matches the chat. The league table file used for the check was removed after the 2026 lock (see git history). |
 | Alex P's row in the table didn't add up (9W 5D shown as 35 pts) | The owner fixed it to 10W 5D, 35 pts. |
 
 After these fixes, every player's games-played count matches Tony's table (24 of 24 players in the table; Matt new isn't in it).
@@ -104,7 +101,7 @@ After these fixes, every player's games-played count matches Tony's table (24 of
 
 10 matches have no result in the chat: 13 Jan, 3 Feb, 3 Mar, 17 Mar, 31 Mar, 28 Apr, 5 May, 12 May, 2 Jun, 28 Jul. For each player, the known results give a partial W/D count. The remainder, taken from the table, must come from these 10 games.
 
-`tools/infer_missing_results.py` tries all 3^10 = 59,049 combinations of Whites/Colours/Draw and keeps the one with the smallest total gap to the table's wins and draws per player.
+The inference tool (`tools/infer_missing_results.py`, now removed) tried all 3^10 = 59,049 combinations of Whites/Colours/Draw and keeps the one with the smallest total gap to the table's wins and draws per player.
 
 Result (all marked `source: "inferred"`): 13 Jan Whites, 3 Feb Colours, 3 Mar Colours, 17 Mar Whites, 31 Mar Draw, 28 Apr Colours, 5 May Colours, 12 May Colours, 2 Jun Colours, 28 Jul Draw.
 
@@ -132,7 +129,6 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 | `tools/serve_local.py` | Runs the app on `127.0.0.1` only. The Add tab gets Save buttons. The server adds new matches to `matches.json`, rebuilds, commits, and pushes if asked. It rejects a request that did not come from its own page. Tests: `tests/test_serve_local.py`, on a copy of the project with a local git remote. |
 | `tools/add_player.py` | Adds a name to `data/players.json`. It refuses a name or alias that is already in use. |
 | `tests/` | Run `python -m unittest discover -s tests`. The tests cover the data, the build, and the JavaScript calculations (Node is needed for those). `tests/fixtures/matches-2026-44.json` is a frozen copy of the data for 44 matches. |
-| `tools/infer_missing_results.py` | The inference in section 6. It reads the before-inference file and the league table. It writes `inputs/matches-reinferred.json` and never changes `matches.json`. It reproduces `matches.json` exactly (checked on 12 Dec). |
 | `tools/build_workbook.py` | Builds `dist/exports/player-combinations-2026.xlsx`. All counts are formulas over a `Match Data` sheet. The file has no stored values, so recalculate it in Excel or LibreOffice before use. |
 | `tools/chat/parse_chat.py`, `view_chat.py` | Parse the private chat into messages (saved in `private/messages.pkl`) and print any date range, for reading team sheets and results. |
 | `tools/archive/build_matches_from_chat.py` | Old and not maintained. It holds the hand-typed teams and results from the chat. The same data is now in `matches.json`. |
@@ -189,7 +185,7 @@ Sanity checks if you rebuild (44 matches): league table leaders are Colin 66*, M
 
 **Still open**
 - Can Tony's published table (`tonyblaikie.com/football/leader2026.html`) be fetched automatically, or must it be pasted?
-- After 15 Dec, does Tony's final table change the 10 inferred results? Run `tools/infer_missing_results.py` again with the new table and the 15 Dec result.
+- Open: the 10 inferred results stay as inferred. The inference tool and Tony's table file were removed with the 2026 lock. Restore them from git history (commit `1b1d406`) if Tony's final table needs a new check.
 - Will other seasons or years use the same chat?
 - Do goals matter enough to build goal difference for the 31 matches that have scores?
 
