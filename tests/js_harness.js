@@ -33,4 +33,4 @@ wf.forEach((p, i) => {
   const pick = p.w > p.c ? 'Whites' : 'Colours';
   if (pick === w) hit++;
 });
-console.log(JSON.stringify({ heat: c.heat, cb: c.cb, final: race[race.length - 1], hit, decisive, colours }));
+console.log(JSON.stringify({ heat: c.heat, final: race[race.length - 1], hit, decisive, colours }));

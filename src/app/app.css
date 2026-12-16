@@ -52,9 +52,6 @@ table.st th.on{color:var(--fg);font-weight:700}
 table.st td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
 table.st th.l,table.st td.l{text-align:left}
 table.st tr.off{opacity:.55}
-.c{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:5px;font-size:12px;font-weight:700;margin-right:3px;color:var(--onacc);vertical-align:middle}
-.c.W{background:var(--up)}.c.L{background:var(--dn)}.c.D{background:var(--mut)}
-.c.inf{outline:1.5px dashed var(--fg);outline-offset:1px}
 :root{--upc:27,127,92;--dnc:192,80,77;--s0:#1b7f5c;--s1:#c0504d;--s2:#3b6fb6;--s3:#c98a1b;--s4:#8a5fb4;--s5:#1f9bb0;--s6:#b5547a;--s7:#5c6b73}
 @media (prefers-color-scheme:dark){:root{--upc:63,184,143;--dnc:224,122,119;--s0:#3fb88f;--s1:#e07a77;--s2:#6f9fe0;--s3:#e0b04a;--s4:#b393dc;--s5:#52c5d8;--s6:#e08bb0;--s7:#a3b0b8}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -75,14 +72,6 @@ table.st tr.off{opacity:.55}
 .big{font-size:24px;font-weight:700}
 .bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:rgb(var(--upc))}
-.gridw{overflow:auto;max-height:70vh;border:1px solid var(--bd);border-radius:10px}
-table.hg{border-collapse:separate;border-spacing:2px;font-size:12px}
-table.hg th{font-weight:600;color:var(--mut);padding:2px 4px;background:var(--card);position:sticky;top:0;z-index:1}
-table.hg th.r{left:0;position:sticky;text-align:right;white-space:nowrap;z-index:2;top:auto}
-table.hg th.v{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:6px 2px;height:5.5em}
-table.hg td{width:34px;height:26px;text-align:center;border-radius:4px;cursor:pointer}
-table.hg td.x{background:var(--bd);opacity:.4;cursor:default}
-table.hg td.n{cursor:default;color:var(--mut)}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .tc{position:relative;display:block;border:1px solid var(--bd);border-radius:10px;padding:10px;cursor:pointer;background:var(--bg);font-weight:400}
 .tc input{position:absolute;opacity:0;pointer-events:none}

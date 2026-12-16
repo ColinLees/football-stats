@@ -7,7 +7,6 @@ Reads the match data of every season and the page templates in src/, and writes:
     dist/index.html               all tabs in one page, for the newest season (the main file)
     dist/league-table.html        single pages, each usable alone
     dist/teammate-heatmap.html
-    dist/team-combinations.html
     dist/<year>/...               the same files for each season (the newest season too)
 The templates in src/ are never changed.
 """
@@ -28,14 +27,13 @@ import validate_data  # noqa: E402
 def is_inferred(m):
     return m['result'].get('source') == 'inferred'
 
-# Tab order of the combined page: (label, pane id). f0, f1 and f2 are the three single pages.
-TABS = [('Player league table', 'f0'), ('Title race', 'p-race'), ('Form and streaks', 'p-form'),
-        ('Head to head', 'p-h2h'), ('Match predictor', 'p-pred'), ('Team picker', 'p-pick'),
-        ('Teammate heat map', 'f1'), ('Team combinations', 'f2'),
+# Tab order of the combined page: (label, pane id). f0 and f1 are the two single pages.
+TABS = [('Player league table', 'f0'), ('Title race', 'p-race'),
+        ('Match predictor', 'p-pred'), ('Team picker', 'p-pick'),
+        ('Teammate heat map', 'f1'),
         ('Add a game day', 'add'), ('Settings', 'p-set')]
 PAGES = [('Player league table', 'league-table.html'),
-         ('Teammate heat map', 'teammate-heatmap.html'),
-         ('Team combinations', 'team-combinations.html')]
+         ('Teammate heat map', 'teammate-heatmap.html')]
 
 
 def read(path):
@@ -62,7 +60,7 @@ def regular_threshold(n):
 
 
 def compute(d):
-    """Data for the heat map, the combinations page and the league table."""
+    """Data for the heat map and the league table."""
     G = collections.Counter()
     for m in d:
         for p in m['whites'] + m['colours']:
@@ -88,27 +86,10 @@ def compute(d):
     low = sorted(pairs, key=lambda x: (x[0], x[1]))[:10]
     heat = {'players': players, 'games': [G[p] for p in players], 'mat': mat, 'top': top, 'low': low}
 
-    combos = {}
-    for k in (3, 4, 5):
-        S = collections.defaultdict(lambda: [0, 0, 0])
-        for m in d:
-            w = m['result']['winner']
-            for team, side in ((m['whites'], 'Whites'), (m['colours'], 'Colours')):
-                r = sorted(p for p in team if p in reg)
-                for c in itertools.combinations(r, k):
-                    s = S[c]
-                    s[0] += 1
-                    if w == 'Draw':
-                        s[2] += 1
-                    elif w == side:
-                        s[1] += 1
-        t = sorted(S.items(), key=lambda x: (-x[1][0], -x[1][1], x[0]))[:10]
-        combos[k] = [{'p': list(c), 'g': v[0], 'w': v[1], 'd': v[2]} for c, v in t]
-
     M = [[m['match_date'], m['result']['winner'][0], m['result']['whites_score'],
           m['result']['colours_score'], 1 if is_inferred(m) else 0,
           m['whites'], m['colours']] for m in d]
-    return heat, combos, M
+    return heat, M
 
 
 def season_text(s, season):
@@ -127,7 +108,7 @@ def adjustments_for(adj, d):
 
 
 def build_pages(d, season, adj=None):
-    heat, combos, M = compute(d)
+    heat, M = compute(d)
     n = len(d)
     nreg = sum(1 for g in heat['games'] if g >= regular_threshold(n))
     inferred = sum(1 for m in d if is_inferred(m))
@@ -141,7 +122,6 @@ def build_pages(d, season, adj=None):
         s = re.sub(r'in %s, \d+ matches' % season, 'in %s, %d matches' % (season, n), s)
         if inferred == 0:  # no inferred results: drop the sentences about them
             s = re.sub(r' \d+ of the \d+ results had no result in the chat and were inferred from the season table \(marked "inferred"\)\.', '', s)
-            s = re.sub(r' \d+ of the \d+ results were inferred from the season table, which affects win %\.', '', s)
         return s
 
     league = season_text(read(ROOT / 'src/pages/league-table.html'), season)
@@ -151,9 +131,7 @@ def build_pages(d, season, adj=None):
     league = league.replace('@@ADJNOTE@@', a['league_note'])
     heatmap = patch(season_text(read(ROOT / 'src/pages/teammate-heatmap.html'), season), r'(const D=)(\{.*?\})(;const P=)',
                     json.dumps(heat, separators=(',', ':')))
-    comb = patch(season_text(read(ROOT / 'src/pages/team-combinations.html'), season), r"(const D=)(\{.*?\})(;let k=)",
-                 json.dumps(combos, separators=(',', ':')))
-    return [counts(league), counts(heatmap), counts(comb)]
+    return [counts(league), counts(heatmap)]
 
 
 def read_app_template(season, adj=None, d=None):
@@ -172,7 +150,7 @@ def js_json(x):
 def build_index(pages, d, meta, players, season, adj, seasons):
     frames = ''.join('<iframe id="f%d" title="%s" srcdoc="%s"%s></iframe>\n' % (
         i, PAGES[i][0], html.escape(pages[i], quote=True), '' if i == 0 else ' hidden')
-        for i in range(3))
+        for i in range(len(PAGES)))
     buttons = ''.join('<button role="tab" aria-selected="%s" data-pane="%s">%s</button>' % (
         'true' if i == 0 else 'false', pane, label) for i, (label, pane) in enumerate(TABS))
     meta = {k: v for k, v in meta.items() if k != 'lock_checksum'}

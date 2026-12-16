@@ -1,9 +1,8 @@
 # Tuesday football stats
 
 Statistics for the weekly Tuesday football group. Two teams, Whites and Colours, play each week.
-The project turns the match record into one web page with ten tabs: the league table, a title race chart,
-form and streaks, head to head records, a match predictor, a team picker, a teammate heat map,
-team combinations, a form to add a game day, and settings.
+The project turns the match record into one web page with seven tabs: the league table, a title race chart,
+a match predictor, a team picker, a teammate heat map, a form to add a game day, and settings.
 
 ## Quick start
 

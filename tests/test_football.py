@@ -143,7 +143,7 @@ class BuildTests(unittest.TestCase):
             root = make_data_root(tmp, {2026: (FIXTURE, ADJ_FIXTURE)})
             run = self.build(root, tmp / 'out')
             self.assertEqual(run.returncode, 0, run.stderr)
-            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html', 'team-combinations.html'):
+            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html'):
                 for where in (tmp / 'out', tmp / 'out' / '2026'):
                     page = (where / name).read_text(encoding='utf-8')
                     self.assertNotIn('@@', page, name)
@@ -208,7 +208,6 @@ class BuildTests(unittest.TestCase):
             self.assertIn('<option value="../league-table.html">2026</option>', old_page)
             self.assertIn('<option value="league-table.html" selected>2025</option>', old_page)
             self.assertIn('Other seasons', (pub / 'index.html').read_text(encoding='utf-8'))
-            self.assertFalse((pub / 'team-combinations.html').exists())
             self.assertFalse((pub / '2025' / 'index.html.bak').exists())
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -252,14 +251,12 @@ class JavaScriptParityTests(unittest.TestCase):
         cls.js = json.loads(run.stdout)
         _, cls.matches = load(FIXTURE)
 
-    def test_heat_map_and_combinations_match_python(self):
-        heat, combos, _ = build_site.compute(self.matches)
+    def test_heat_map_matches_python(self):
+        heat, _ = build_site.compute(self.matches)
         self.assertEqual(self.js['heat']['players'], heat['players'])
         self.assertEqual(self.js['heat']['mat'], heat['mat'])
         self.assertEqual(self.js['heat']['top'], [list(x) for x in heat['top']])
         self.assertEqual(self.js['heat']['low'], [list(x) for x in heat['low']])
-        for k in ('3', '4', '5'):
-            self.assertEqual(self.js['cb'][k], combos[int(k)])
 
     def test_final_standings(self):
         pts = self.js['final']['pts']
