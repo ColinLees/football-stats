@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tuesday football stats</title>
-<meta name="claude:search" content="Tuesday football statistics for 2026 in one page with four tabs: player league table, teammate heat map, most common team combinations, and a form to add a new game day.">
+<meta name="claude:search" content="Tuesday football statistics for @@YEAR@@ in one page with four tabs: player league table, teammate heat map, most common team combinations, and a form to add a new game day.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 @@CSS@@</style></head><body>
+<div class="seasonbar"><label>Season <select id="season" aria-label="Season"></select></label></div>
 <div role="tablist" aria-label="Football stats views">@@BUTTONS@@</div>
 @@FRAMES@@
 <section id="p-race" class="pane" hidden aria-label="Title race"><div class="inner">
@@ -14,7 +15,7 @@
 <button type="button" id="rc-top">Top 5</button><button type="button" id="rc-none">Clear</button></div>
 <div class="chips" id="rc-p"></div>
 <div class="card cw" id="rc-c"></div>
-<p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. Colin and Alex W include Tony's table adjustment from match 44. Results marked "inferred" came from the table, not the chat.</p>
+<p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. @@RACENOTE@@ Results marked "inferred" came from the table, not the chat.</p>
 </div></section>
 <section id="p-form" class="pane" hidden aria-label="Form and streaks"><div class="inner">
 <h1>Form and streaks</h1>
@@ -101,10 +102,10 @@
 <div id="msg" role="status" aria-live="polite"></div>
 </form>
 <div class="card"><h2>Matches you added</h2><div id="added"></div>
-<div class="row" style="margin-top:10px"><button type="button" id="exp">Export all matches (JSON)</button><button type="button" id="clr">Remove all added matches</button></div>
+<div class="row" style="margin-top:10px"><button type="button" id="exp">Export this season (JSON)</button><button type="button" id="clr">Remove all added matches</button></div>
 <div class="row" id="srv" style="margin-top:10px" hidden><button type="button" id="sv">Save to project</button><button type="button" id="sp">Save and publish</button></div>
 <p class="s" id="srvnote" style="margin:8px 0 0;font-size:13px" hidden>Connected to the local server. "Save to project" writes <code>matches.json</code>, rebuilds and makes a git commit. "Save and publish" also pushes to GitHub.</p>
-<p class="s" style="margin:10px 0 0;font-size:13px">To keep the matches without the local server, save the export over <code>data/seasons/2026/matches.json</code>, then run <code>python tools/build_site.py</code> from the project folder.</p></div>
+<p class="s" style="margin:10px 0 0;font-size:13px">To keep the matches without the local server, save the export over <code>data/seasons/@@YEAR@@/matches.json</code>, then run <code>python tools/build_site.py</code> from the project folder.</p></div>
 </div></section>
 <script>
 @@JS@@</script></body></html>

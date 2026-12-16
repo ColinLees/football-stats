@@ -1,0 +1,18 @@
+{
+    "schema_version": 2,
+    "season": 2026,
+    "description": "Corrections to the league table for a season. From from_date, each listed player gets the extra wins and draws below. League points are 3 per win plus 1 per draw. Tony's table has an arithmetic error: it counts one draw as a win for Colin and Alex W.",
+    "from_date": "2026-12-08",
+    "players": {
+        "Colin": {
+            "wins": 1,
+            "draws": -1
+        },
+        "Alex W": {
+            "wins": 1,
+            "draws": -1
+        }
+    },
+    "league_note": "* From match 44 (8 Dec) onward, Colin and Alex W include the figures from Tony's published table: one more win and one fewer draw each (after match 44: Colin 20 wins, 6 draws, 66 points; Alex W 16 wins, 5 draws, 53 points). Tony's table has an arithmetic error: it counts one draw as a win for each of them. The match data from the chat gives Colin 19 wins, 7 draws, 64 points and Alex W 15 wins, 6 draws, 51 points. Earlier matches use the chat data.",
+    "race_note": "Colin and Alex W include Tony's table adjustment from match 44."
+}

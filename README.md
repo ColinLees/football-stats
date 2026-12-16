@@ -44,11 +44,21 @@ Set up once:
 
 The site shows first names of the players. Ask the group before you publish.
 
+## Seasons
+
+Each year has its own folder in `data/seasons/`, for example `data/seasons/2026/`. The build makes a set of pages for every season in `dist/<year>/`. The newest season is also in the main `dist/` folder, so it is the default. Every page has a Season menu to see the older years. The public site works the same way (`public/<year>/`).
+
+To start a new season, add the first match of the new year in the Add a game day tab. Use **Save to project**. The server creates `data/seasons/<year>/matches.json`. Dates in a season must be in that year.
+
+A season can have an `adjustments.json` file. It lists wins and draws to add to some players from one date, and the text for the footnote. See `data/seasons/2026/adjustments.json`.
+
+The word "regular" means a player who played in about a third of the matches of the season so far (15 of 44 matches in 2026).
+
 ## Where things are
 
 | Folder | Content |
 |---|---|
-| `data/seasons/2026/` | The match data (`matches.json`) and Tony's league table. |
+| `data/seasons/<year>/` | One folder for each season: the match data (`matches.json`), and optional `adjustments.json` (corrections to the league table). |
 | `data/players.json` | The list of known players and their aliases. |
 | `tests/` | The automatic tests and a frozen copy of the data. |
 | `src/` | The page templates. The build copies the data into them. Do not edit `dist/`. |
@@ -70,7 +80,7 @@ The server checks the data first and stops on an error. It only adds matches aft
 
 A new player must be in `data/players.json` first. Run `python tools/add_player.py "Name"`, then commit that file.
 
-Without the server, press **Export all matches (JSON)** and save the file over `data/seasons/2026/matches.json`. Matches that you add in the page are kept only in your browser until you save them.
+Without the server, press **Export this season (JSON)** and save the file over `data/seasons/<year>/matches.json`. Matches that you add in the page are kept only in your browser until you save them.
 
 ## Rules for the data
 

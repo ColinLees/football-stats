@@ -1,14 +1,14 @@
 """Run the app on your own computer, with a Save button that updates the project.
 
 Usage (from any folder):
-    python tools/serve_local.py [--port 8765] [--season 2026] [--no-open]
+    python tools/serve_local.py [--port 8765] [--no-open]
 
-It serves dist/index.html at http://127.0.0.1:<port>/. It listens on this computer only.
+It serves dist/index.html (the newest season) at http://127.0.0.1:<port>/. Other seasons are at /<year>/index.html. It listens on this computer only.
 In the "Add a game day" tab, two buttons appear:
-  - "Save to project": writes the new matches to data/seasons/<season>/matches.json,
+  - "Save to project": writes the new matches to data/seasons/<year>/matches.json (it creates the season if a match starts a new year),
     rebuilds the site and makes a git commit.
   - "Save and publish": does the same, then runs git push. The workflow then updates the public site.
-The server only adds new matches after the last one. It never changes old matches.
+The server only adds new matches. It never changes old matches.
 It checks the data with tools/validate_data.py before it writes anything.
 """
 import argparse
@@ -18,6 +18,7 @@ import mimetypes
 import subprocess
 import sys
 import threading
+import urllib.parse
 import webbrowser
 from pathlib import Path
 
@@ -47,29 +48,38 @@ def clean_result(m):
 
 
 def status(season):
-    meta, matches = validate_data.load_season(season)
+    seasons = validate_data.list_seasons()
     branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
     remote = git('remote', 'get-url', 'origin').stdout.strip()
-    return {'ok': True, 'season': int(season), 'matches': len(matches), 'branch': branch,
+    count = len(validate_data.load_season(season)[1]) if str(season) in seasons else 0
+    return {'ok': True, 'season': int(season), 'matches': count, 'seasons': seasons, 'branch': branch,
             'can_publish': bool(remote)}
 
 
-def save(season, proposed, publish):
-    """Add the new matches in `proposed` to the data file. Return a result dict."""
-    path = validate_data.season_dir(season) / 'matches.json'
-    meta, current = validate_data.load_season(season, path)
-    if not isinstance(proposed, list):
-        raise SaveError('The request has no list of matches.')
-    old = [clean_result(m) for m in current]
-    n = len(old)
-    if [clean_result(m) for m in proposed[:n]] != old:
-        raise SaveError('The saved matches changed in the page. Reload the page and add the match again.', 409)
-    new = [clean_result(m) for m in proposed[n:]]
-    if not new:
+def save(season, new_matches, publish):
+    """Add new matches to a season's data file. A season that does not exist yet is created.
+    Return a result dict."""
+    try:
+        season = int(season)
+    except (TypeError, ValueError):
+        raise SaveError('The request has no season.')
+    if not isinstance(new_matches, list) or not new_matches:
         raise SaveError('There are no new matches to save.')
+    path = validate_data.season_dir(season) / 'matches.json'
+    existing = validate_data.list_seasons()
+    if path.is_file():
+        meta, current = validate_data.load_season(season, path)
+        creating = False
+    else:
+        if existing and season < int(existing[-1]):
+            raise SaveError('Season %d does not exist, and it is older than the newest season. Nothing was saved.' % season, 409)
+        meta, current, creating = {'schema_version': validate_data.SCHEMA_VERSION, 'season': season}, [], True
+    new = sorted((clean_result(m) for m in new_matches), key=lambda m: str(m.get('match_date')))
     for m in new:
+        if not isinstance(m.get('result'), dict):
+            raise SaveError('A match has no result.')
         m['result']['source'] = 'manual'
-    candidate = old + new
+    candidate = [clean_result(m) for m in current] + new
     errors, warnings = validate_data.validate(meta, candidate, validate_data.load_players())
     if errors:
         raise SaveError('The new matches did not pass the data checks. Nothing was saved.', 422, errors)
@@ -77,30 +87,44 @@ def save(season, proposed, publish):
     branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
     if branch != 'main':
         raise SaveError('The project is on branch "%s", not "main". Nothing was saved.' % branch, 409)
-    dirty = git('status', '--porcelain', '--', str(path.relative_to(ROOT))).stdout.strip()
+    rel = str(path.relative_to(ROOT))
+    dirty = git('status', '--porcelain', '--', rel).stdout.strip()
     if dirty:
-        raise SaveError('matches.json has changes that are not committed. Commit or undo them first.', 409)
+        raise SaveError('%s has changes that are not committed. Commit or undo them first.' % path.name, 409)
 
-    before = path.read_text(encoding='utf-8')
+    before = None if creating else path.read_text(encoding='utf-8')
     doc = {'schema_version': meta['schema_version'], 'season': meta['season'], 'matches': candidate}
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(doc, indent=4, ensure_ascii=False) + '\n', encoding='utf-8')
     tmp.replace(path)
-    build = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'), '--season', str(season)],
-                           capture_output=True, text=True)
+
+    def put_back():
+        if creating:
+            path.unlink(missing_ok=True)
+            try:
+                path.parent.rmdir()
+            except OSError:
+                pass
+        else:
+            path.write_text(before, encoding='utf-8')
+
+    build = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py')], capture_output=True, text=True)
     if build.returncode != 0:
-        path.write_text(before, encoding='utf-8')
+        put_back()
         raise SaveError('The site build failed, so the file was put back.', 500, build.stderr.splitlines()[-5:])
 
     dates = ', '.join(m['match_date'] for m in new)
-    git('add', '--', str(path.relative_to(ROOT)))
-    commit = git('commit', '-m', 'Add match: ' + dates)
+    git('add', '--', rel)
+    subject = ('Start season %d with match: ' % season if creating else 'Add match: ') + dates
+    commit = git('commit', '-m', subject)
     if commit.returncode != 0:
-        path.write_text(before, encoding='utf-8')
-        git('reset', '-q', '--', str(path.relative_to(ROOT)))
+        put_back()
+        git('reset', '-q', '--', rel)
         raise SaveError('The git commit failed, so the file was put back.', 500, commit.stderr.splitlines()[-5:])
-    result = {'ok': True, 'saved': len(new), 'dates': dates, 'committed': True, 'pushed': False,
-              'warnings': warnings, 'message': 'Saved %d match(es) and made a commit.' % len(new)}
+    result = {'ok': True, 'saved': len(new), 'dates': dates, 'committed': True, 'pushed': False, 'created_season': creating,
+              'warnings': warnings,
+              'message': ('Created season %d. ' % season if creating else '') + 'Saved %d match(es) and made a commit.' % len(new)}
     if publish:
         push = git('push', 'origin', 'main')
         if push.returncode == 0:
@@ -114,7 +138,6 @@ def save(season, proposed, publish):
 
 class Handler(http.server.BaseHTTPRequestHandler):
     server_version = 'FootballLocal'
-    season = '2026'
     port = 0
 
     def log_message(self, *a):
@@ -138,7 +161,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         route = self.path.split('?')[0]
         if route == '/api/status':
             try:
-                return self.send_json(200, status(self.season))
+                query = urllib.parse.parse_qs(self.path.partition('?')[2])
+                return self.send_json(200, status((query.get('season') or [max(validate_data.list_seasons())])[0]))
             except Exception as e:  # noqa: BLE001
                 return self.send_json(500, {'ok': False, 'message': str(e)})
         dist = (ROOT / 'dist').resolve()
@@ -165,7 +189,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 raise SaveError('The request size is not valid.')
             req = json.loads(self.rfile.read(size).decode('utf-8'))
             with LOCK:
-                result = save(self.season, req.get('matches'), bool(req.get('publish')))
+                result = save(req.get('season'), req.get('new_matches'), bool(req.get('publish')))
             self.send_json(200, result)
         except SaveError as e:
             self.send_json(e.status, {'ok': False, 'message': str(e), 'details': e.details})
@@ -178,13 +202,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--port', type=int, default=8765)
-    ap.add_argument('--season', default='2026')
     ap.add_argument('--no-open', action='store_true', help='do not open the browser')
     a = ap.parse_args()
-    build = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'), '--season', a.season])
+    build = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py')])
     if build.returncode != 0:
         sys.exit('The site build failed. Fix the data first.')
-    Handler.season = a.season
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), Handler)
     Handler.port = srv.server_address[1]
     url = 'http://127.0.0.1:%d/' % Handler.port

@@ -19,6 +19,7 @@ The work so far turned that chat into structured data and built views on top of 
 README.md                         how to build and use the project
 data/seasons/2026/
   matches.json                    CURRENT canonical dataset (44 matches; 10 flagged "inferred")
+  adjustments.json                optional corrections to the league table from one date (wins and draws added to some players) plus the footnote text
   league-table-tony.json          Tony's final table as corrected by the owner (the constraint used for inference)
   inputs/matches-before-inference.json   same teams, the 10 unknown results set to null
 private/                          never committed (see .gitignore)
@@ -76,6 +77,10 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
 - "Regular" = 15 or more games (16 players).
 - Win % together = wins / games together. A draw is a game but not a win.
 
+## 3b. Seasons
+
+One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season. Table corrections for a season are in its `adjustments.json` (the build checks it). `tools/infer_missing_results.py` and `tools/build_workbook.py` still work on 2026 only.
+
 ## 4. Reading the chat: rules that matter
 
 See `docs/chat-reading-rules.md` for the name rules and the list of substitutions. The phone number map is private (`private/phone-number-map.md`) and is not in the repository.
@@ -122,7 +127,7 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 
 | Tool | Purpose |
 |---|---|
-| `tools/build_site.py` | Builds `dist/`: the combined page `index.html` and the three single pages. It reads `data/seasons/2026/matches.json` and the templates in `src/`. It also updates the match counts in the page text. It never changes the templates or the data. Use `--data` to build from a different match file. |
+| `tools/build_site.py` | Builds `dist/`: the combined page `index.html` and the three single pages, for every season in `data/seasons/` (`dist/<year>/`), with the newest season also in `dist/`. It reads `data/seasons/<year>/matches.json` and the templates in `src/`. It also updates the match counts in the page text. It never changes the templates or the data. Use `--data` to build from a different match file. |
 | `tools/validate_data.py` | Checks the match data and `players.json`. The build runs the same checks and stops on an error. Run it alone with `python tools/validate_data.py`. |
 | `tools/serve_local.py` | Runs the app on `127.0.0.1` only. The Add tab gets Save buttons. The server adds new matches to `matches.json`, rebuilds, commits, and pushes if asked. It rejects a request that did not come from its own page. Tests: `tests/test_serve_local.py`, on a copy of the project with a local git remote. |
 | `tools/add_player.py` | Adds a name to `data/players.json`. It refuses a name or alias that is already in use. |

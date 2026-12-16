@@ -4,6 +4,8 @@
 input{accent-color:rgb(var(--h))}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.seasonbar{display:flex;justify-content:flex-end;padding:6px 12px 0;font-size:13px;color:var(--mut)}
+.seasonbar select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:2px 6px;margin-left:4px}
 [role=tablist]{display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--bd);overflow-x:auto;flex:none}
 [role=tab]{font:inherit;color:var(--mut);background:none;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;padding:8px 14px;cursor:pointer;white-space:nowrap}
 [role=tab]:hover{color:var(--fg)}

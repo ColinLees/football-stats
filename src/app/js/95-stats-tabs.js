@@ -95,7 +95,7 @@ function renderH2H(){
  h+='<details style="margin-top:4px"><summary>All '+all.length+' matches</summary>'+all.map(x=>'<div class="am">'+chip(x)+' <span class="t">Match '+(x.i+1)+' &middot; '+fmtS(x.date)+' &middot; '+x.k+(x.ws!=null?' &middot; '+Math.max(x.ws,x.cs)+'-'+Math.min(x.ws,x.cs):'')+'</span></div>').join('')+'</details>';
  $('hd').innerHTML=h;
  // grid
- const reg=names.filter(p=>G[p]>=15),g=pairGrid(d,reg),mk=hs.mode;
+ const reg=names.filter(p=>G[p]>=regThreshold(d.length)),g=pairGrid(d,reg),mk=hs.mode;
  let t='<tr><th class="r"></th>'+reg.map(p=>'<th class="v">'+esc(p)+'</th>').join('')+'</tr>';
  reg.forEach(x=>{t+='<tr><th class="r">'+esc(x)+'</th>'+reg.map(y=>{
   if(x===y)return '<td class="x"></td>';

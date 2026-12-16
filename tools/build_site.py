@@ -1,13 +1,14 @@
 """Build the Tuesday football site into dist/.
 
 Usage (from any folder):
-    python tools/build_site.py [--season 2026] [--data PATH] [--out PATH]
+    python tools/build_site.py [--data-root PATH] [--out PATH]
 
-Reads the match data and the page templates in src/, and writes:
-    dist/index.html               all tabs in one page (the main file)
+Reads the match data of every season and the page templates in src/, and writes:
+    dist/index.html               all tabs in one page, for the newest season (the main file)
     dist/league-table.html        single pages, each usable alone
     dist/teammate-heatmap.html
     dist/team-combinations.html
+    dist/<year>/...               the same files for each season (the newest season too)
 The templates in src/ are never changed.
 """
 import argparse
@@ -55,6 +56,11 @@ def patch(page, pattern, new):
     return out
 
 
+def regular_threshold(n):
+    """Games needed to count as a regular: 15 of 44 matches, scaled to the season so far (at least 2)."""
+    return max(2, int(n * 15 / 44 + 0.5))
+
+
 def compute(d):
     """Data for the heat map, the combinations page and the league table."""
     G = collections.Counter()
@@ -62,7 +68,8 @@ def compute(d):
         for p in m['whites'] + m['colours']:
             G[p] += 1
     players = [p for p, _ in sorted(G.items(), key=lambda x: (-x[1], x[0]))]
-    reg = [p for p in players if G[p] >= 15]  # "regular" = 15 or more games
+    thr = regular_threshold(len(d))
+    reg = [p for p in players if G[p] >= thr]  # "regular" = about a third of the season's games
 
     C = collections.Counter()
     for m in d:
@@ -104,67 +111,133 @@ def compute(d):
     return heat, combos, M
 
 
-def build_pages(d):
+def season_text(s, season):
+    return s.replace('@@YEAR@@', str(season))
+
+
+def adjustments_for(adj, d):
+    """What the pages need from adjustments.json: the match index it starts at and the player changes."""
+    if not adj:
+        return {'index': 10 ** 6, 'tt': {}, 'league_note': '', 'race_note': '', 'meta': None}
+    index = next((i for i, m in enumerate(d) if m['match_date'] >= adj['from_date']), 10 ** 6)
+    tt = {n: [v['wins'], v['draws']] for n, v in adj['players'].items()}
+    meta = {'from_date': adj['from_date'], 'players': adj['players']}
+    return {'index': index, 'tt': tt, 'league_note': adj.get('league_note', ''),
+            'race_note': adj.get('race_note', ''), 'meta': meta}
+
+
+def build_pages(d, season, adj=None):
     heat, combos, M = compute(d)
     n = len(d)
+    nreg = sum(1 for g in heat['games'] if g >= regular_threshold(n))
     inferred = sum(1 for m in d if is_inferred(m))
+    a = adjustments_for(adj, d)
 
     def counts(s):  # the match counts in the page text
         s = re.sub(r'(\d+) of the \d+', lambda m: '%d of the %d' % (inferred, n), s)
-        return re.sub(r'in 2026, \d+ matches', 'in 2026, %d matches' % n, s)
+        thr = regular_threshold(n)
+        s = re.sub(r'(\d+) players with \d+\+ games', lambda m: '%d players with %d+ games' % (nreg, thr), s)
+        s = re.sub(r'\(\d+\+ games\)', '(%d+ games)' % thr, s)
+        s = re.sub(r'in %s, \d+ matches' % season, 'in %s, %d matches' % (season, n), s)
+        if inferred == 0:  # no inferred results: drop the sentences about them
+            s = re.sub(r' \d+ of the \d+ results had no result in the chat and were inferred from the season table \(marked "inferred"\)\.', '', s)
+            s = re.sub(r' \d+ of the \d+ results were inferred from the season table, which affects win %\.', '', s)
+        return s
 
-    league = patch(read(ROOT / 'src/pages/league-table.html'), r'(const M=)(\[.*?\])(;\nconst t=)',
-                   json.dumps(M, separators=(',', ':'), ensure_ascii=False))
-    heatmap = patch(read(ROOT / 'src/pages/teammate-heatmap.html'), r'(const D=)(\{.*?\})(;const P=)',
+    league = season_text(read(ROOT / 'src/pages/league-table.html'), season)
+    league = patch(league, r'(const M=)(\[.*?\])(;\nconst t=)', json.dumps(M, separators=(',', ':'), ensure_ascii=False))
+    league = patch(league, r'(const ADJ=)(\d+,TT=\{.*?\})(;\nfunction stand)',
+                   '%d,TT=%s' % (a['index'], json.dumps(a['tt'], separators=(',', ':'), ensure_ascii=False)))
+    league = league.replace('@@ADJNOTE@@', a['league_note'])
+    heatmap = patch(season_text(read(ROOT / 'src/pages/teammate-heatmap.html'), season), r'(const D=)(\{.*?\})(;const P=)',
                     json.dumps(heat, separators=(',', ':')))
-    comb = patch(read(ROOT / 'src/pages/team-combinations.html'), r"(const D=)(\{.*?\})(;let k=)",
+    comb = patch(season_text(read(ROOT / 'src/pages/team-combinations.html'), season), r"(const D=)(\{.*?\})(;let k=)",
                  json.dumps(combos, separators=(',', ':')))
     return [counts(league), counts(heatmap), counts(comb)]
 
 
-def read_app_template():
+def read_app_template(season, adj=None, d=None):
     """The app page: the shell in index.template.html with app.css and the js/*.js files put in."""
     app = ROOT / 'src' / 'app'
     css = read(app / 'app.css')
     js = ''.join(read(f) for f in sorted((app / 'js').glob('*.js')))
-    return read(app / 'index.template.html').replace('@@CSS@@', css).replace('@@JS@@', js)
+    page = read(app / 'index.template.html').replace('@@CSS@@', css).replace('@@JS@@', js)
+    return season_text(page, season).replace('@@RACENOTE@@', adjustments_for(adj, d or [])['race_note'])
 
 
-def build_index(pages, d, meta, players):
+def js_json(x):
+    return json.dumps(x, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
+
+
+def build_index(pages, d, meta, players, season, adj, seasons):
     frames = ''.join('<iframe id="f%d" title="%s" srcdoc="%s"%s></iframe>\n' % (
         i, PAGES[i][0], html.escape(pages[i], quote=True), '' if i == 0 else ' hidden')
         for i in range(3))
     buttons = ''.join('<button role="tab" aria-selected="%s" data-pane="%s">%s</button>' % (
         'true' if i == 0 else 'false', pane, label) for i, (label, pane) in enumerate(TABS))
-    def js(x):
-        return json.dumps(x, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
-    base, info, names = js(d), js(meta), js([p['name'] for p in players])
-    page = read_app_template()
-    return page.replace('@@BUTTONS@@', buttons).replace('@@FRAMES@@', frames).replace('@@BASE@@', base).replace('@@META@@', info).replace('@@PLAYERS@@', names)
+    meta = dict(meta, adjustments=adjustments_for(adj, d)['meta'])
+    page = read_app_template(season, adj, d)
+    return (page.replace('@@BUTTONS@@', buttons).replace('@@FRAMES@@', frames).replace('@@BASE@@', js_json(d))
+            .replace('@@META@@', js_json(meta)).replace('@@PLAYERS@@', js_json([p['name'] for p in players]))
+            .replace('@@SEASONS@@', js_json(seasons)))
+
+
+def season_links(years, latest, current, at_root):
+    """Menu entries (year and link) for the page of season `current`. The page is in the dist root when at_root is true."""
+    def href(y):
+        if at_root:
+            return 'index.html' if y == latest else '%s/index.html' % y
+        return '../index.html' if y == latest else ('index.html' if y == current else '../%s/index.html' % y)
+    return [{'year': int(y), 'href': href(y)} for y in sorted(years, reverse=True)]
+
+
+def load_checked(season, players):
+    meta, d = validate_data.load_season(season)
+    adj = validate_data.load_adjustments(season)
+    errors, warnings = validate_data.validate(meta, d, players)
+    errors += validate_data.check_adjustments(adj, season, d, players)
+    if meta.get('season') != int(season):
+        errors.append('The file says season %r but the folder is %s.' % (meta.get('season'), season))
+    for w in warnings:
+        print('warning (%s):' % season, w)
+    if errors:
+        for e in errors:
+            print('ERROR (%s):' % season, e)
+        sys.exit('Build stopped: the %s data has %d error(s). Fix them, or run tools/validate_data.py.' % (season, len(errors)))
+    return meta, d, adj
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--season', default='2026')
-    ap.add_argument('--data', help='match data file (default: data/seasons/<season>/matches.json)')
+    ap.add_argument('--data-root', help='data folder (default: data)')
     ap.add_argument('--out', default=str(ROOT / 'dist'), help='output folder (default: dist)')
     a = ap.parse_args()
-    data = Path(a.data) if a.data else ROOT / 'data' / 'seasons' / a.season / 'matches.json'
-    meta, d = validate_data.load_season(a.season, data)
+    if a.data_root:
+        validate_data.DATA = Path(a.data_root)
     players = validate_data.load_players()
-    errors, warnings = validate_data.validate(meta, d, players)
-    for w in warnings:
-        print('warning:', w)
-    if errors:
-        for e in errors:
-            print('ERROR:', e)
-        sys.exit('Build stopped: the match data has %d error(s). Fix them, or run tools/validate_data.py.' % len(errors))
-    pages = build_pages(d)
+    loaded = {}
+    for season in validate_data.list_seasons():
+        meta, d, adj = load_checked(season, players)
+        if not d:
+            print('Skipped season %s: it has no matches yet.' % season)
+            continue
+        loaded[season] = (meta, d, adj)
+    if not loaded:
+        sys.exit('No season with matches was found in %s.' % (validate_data.DATA / 'seasons'))
+    years = sorted(loaded)
+    latest = years[-1]
     out = Path(a.out)
-    for (label, name), text in zip(PAGES, pages):
-        write(out / name, text)
-    write(out / 'index.html', build_index(pages, d, meta, players))
-    print('Built %d matches from %s into %s' % (len(d), data, out))
+    for season in years:
+        meta, d, adj = loaded[season]
+        pages = build_pages(d, season, adj)
+        folders = [(out / season, False)] + ([(out, True)] if season == latest else [])
+        for folder, at_root in folders:
+            for (label, name), text in zip(PAGES, pages):
+                write(folder / name, text)
+            write(folder / 'index.html', build_index(pages, d, meta, players, season, adj,
+                                                    season_links(years, latest, season, at_root)))
+        print('Built season %s: %d matches%s' % (season, len(d), ' (newest, also in the main folder)' if season == latest else ''))
+    print('Output folder:', out)
 
 
 if __name__ == '__main__':

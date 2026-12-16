@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Most common team combinations</title>
-<meta name="claude:search" content="Ranked lists of the most common groups of three, four and five regular players who were on the same team in the 2026 Tuesday football games, with games together, wins, draws, losses and win percentage. Only players with 15 or more games are included.">
+<meta name="claude:search" content="Ranked lists of the most common groups of three, four and five regular players who were on the same team in the @@YEAR@@ Tuesday football games, with games together, wins, draws, losses and win percentage. Only players with 15 or more games are included.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--card:#fff;--bar:#1b7f5c;--w:#1b7f5c;--l:#c0504d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -24,7 +24,7 @@ h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
 @media (max-width:560px){.row{grid-template-columns:24px 1fr}.rec{grid-column:2;text-align:left}}
 </style></head><body>
 <h1>Most common team combinations</h1>
-<p class="s">Groups of regulars (the 16 players with 15+ games) who were on the same team most often in 2026. Bars show games together; win % counts outright wins only.</p>
+<p class="s">Groups of regulars (the 16 players with 15+ games) who were on the same team most often in @@YEAR@@. Bars show games together; win % counts outright wins only.</p>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
 <p class="note">Full six-player lineups almost never repeat: no complete team has played together more than twice, so this looks at the groups inside teams. Groups overlap, so a strong core of five also shows up in the lists of threes and fours. 10 of the 44 results were inferred from the season table, which affects win %.</p>
@@ -35,7 +35,8 @@ const names={3:'Trios',4:'Quartets',5:'Fives'};
 tabs.innerHTML=Object.keys(names).map(x=>'<button data-k="'+x+'">'+names[x]+'</button>').join('');
 function render(){
  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
- const max=D[k][0].g;
+ const max=D[k].length?D[k][0].g:1;
+ if(!D[k].length){list.innerHTML='<p class="s">Not enough regular players yet.</p>';return}
  list.innerHTML=D[k].map((r,i)=>{const l=r.g-r.w-r.d,pc=Math.round(100*r.w/r.g);
  const cls=pc>=55?'hi':pc<=40?'lo':'';
  return '<div class="row"><div class="rk">'+(i+1)+'</div><div class="nm">'+r.p.join(', ')+'</div><div class="rec"><b>'+r.g+'</b> games &middot; '+r.w+'W '+r.d+'D '+l+'L &middot; <b class="pct '+cls+'">'+pc+'%</b></div><div class="bar"><i style="width:'+(100*r.g/max)+'%"></i></div></div>';}).join('');

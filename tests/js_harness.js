@@ -1,5 +1,5 @@
 // Runs the pure functions from the app template in Node.
-// Usage: node js_harness.js <src/app folder> <matches.json>
+// Usage: node js_harness.js <src/app folder> <matches.json> [adjustments.json]
 // Prints one JSON object with results for the Python tests.
 const fs = require('fs');
 // argv[2] is the folder src/app. The harness reads every file in js/ in name order.
@@ -7,6 +7,9 @@ const jsDir = process.argv[2] + '/js';
 const html = fs.readdirSync(jsDir).sort().map(f => fs.readFileSync(jsDir + '/' + f, 'utf8')).join('');
 const data = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const d = data.matches;
+// argv[4] is the adjustments file of the season (optional). The page gets it as META.adjustments.
+const adjFile = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'utf8')) : null;
+const META = { schema_version: 2, season: data.season, adjustments: adjFile && { from_date: adjFile.from_date, players: adjFile.players } };
 d.forEach(m => { m.result.inferred = m.result.source === 'inferred'; });
 function block(name) {
   const a = html.indexOf('// <' + name + '>'), b = html.indexOf('// </' + name + '>');
@@ -16,7 +19,7 @@ function block(name) {
 const code = 'const cmp=(a,b)=>a<b?-1:a>b?1:0;\n' +
   block('compute') + block('stats') + block('predict') +
   '\nreturn {compute,raceData,walkForward,toM};';
-const f = new Function(code)();
+const f = new Function('META', code)(META);
 const c = f.compute(d);
 const race = f.raceData(d);
 const wf = f.walkForward(d, { lambda: 8 }, 10);

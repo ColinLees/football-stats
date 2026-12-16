@@ -1,5 +1,7 @@
 // <stats>
-const ADJ_DATE='2026-12-08',ADJ_PTS={'Colin':2,'Alex W':2},ADJ_W={'Colin':1,'Alex W':1};
+// Table corrections for a season (data/seasons/<year>/adjustments.json). Empty when a season has none.
+const ADJ_SRC=META.adjustments||{players:{}},ADJ_DATE=ADJ_SRC.from_date||'9999-12-31',ADJ_PTS={},ADJ_W={};
+Object.keys(ADJ_SRC.players||{}).forEach(p=>{const a=ADJ_SRC.players[p];ADJ_W[p]=a.wins;ADJ_PTS[p]=3*a.wins+a.draws});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function records(d){
  const R={};

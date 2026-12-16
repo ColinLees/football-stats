@@ -30,10 +30,10 @@ $('npb').addEventListener('click',addPlayer);
 $('np').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}});
 function say(t,k){const m=$('msg');m.textContent=t;m.className=k||''}
 
-function nextDate(){const l=merged().pop().match_date,d=new Date(l+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10)}
+function nextDate(){const l=BASE.concat(added).map(m=>m.match_date).sort(cmp).pop(),d=new Date(l+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10)}
 function drawAdded(){
  $('added').innerHTML=added.length?added.map((m,i)=>{const r=m.result,sc=r.whites_score!=null?' '+r.whites_score+'-'+r.colours_score:'';
-  return '<div class="am"><span class="t"><b>'+fmtD(m.match_date)+'</b>: '+(r.winner==='Draw'?'Draw':r.winner+' won')+sc+
+  return '<div class="am"><span class="t"><b>'+fmtD(m.match_date)+'</b>'+(inSeason(m)?'':' <span class="mu">('+m.match_date.slice(0,4)+' season)</span>')+': '+(r.winner==='Draw'?'Draw':r.winner+' won')+sc+
   ' <span class="mu">('+m.whites.length+' v '+m.colours.length+')</span></span><button type="button" data-del="'+i+'">Remove</button></div>'}).join(''):
   '<p class="mu" style="margin:0">No matches added yet.</p>';
  $('exp').disabled=false;$('clr').disabled=!added.length;
@@ -44,5 +44,5 @@ $('clr').addEventListener('click',()=>{added=[];save();drawAdded();refreshPages(
 $('exp').addEventListener('click',()=>{
  const out={schema_version:META.schema_version,season:META.season,matches:merged().map(m=>{const r=Object.assign({},m.result);delete r.inferred;return Object.assign({},m,{result:r})})};
  const blob=new Blob([JSON.stringify(out,null,4)+'\n'],{type:'application/json'}),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='matches.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+ a.href=URL.createObjectURL(blob);a.download='matches-'+META.season+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 

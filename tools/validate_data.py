@@ -1,7 +1,7 @@
 """Load and check the match data.
 
 Usage (from any folder):
-    python tools/validate_data.py [--season 2026]
+    python tools/validate_data.py [--season 2026]    (default: every season)
 
 Prints every problem found. It exits with code 1 if there is an error, and 0 if there are only
 warnings or nothing. The build (tools/build_site.py) runs the same checks and stops on an error.
@@ -21,13 +21,52 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'  # tests and tools can point this at another folder
 SCHEMA_VERSION = 2
 WINNERS = ('Whites', 'Colours', 'Draw')
 SOURCES = ('chat', 'inferred', 'manual')
 
 
 def season_dir(season):
-    return ROOT / 'data' / 'seasons' / str(season)
+    return DATA / 'seasons' / str(season)
+
+
+def list_seasons():
+    """Every season folder that has a matches.json, as sorted year strings."""
+    root = DATA / 'seasons'
+    if not root.is_dir():
+        return []
+    return sorted(p.name for p in root.iterdir() if p.is_dir() and p.name.isdigit() and (p / 'matches.json').is_file())
+
+
+def load_adjustments(season, path=None):
+    """The optional corrections to a season's league table (adjustments.json), or None."""
+    path = Path(path) if path else season_dir(season) / 'adjustments.json'
+    return load_json(path) if path.is_file() else None
+
+
+def check_adjustments(adj, season, matches, players):
+    """Return a list of error lines for an adjustments file."""
+    errors = []
+    if adj is None:
+        return errors
+    if adj.get('season') != int(season):
+        errors.append('adjustments.json: season must be %s.' % season)
+    d = parse_date(adj.get('from_date'))
+    if d is None or d.year != int(season):
+        errors.append('adjustments.json: from_date must be a date in %s.' % season)
+    elif not any(m['match_date'] >= adj['from_date'] for m in matches):
+        errors.append('adjustments.json: no match on or after from_date.')
+    names = {p['name'] for p in players} if players else None
+    for name, v in (adj.get('players') or {}).items():
+        if names is not None and name not in names:
+            errors.append('adjustments.json: "%s" is not in data/players.json.' % name)
+        if not (isinstance(v, dict) and all(isinstance(v.get(k), int) for k in ('wins', 'draws'))):
+            errors.append('adjustments.json: "%s" needs whole numbers for wins and draws.' % name)
+    for key in ('league_note', 'race_note'):
+        if key in adj and not isinstance(adj[key], str):
+            errors.append('adjustments.json: %s must be text.' % key)
+    return errors
 
 
 def load_json(path):
@@ -43,7 +82,7 @@ def load_season(season='2026', path=None):
 
 
 def load_players(path=None):
-    return load_json(path or ROOT / 'data' / 'players.json')['players']
+    return load_json(path or DATA / 'players.json')['players']
 
 
 def parse_date(s):
@@ -188,16 +227,27 @@ def check_table(matches, rows):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--season', default='2026')
+    ap.add_argument('--season', help='check one season (default: every season)')
     a = ap.parse_args(argv)
-    meta, matches = load_season(a.season)
-    errors, warnings = validate(meta, matches, load_players())
-    for w in warnings:
-        print('warning:', w)
-    for e in errors:
-        print('ERROR:', e)
-    print('%d matches checked: %d errors, %d warnings.' % (len(matches), len(errors), len(warnings)))
-    return 1 if errors else 0
+    seasons = [a.season] if a.season else list_seasons()
+    if not seasons:
+        print('ERROR: no season data found in %s.' % (DATA / 'seasons'))
+        return 1
+    players = load_players()
+    bad = 0
+    for season in seasons:
+        meta, matches = load_season(season)
+        errors, warnings = validate(meta, matches, players)
+        if meta.get('season') != int(season):
+            errors.append('The file says season %r but the folder is %s.' % (meta.get('season'), season))
+        errors += check_adjustments(load_adjustments(season), season, matches, players)
+        for w in warnings:
+            print('%s warning: %s' % (season, w))
+        for e in errors:
+            print('%s ERROR: %s' % (season, e))
+        print('%s: %d matches checked: %d errors, %d warnings.' % (season, len(matches), len(errors), len(warnings)))
+        bad += len(errors)
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':

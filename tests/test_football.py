@@ -21,6 +21,36 @@ LIVE = ROOT / 'data' / 'seasons' / '2026' / 'matches.json'
 TABLE = ROOT / 'data' / 'seasons' / '2026' / 'league-table-tony.json'
 
 
+ADJ_FIXTURE = ROOT / 'tests' / 'fixtures' / 'adjustments-2026.json'
+
+
+def make_data_root(base, seasons):
+    """Make a data folder for the build. `seasons` maps a year to (matches.json path, adjustments path or None)."""
+    root = Path(base) / 'data'
+    root.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / 'data' / 'players.json', root / 'players.json')
+    for year, (matches, adj) in seasons.items():
+        folder = root / 'seasons' / str(year)
+        folder.mkdir(parents=True)
+        shutil.copy(matches, folder / 'matches.json')
+        if adj:
+            shutil.copy(adj, folder / 'adjustments.json')
+    return root
+
+
+def earlier_season(year, count=12):
+    """A sample season built from the first matches of the 2026 fixture, moved back 364 days (still Tuesdays)."""
+    import datetime
+    doc = json.loads(FIXTURE.read_text(encoding='utf-8'))
+    doc['season'] = year
+    doc['matches'] = doc['matches'][:count]
+    shift = datetime.timedelta(days=364 * (2026 - year))
+    for m in doc['matches']:
+        for k in ('match_date', 'team_sheet_date'):
+            m[k] = (datetime.date.fromisoformat(m[k]) - shift).isoformat()
+    return doc
+
+
 def load(path):
     meta, matches = validate_data.load_season('2026', path)
     return meta, matches
@@ -28,9 +58,8 @@ def load(path):
 
 class LiveDataTests(unittest.TestCase):
     def test_live_data_is_valid(self):
-        meta, matches = load(LIVE)
-        errors, _ = validate_data.validate(meta, matches, validate_data.load_players())
-        self.assertEqual(errors, [])
+        run = subprocess.run([sys.executable, str(ROOT / 'tools' / 'validate_data.py')], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout)
 
     def test_live_data_starts_with_the_frozen_fixture(self):
         # The fixture holds the 44 matches known on 2026-12-12. New matches may follow them.
@@ -78,50 +107,111 @@ class FixtureTests(unittest.TestCase):
 
 
 class BuildTests(unittest.TestCase):
-    def test_build_output(self):
-        out = Path(tempfile.mkdtemp())
-        try:
-            subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'),
-                            '--data', str(FIXTURE), '--out', str(out)], check=True,
-                           capture_output=True, text=True)
-            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html', 'team-combinations.html'):
-                page = (out / name).read_text(encoding='utf-8')
-                self.assertNotIn('@@', page, name)
-            self.assertIn('44 matches', (out / 'index.html').read_text(encoding='utf-8'))
-        finally:
-            shutil.rmtree(out, ignore_errors=True)
+    def build(self, root, out):
+        return subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'),
+                               '--data-root', str(root), '--out', str(out)], capture_output=True, text=True)
 
-    def test_public_site_links(self):
-        out = Path(tempfile.mkdtemp())
+    def test_build_output(self):
+        tmp = Path(tempfile.mkdtemp())
         try:
-            # make_public_site.py reads the project dist/ folder, so build that one for this test.
-            subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py')], check=True, capture_output=True)
-            subprocess.run([sys.executable, str(ROOT / 'tools' / 'make_public_site.py')], check=True, capture_output=True)
-            pub = ROOT / 'public'
-            home = (pub / 'index.html').read_text(encoding='utf-8')
-            for page in ('league-table.html', 'teammate-heatmap.html'):
-                self.assertIn('href="%s"' % page, home)
-                text = (pub / page).read_text(encoding='utf-8')
-                for target in ('index.html', 'league-table.html', 'teammate-heatmap.html'):
-                    self.assertIn('href="%s"' % target, text, page)
-                self.assertEqual(text.count('aria-current="page"'), 1, page)
-            self.assertFalse((pub / 'team-combinations.html').exists())
-            self.assertFalse((pub / 'dist').exists())
+            root = make_data_root(tmp, {2026: (FIXTURE, ADJ_FIXTURE)})
+            run = self.build(root, tmp / 'out')
+            self.assertEqual(run.returncode, 0, run.stderr)
+            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html', 'team-combinations.html'):
+                for where in (tmp / 'out', tmp / 'out' / '2026'):
+                    page = (where / name).read_text(encoding='utf-8')
+                    self.assertNotIn('@@', page, name)
+            self.assertIn('44 matches', (tmp / 'out' / 'index.html').read_text(encoding='utf-8'))
+            league = (tmp / 'out' / 'league-table.html').read_text(encoding='utf-8')
+            self.assertIn('const ADJ=43,TT=', league)
+            self.assertIn('Tony\'s published table', league)
         finally:
-            shutil.rmtree(out, ignore_errors=True)
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_several_seasons(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            old = tmp / 'matches-2025.json'
+            old.write_text(json.dumps(earlier_season(2025)), encoding='utf-8')
+            root = make_data_root(tmp, {2025: (old, None), 2026: (FIXTURE, ADJ_FIXTURE)})
+            run = self.build(root, tmp / 'out')
+            self.assertEqual(run.returncode, 0, run.stderr)
+            out = tmp / 'out'
+            for name in ('index.html', 'league-table.html'):
+                self.assertTrue((out / '2025' / name).exists())
+                self.assertTrue((out / '2026' / name).exists())
+            # The main folder holds the newest season.
+            self.assertEqual((out / 'league-table.html').read_text(encoding='utf-8').count('"2026-01-13"'), 1)
+            main = (out / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('"year":2025,"href":"2025/index.html"', main)
+            self.assertIn('"year":2026,"href":"index.html"', main)
+            past = (out / '2025' / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('"year":2026,"href":"../index.html"', past)
+            self.assertIn('"year":2025,"href":"index.html"', past)
+            self.assertIn('"season":2025', past)
+            league = (out / '2025' / 'league-table.html').read_text(encoding='utf-8')
+            self.assertNotIn('Tony&#x27;s published table', league)
+            self.assertNotIn('@@', league)
+            self.assertIn('const ADJ=1000000,TT={}', league)   # a season without corrections
+            self.assertIn('2025 Tuesday football', league)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_public_site_has_every_season(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            old = tmp / 'matches-2025.json'
+            old.write_text(json.dumps(earlier_season(2025)), encoding='utf-8')
+            root = make_data_root(tmp, {2025: (old, None), 2026: (FIXTURE, ADJ_FIXTURE)})
+            self.assertEqual(self.build(root, tmp / 'dist').returncode, 0)
+            # make_public_site.py reads dist/ in the project folder, so run it on a copy of the tools.
+            work = tmp / 'work'
+            shutil.copytree(ROOT / 'tools', work / 'tools', ignore=shutil.ignore_patterns('__pycache__'))
+            shutil.copytree(tmp / 'dist', work / 'dist')
+            subprocess.run([sys.executable, str(work / 'tools' / 'make_public_site.py')], check=True, capture_output=True)
+            pub = work / 'public'
+            for where, season in ((pub, '2026'), (pub / '2026', '2026'), (pub / '2025', '2025')):
+                for page in ('league-table.html', 'teammate-heatmap.html', 'index.html'):
+                    text = (where / page).read_text(encoding='utf-8')
+                    self.assertEqual(text.count('aria-current="page"'), 1, (where, page))
+                    self.assertIn('<select aria-label="Season"', text)
+            root_page = (pub / 'league-table.html').read_text(encoding='utf-8')
+            self.assertIn('<option value="league-table.html" selected>2026</option>', root_page)
+            self.assertIn('<option value="2025/league-table.html">2025</option>', root_page)
+            old_page = (pub / '2025' / 'league-table.html').read_text(encoding='utf-8')
+            self.assertIn('<option value="../league-table.html">2026</option>', old_page)
+            self.assertIn('<option value="league-table.html" selected>2025</option>', old_page)
+            self.assertIn('Other seasons', (pub / 'index.html').read_text(encoding='utf-8'))
+            self.assertFalse((pub / 'team-combinations.html').exists())
+            self.assertFalse((pub / '2025' / 'index.html.bak').exists())
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
     def test_build_stops_on_bad_data(self):
         tmp = Path(tempfile.mkdtemp())
         try:
             data = json.loads(FIXTURE.read_text(encoding='utf-8'))
             data['matches'][0]['result']['source'] = 'guess'
-            bad = tmp / 'matches.json'
+            bad = tmp / 'bad.json'
             bad.write_text(json.dumps(data), encoding='utf-8')
-            run = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'),
-                                  '--data', str(bad), '--out', str(tmp / 'out')],
-                                 capture_output=True, text=True)
+            root = make_data_root(tmp, {2026: (bad, None)})
+            run = self.build(root, tmp / 'out')
             self.assertNotEqual(run.returncode, 0)
             self.assertFalse((tmp / 'out' / 'index.html').exists())
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_bad_adjustments_stop_the_build(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            adj = json.loads(ADJ_FIXTURE.read_text(encoding='utf-8'))
+            adj['players']['Nobody Known'] = {'wins': 1, 'draws': 0}
+            f = tmp / 'adj.json'
+            f.write_text(json.dumps(adj), encoding='utf-8')
+            root = make_data_root(tmp, {2026: (FIXTURE, f)})
+            run = self.build(root, tmp / 'out')
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn('Nobody Known', run.stdout)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -131,7 +221,7 @@ class JavaScriptParityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         run = subprocess.run(['node', str(ROOT / 'tests' / 'js_harness.js'),
-                              str(ROOT / 'src' / 'app'), str(FIXTURE)],
+                              str(ROOT / 'src' / 'app'), str(FIXTURE), str(ADJ_FIXTURE)],
                              check=True, capture_output=True, text=True)
         cls.js = json.loads(run.stdout)
         _, cls.matches = load(FIXTURE)
