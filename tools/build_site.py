@@ -7,6 +7,7 @@ Reads the match data of every season and the page templates in src/, and writes:
     dist/index.html               all tabs in one page, for the newest season (the main file)
     dist/league-table.html        single pages, each usable alone
     dist/teammate-heatmap.html
+    dist/player-profile.html
     dist/<year>/...               the same files for each season (the newest season too)
 The templates in src/ are never changed.
 """
@@ -27,13 +28,14 @@ import validate_data  # noqa: E402
 def is_inferred(m):
     return m['result'].get('source') == 'inferred'
 
-# Tab order of the combined page: (label, pane id). f0 and f1 are the two single pages.
+# Tab order of the combined page: (label, pane id). f0, f1 and f2 are the three single pages.
 TABS = [('Player league table', 'f0'), ('Title race', 'p-race'),
         ('Match predictor', 'p-pred'), ('Team picker', 'p-pick'),
-        ('Teammate heat map', 'f1'),
+        ('Teammate heat map', 'f1'), ('Player profile', 'f2'),
         ('Add a game day', 'add'), ('Settings', 'p-set')]
 PAGES = [('Player league table', 'league-table.html'),
-         ('Teammate heat map', 'teammate-heatmap.html')]
+         ('Teammate heat map', 'teammate-heatmap.html'),
+         ('Player profile', 'player-profile.html')]
 
 
 def read(path):
@@ -131,7 +133,11 @@ def build_pages(d, season, adj=None):
     league = league.replace('@@ADJNOTE@@', a['league_note'])
     heatmap = patch(season_text(read(ROOT / 'src/pages/teammate-heatmap.html'), season), r'(const D=)(\{.*?\})(;const P=)',
                     json.dumps(heat, separators=(',', ':')))
-    return [counts(league), counts(heatmap)]
+    profile = patch(season_text(read(ROOT / 'src/pages/player-profile.html'), season), r'(const M=)(\[.*?\])(;\nconst ADJ=)',
+                    json.dumps(M, separators=(',', ':'), ensure_ascii=False))
+    profile = patch(profile, r'(const ADJ=)(\d+,TT=\{.*?\})(;\n// <profile>)',
+                    '%d,TT=%s' % (a['index'], json.dumps(a['tt'], separators=(',', ':'), ensure_ascii=False)))
+    return [counts(league), counts(heatmap), counts(profile)]
 
 
 def read_app_template(season, adj=None, d=None):

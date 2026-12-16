@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Player profile</title>
+<meta name="claude:search" content="Player profile for the @@YEAR@@ Tuesday football games: a player's record, the team mates they played with most often, and their head to head record against every other player.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--h:15,110,86;--card:#fff;--up:#1b7f5c;--dn:#c0504d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d;--up:#3fb88f;--dn:#e07a77}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d;--up:#3fb88f;--dn:#e07a77}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px;max-width:1100px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}p.s{color:var(--mut);margin:0 0 14px}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.ctl label{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:6px}
+select,input[type=number],button{font:inherit;padding:7px 10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px}
+input[type=number]{width:64px}button{cursor:pointer}
+:focus-visible{outline:2px solid rgb(var(--h));outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.sum div{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:10px 12px}
+.sum b{display:block;font-size:20px}.sum span{color:var(--mut);font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:12px 14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap;font-size:13px}
+th{color:var(--mut);font-weight:500;font-size:12px;cursor:pointer;user-select:none}
+th.on{color:var(--fg);font-weight:700}
+th.l,td.l{text-align:left}
+td.l a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--mut)}
+td.l a:hover{border-bottom-style:solid}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}.mu{color:var(--mut)}
+.note{color:var(--mut);font-size:12px;margin:8px 0 0}
+.bar{display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--bd);vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:rgb(var(--h))}
+</style></head><body>
+<h1 id="ttl">Player profile</h1>
+<p class="s" id="sub">The team mates a player played with most often, and their record against every other player in @@YEAR@@.</p>
+<div class="ctl"><label>Player <select id="sel" aria-label="Player"></select></label>
+<label>Minimum games against <input type="number" id="min" value="3" min="1" step="1" aria-label="Minimum games against"></label></div>
+<div class="sum" id="sum"></div>
+<div class="cols">
+<div class="card"><h2>Most regular team mates</h2><table id="tg"></table><p class="note" id="tgn"></p></div>
+<div class="card"><h2>Head to head against other players</h2><table id="oh"></table><p class="note">Games where the two players were on opposite teams. Wins, draws and losses are from this player's side.</p></div>
+</div>
+<p class="note" id="adj"></p>
+<p class="note">Results marked inferred in the league table count as normal results here. A draw is a game but not a win.</p>
+<script>
+const M=[];
+const ADJ=1000000,TT={};
+// <profile>
+// One player's record from the match list M. Each match is [date, winner letter (W, C or D), whites score, colours score, inferred, whites, colours].
+// tog: for each team mate, the games together and the wins, draws and losses. opp: the same against each opponent.
+function profile(M,p){
+ const o={P:0,W:0,D:0,L:0,tog:{},opp:{}};
+ const add=(t,n,r)=>{const x=t[n]||(t[n]={g:0,W:0,D:0,L:0});x.g++;x[r]++};
+ M.forEach(m=>{
+  const side=m[5].indexOf(p)>=0?'W':m[6].indexOf(p)>=0?'C':null;if(!side)return;
+  const r=m[1]==='D'?'D':m[1]===side?'W':'L';
+  o.P++;o[r]++;
+  (side==='W'?m[5]:m[6]).forEach(n=>{if(n!==p)add(o.tog,n,r)});
+  (side==='W'?m[6]:m[5]).forEach(n=>add(o.opp,n,r));
+ });
+ return o;
+}
+// </profile>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const G={};M.forEach(m=>m[5].concat(m[6]).forEach(p=>G[p]=(G[p]||0)+1));
+const names=Object.keys(G).sort((a,b)=>G[b]-G[a]||(a<b?-1:1));
+$('sel').innerHTML=names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+' ('+G[n]+')</option>').join('');
+const pct=(w,g)=>g?Math.round(100*w/g):0;
+const st={tg:{k:'g',asc:false},oh:{k:'g',asc:false}};
+let cur=null,all=false;
+function table(id,data,min,limit){
+ const s=st[id],cols=[['n','Player','l'],['g','Games'],['W','W'],['D','D'],['L','L'],['pct','Win %']];
+ let rows=Object.keys(data).map(n=>{const x=data[n];return {n,g:x.g,W:x.W,D:x.D,L:x.L,pct:pct(x.W,x.g)}}).filter(r=>r.g>=min);
+ rows.sort((a,b)=>{let c=s.k==='n'?(a.n<b.n?-1:1):a[s.k]-b[s.k];if(!s.asc)c=-c;return c||b.g-a.g||(a.n<b.n?-1:1)});
+ const total=rows.length;if(limit)rows=rows.slice(0,limit);
+ let h='<tr>'+cols.map(c=>'<th class="'+(c[2]||'')+' '+(c[0]===s.k?'on':'')+'" data-t="'+id+'" data-k="'+c[0]+'">'+c[1]+(c[0]===s.k?(s.asc?' ▲':' ▼'):'')+'</th>').join('')+'</tr>';
+ rows.forEach(r=>{
+  const cls=id==='oh'?(r.pct>=55?'up':r.pct<=40?'dn':''):'';
+  h+='<tr><td class="l"><a href="#'+encodeURIComponent(r.n)+'" data-p="'+esc(r.n)+'">'+esc(r.n)+'</a></td><td>'+r.g+'</td><td>'+r.W+'</td><td>'+r.D+'</td><td>'+r.L+'</td><td class="'+cls+'">'+r.pct+'%</td></tr>';
+ });
+ if(!rows.length)h+='<tr><td class="l mu" colspan="6">No players with '+min+' or more games.</td></tr>';
+ $(id).innerHTML=h;
+ return total;
+}
+function draw(){
+ const p=cur,o=profile(M,p),min=Math.max(1,Math.floor(+$('min').value)||1);
+ $('ttl').textContent=p;
+ $('sum').innerHTML=[['Played',o.P],['Won',o.W],['Drawn',o.D],['Lost',o.L],['Win %',pct(o.W,o.P)+'%']].map(x=>'<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ const total=table('tg',o.tog,1,all?0:10);
+ $('tgn').innerHTML=total>10?'<button type="button" id="more">'+(all?'Show the top 10':'Show all '+total+' team mates')+'</button>':'';
+ table('oh',o.opp,min,0);
+ const a=TT[p];
+ $('adj').textContent=a?'The league table adds a correction for '+p+' ('+(a[0]>0?'+':'')+a[0]+' win, '+(a[1]>0?'+':'')+a[1]+' draw) from match '+(ADJ+1)+'. This page counts the match data only, so its totals differ from the league table by that correction.':'';
+}
+function setPlayer(n,fromHash){if(names.indexOf(n)<0)n=names[0];cur=n;all=false;$('sel').value=n;draw();
+ if(!fromHash){try{history.replaceState(null,'','#'+encodeURIComponent(n))}catch(e){}}}
+$('sel').addEventListener('change',()=>setPlayer($('sel').value));
+$('min').addEventListener('input',draw);
+document.addEventListener('click',e=>{
+ const th=e.target.closest('th[data-t]');
+ if(th){const s=st[th.dataset.t],k=th.dataset.k;if(s.k===k)s.asc=!s.asc;else{s.k=k;s.asc=k==='n'}draw();return}
+ if(e.target.id==='more'){all=!all;draw();return}
+ const a=e.target.closest('a[data-p]');if(a){e.preventDefault();setPlayer(a.dataset.p);window.scrollTo(0,0)}});
+window.addEventListener('hashchange',()=>setPlayer(decodeURIComponent(location.hash.slice(1)),true));
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='player')setPlayer(e.data.name)});
+setPlayer(decodeURIComponent(location.hash.slice(1))||names[0],true);
+</script></body></html>

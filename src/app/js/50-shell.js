@@ -13,8 +13,9 @@ function refreshPages(){
  const d=merged(),n=d.length,inf=d.filter(m=>m.result.inferred).length,{heat,thr,nreg}=compute(d);
  let a=patchBetween(templates[0],'const M=',';\nconst t=',JSON.stringify(toM(d)));
  let b=patchBetween(templates[1],'const D=',';const P=',JSON.stringify(heat));
+ let c=patchBetween(templates[2],'const M=',';\nconst ADJ=',JSON.stringify(toM(d)));
  const cnt=s=>s.replace(/(\d+) of the \d+/,inf+' of the '+n).replace(/(\d+) players with \d+\+ games/,nreg+' players with '+thr+'+ games').replace(/\(\d+\+ games\)/,'('+thr+'+ games)').replace(new RegExp('in '+META.season+', \\d+ matches'),'in '+META.season+', '+n+' matches');
- [a,b].forEach((h,i)=>{frames[i].srcdoc=cnt(h)});
+ [a,b,c].forEach((h,i)=>{frames[i].srcdoc=cnt(h)});
  renderStats();
 }
 

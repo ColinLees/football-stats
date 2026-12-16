@@ -1,8 +1,8 @@
 # Tuesday football stats
 
 Statistics for the weekly Tuesday football group. Two teams, Whites and Colours, play each week.
-The project turns the match record into one web page with seven tabs: the league table, a title race chart,
-a match predictor, a team picker, a teammate heat map, a form to add a game day, and settings.
+The project turns the match record into one web page with eight tabs: the league table, a title race chart,
+a match predictor, a team picker, a teammate heat map, a player profile, a form to add a game day, and settings.
 
 ## Quick start
 
@@ -32,7 +32,7 @@ The build also runs the data checks. It stops if the data has an error. To add a
 
 ## Publish on GitHub Pages
 
-The workflow `.github/workflows/pages.yml` checks the data, runs the tests, builds the site and publishes it. It runs on each push to `main`. Only the league table and the heat map are published. The combined page holds all match data, so it stays local.
+The workflow `.github/workflows/pages.yml` checks the data, runs the tests, builds the site and publishes it. It runs on each push to `main`. Only the league table, the heat map and the player profile are published. The combined page holds all match data, so it stays local.
 
 Set up once:
 

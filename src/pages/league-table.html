@@ -24,6 +24,9 @@ td{text-align:center;font-size:13px;border-radius:4px;padding:6px 4px;cursor:def
 td.p{text-align:left;font-weight:600;font-size:14px;white-space:nowrap}
 td.r{color:var(--mut);width:28px}td.c{font-size:11px;white-space:nowrap}
 td.pts{font-weight:700}
+.pf{visibility:hidden;margin-left:8px;font-size:11px;font-weight:500;color:var(--mut);text-decoration:none;border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
+tr:hover .pf,tr:focus-within .pf,.pf:focus-visible{visibility:visible}.pf:hover{color:var(--fg);border-color:var(--mut)}
+@media (hover:none){.pf{visibility:visible}}
 .up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mut)}
 .leg{color:var(--mut);font-size:12px;margin-top:8px}
 :root{--pw:#3b6fb6;--pc:#c98a1b}
@@ -93,13 +96,15 @@ function render(){
  let h='<tr>'+H.map((x,i)=>'<th title="'+x[2]+'" class="'+(i==1?'n ':'')+(x[0]===sk?'on':'')+'" data-k="'+x[0]+'">'+x[1]+(x[0]===sk?(asc?' ▲':' ▼'):'')+'</th>').join('')+'</tr>';
  list.forEach(r=>{
   const a=r.Pts/maxp,bg='rgba(var(--h),'+(0.06+0.94*a).toFixed(2)+')',col=a>.55?'#fff':'inherit';
-  h+='<tr data-n="'+r.name+'"><td class="r">'+r.rank+'</td><td class="p">'+r.name+(r.adj?'*':'')+'</td><td>'+r.P+'</td><td>'+r.W+(r.adj?'*':'')+'</td><td>'+r.D+(r.adj?'*':'')+'</td><td>'+r.L+'</td><td class="pts" style="background:'+bg+';color:'+col+'">'+r.Pts+(r.adj?'*':'')+'</td></tr>';});
+  h+='<tr data-n="'+r.name+'"><td class="r">'+r.rank+'</td><td class="p">'+r.name+(r.adj?'*':'')+' <a class="pf" href="player-profile.html#'+encodeURIComponent(r.name)+'" data-name="'+r.name+'" title="Open the profile of '+r.name+'">Profile &rsaquo;</a></td><td>'+r.P+'</td><td>'+r.W+(r.adj?'*':'')+'</td><td>'+r.D+(r.adj?'*':'')+'</td><td>'+r.L+'</td><td class="pts" style="background:'+bg+';color:'+col+'">'+r.Pts+(r.adj?'*':'')+'</td></tr>';});
  t.innerHTML=h;
 }
 t.addEventListener('click',e=>{const th=e.target.closest('th');if(th&&th.dataset.k!=='null'){const k=th.dataset.k;if(k===sk)asc=!asc;else{sk=k;asc=(k==='rank'||k==='name'||k==='L');}render();}});
 function show(e){const tr=e.target.closest('tr[data-n]');if(!tr)return;const r=rows.find(x=>x.name===tr.dataset.n);
  info.textContent=(r.adj?'* Tony\'s table figures. ':'')+r.name+': '+r.P+' played, '+r.W+' won ('+Math.round(100*r.W/r.P)+'%), '+r.D+' drawn, '+r.L+' lost, '+r.Pts+' pts ('+(r.Pts/r.P).toFixed(2)+' per game)';}
 t.addEventListener('mouseover',show);t.addEventListener('click',show);
+// Inside the app the link opens the Player profile tab. On its own page it is a normal link.
+t.addEventListener('click',e=>{const l=e.target.closest('a.pf');if(!l||window.parent===window)return;e.preventDefault();window.parent.postMessage({type:'profile',name:l.dataset.name},'*')});
 sel.addEventListener('change',()=>{cur=+sel.value;build();});
 prev.addEventListener('click',()=>{if(cur>0){cur--;build();}});
 next.addEventListener('click',()=>{if(cur<M.length-1){cur++;build();}});

@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
     ('league-table.html', 'Player league table', 'Points, wins and draws for each player, match by match.'),
     ('teammate-heatmap.html', 'Teammate heat map', 'How often each pair of players shared a team.'),
+    ('player-profile.html', 'Player profile', 'A player\'s most regular team mates and head to head record.'),
 ]
 # Same colours as the two pages, so the home page and the menu bar match them.
 THEME = (':root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--h:15,110,86;--card:#fff}'

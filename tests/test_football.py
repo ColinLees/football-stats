@@ -143,7 +143,7 @@ class BuildTests(unittest.TestCase):
             root = make_data_root(tmp, {2026: (FIXTURE, ADJ_FIXTURE)})
             run = self.build(root, tmp / 'out')
             self.assertEqual(run.returncode, 0, run.stderr)
-            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html'):
+            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html', 'player-profile.html'):
                 for where in (tmp / 'out', tmp / 'out' / '2026'):
                     page = (where / name).read_text(encoding='utf-8')
                     self.assertNotIn('@@', page, name)
@@ -197,7 +197,7 @@ class BuildTests(unittest.TestCase):
             subprocess.run([sys.executable, str(work / 'tools' / 'make_public_site.py')], check=True, capture_output=True)
             pub = work / 'public'
             for where, season in ((pub, '2026'), (pub / '2026', '2026'), (pub / '2025', '2025')):
-                for page in ('league-table.html', 'teammate-heatmap.html', 'index.html'):
+                for page in ('league-table.html', 'teammate-heatmap.html', 'player-profile.html', 'index.html'):
                     text = (where / page).read_text(encoding='utf-8')
                     self.assertEqual(text.count('aria-current="page"'), 1, (where, page))
                     self.assertIn('<select aria-label="Season"', text)
@@ -257,6 +257,27 @@ class JavaScriptParityTests(unittest.TestCase):
         self.assertEqual(self.js['heat']['mat'], heat['mat'])
         self.assertEqual(self.js['heat']['top'], [list(x) for x in heat['top']])
         self.assertEqual(self.js['heat']['low'], [list(x) for x in heat['low']])
+
+    def test_player_profile_matches_python(self):
+        for p, got in self.js['prof'].items():
+            exp = {'P': 0, 'W': 0, 'D': 0, 'L': 0, 'tog': {}, 'opp': {}}
+            for m in self.matches:
+                side = 'Whites' if p in m['whites'] else 'Colours' if p in m['colours'] else None
+                if not side:
+                    continue
+                w = m['result']['winner']
+                r = 'D' if w == 'Draw' else 'W' if w == side else 'L'
+                exp['P'] += 1
+                exp[r] += 1
+                mates, others = (m['whites'], m['colours']) if side == 'Whites' else (m['colours'], m['whites'])
+                for kind, group in (('tog', [x for x in mates if x != p]), ('opp', others)):
+                    for x in group:
+                        e = exp[kind].setdefault(x, {'g': 0, 'W': 0, 'D': 0, 'L': 0})
+                        e['g'] += 1
+                        e[r] += 1
+            self.assertEqual(got, exp, p)
+        self.assertEqual(self.js['prof']['Sam']['P'], 1)   # a player with one game
+        self.assertEqual(self.js['prof']['Matt']['P'], 35)
 
     def test_final_standings(self):
         pts = self.js['final']['pts']

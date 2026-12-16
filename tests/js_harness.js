@@ -20,6 +20,12 @@ const code = 'const cmp=(a,b)=>a<b?-1:a>b?1:0;\n' +
   block('compute') + block('stats') + block('predict') +
   '\nreturn {compute,raceData,walkForward,toM};';
 const f = new Function('META', code)(META);
+// The player profile function lives in the profile page, between // <profile> markers.
+const pageText = fs.readFileSync(process.argv[2] + '/../pages/player-profile.html', 'utf8');
+const pa = pageText.indexOf('// <profile>'), pb = pageText.indexOf('// </profile>');
+const profile = new Function(pageText.slice(pa, pb) + '\nreturn profile;')();
+const prof = {};
+['Matt', 'Colin', 'Sam'].forEach(p => { prof[p] = profile(f.toM(d), p); });
 const c = f.compute(d);
 const race = f.raceData(d);
 const wf = f.walkForward(d, { lambda: 8 }, 10);
@@ -33,4 +39,4 @@ wf.forEach((p, i) => {
   const pick = p.w > p.c ? 'Whites' : 'Colours';
   if (pick === w) hit++;
 });
-console.log(JSON.stringify({ heat: c.heat, final: race[race.length - 1], hit, decisive, colours }));
+console.log(JSON.stringify({ prof, heat: c.heat, final: race[race.length - 1], hit, decisive, colours }));
