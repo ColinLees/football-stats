@@ -13,6 +13,7 @@ for m in d:
     for p in m['whites']+m['colours']: G[p]+=1
 players=[p for p,_ in sorted(G.items(),key=lambda x:(-x[1],x[0]))]
 n=len(players); N=len(d)
+NI=sum(1 for m in d if m['result'].get('source')=='inferred')  # matches whose winner came from the league table
 F='Arial'
 f_n=Font(name=F,size=10); f_b=Font(name=F,size=10,bold=True); f_h=Font(name=F,size=10,bold=True,color='FFFFFF')
 f_t=Font(name=F,size=14,bold=True); f_s=Font(name=F,size=9,italic=True,color='666666'); f_in=Font(name=F,size=10,bold=True,color='0000FF')
@@ -45,7 +46,7 @@ for r,m in enumerate(d,2):
 md.freeze_panes='H2'
 for c,w in zip('ABCDEFG',[13,15,9,9,10,9,22]): md.column_dimensions[c].width=w
 for c in range(P0,P0+n): md.column_dimensions[L(c)].width=4.5
-md.cell(N+3,1,'W = player was on Whites, C = on Colours. Final teams after substitutions, taken from the WhatsApp chat. Yellow rows: no result was posted in the chat, so the winner was inferred from the final season table.').font=f_s
+md.cell(N+3,1,'W = player was on Whites, C = on Colours. Final teams after substitutions. Yellow rows: the winner was inferred from the final season table.').font=f_s
 last=P0+n-1
 def col(i): 
     c=L(P0+i); return f"'Match Data'!${c}$2:${c}${N+1}"
@@ -184,7 +185,7 @@ chart(1,'Highest win % together','A18','2E8B57'); chart(5,'Lowest win % together
 # ---------- Summary ----------
 sm=wb.create_sheet('Summary',0)
 sm['A1']='Tuesday football 2026: who plays with whom'; sm['A1'].font=f_t
-sm['A2']='Built from the WhatsApp team sheets: 44 matches, final teams after substitutions.'; sm['A2'].font=f_s
+sm['A2']='Built from the match data: %d matches, final teams after substitutions.'%N; sm['A2'].font=f_s
 reg=[p for p in players if G[p]>=15]
 rp=[tuple(sorted(x)) for x in itertools.combinations(reg,2)]
 top=sorted(rp,key=lambda p:(-co[p],p))[:10]
@@ -206,8 +207,8 @@ notes=['Notes',
  'Regulars = players with 15 or more games. Pairs involving occasional players are left out of the lists above, but they are all in the matrices and the Pairs sheet.',
  'Teammate Games: heat map of games on the same team. Win % Together: heat map of the share of those games the pair won (change the minimum games in cell B3).',
  'Win % counts only outright wins; a draw is not a win. Win % = wins / games together.',
- '10 matches had no result in the chat. Their winners were inferred from the final season table (flagged on Match Data), so win % for pairs in those games carries some uncertainty.',
- '"Matt new" (1 game) is kept separate from Matt. The 15 Dec match is not included because the chat export ends on 12 Dec.',
+ ('%d matches have a winner inferred from the final season table (flagged on Match Data), so win %% for pairs in those games carries some uncertainty.'%NI if NI else 'Every winner comes from a recorded result.'),
+ '"Matt new" (1 game) is kept separate from Matt.',
  'All counts are formulas that read from the Match Data sheet. Edit a team or result there and everything updates.']
 for k,t in enumerate(notes):
     x=sm.cell(18+k,1,t); x.font=f_b if k==0 else f_n

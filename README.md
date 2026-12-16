@@ -65,8 +65,8 @@ The word "regular" means a player who played in about a third of the matches of 
 | `tests/` | The automatic tests and a frozen copy of the data. |
 | `src/` | The page templates. The build copies the data into them. Do not edit `dist/`. |
 | `tools/` | The build command and the other tools. |
-| `docs/` | `project-notes.md` (how the project works, decisions, known gaps) and `chat-reading-rules.md`. |
-| `private/` | The chat export and the phone number map. Never commit this folder. |
+| `docs/` | `project-notes.md` (how the project works, decisions, known gaps). |
+| `private/` | An old chat export and a phone number map, kept as a record. Never commit this folder. |
 | `dist/` | The built site. It is generated, so it is not committed. |
 
 ## Add a match
@@ -86,11 +86,11 @@ Without the server, press **Export this season (JSON)** and save the file over `
 
 ## Rules for the data
 
-- A result with `source` set to `inferred` was not posted in the chat. The league table gave it. Pages show these results as inferred.
+- A result with `source` set to `inferred` is an old 2026 result that the league table gave. Pages show these results as inferred. New matches have `source` set to `manual`.
 - Tony's league table has arithmetic errors for two players (Colin and Alex W). The league table page shows his figures with an asterisk. See `docs/project-notes.md`, section 6.
 - The match predictor has little proven skill. The page says so.
 
 ## Privacy
 
-The chat export has phone numbers and personal messages. It must stay in `private/`. Do not publish it.
+The old chat export has phone numbers and personal messages. It must stay in `private/`. Do not publish it.
 Check the notes in `matches.json` for personal details before you publish the data.

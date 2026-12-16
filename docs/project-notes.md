@@ -23,7 +23,6 @@ data/seasons/2026/
 private/                          never committed (see .gitignore)
   2026-whatsapp-chat.md           the source chat (phone numbers of group members)
   phone-number-map.md             who each phone number is
-  archive/                        two old versions of the match data, kept only for provenance
 src/
   app/index.template.html         the page shell and the tab markup (placeholders for CSS, JS and data)
   app/app.css                     all styles
@@ -32,10 +31,8 @@ src/
 tools/
   build_site.py                   ONE command that builds everything into dist/
   build_workbook.py               builds the Excel workbook into dist/exports/
-  chat/                           parse_chat.py and view_chat.py (read the private chat)
-  archive/                        build_matches_from_chat.py (old, not maintained)
 dist/                             generated, never committed: index.html, three single pages, exports/
-docs/                             project-notes.md (this file), chat-reading-rules.md
+docs/                             project-notes.md (this file)
 (tests/ and .github/ are added in phases 2 and 3)
 ```
 
@@ -78,9 +75,9 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
 
 One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season. Table corrections for a season are in its `adjustments.json` (the build checks it). The working files for the 2026 inference (`inputs/matches-before-inference.json`, `league-table-tony.json`, `tools/infer_missing_results.py`, `tools/archive/migrate_to_v2.py`) were deleted on 16 Dec 2026 after the season was locked. They are still in git history, in commit `1b1d406`. A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). 2026 was locked on 16 Dec 2026 with 45 matches. `tools/build_workbook.py` still works on 2026 only.
 
-## 4. Reading the chat: rules that matter
+## 4. Adding game data
 
-See `docs/chat-reading-rules.md` for the name rules and the list of substitutions. The phone number map is private (`private/phone-number-map.md`) and is not in the repository.
+From 16 Dec 2026 the owner adds game data directly in the app (the Add a game day tab and the local server), not from the WhatsApp chat. The chat-reading tools and rules were removed. The private chat export and phone number map stay in `private/` only as a record. The data of 2026 came from the chat, so its `source` values are `chat` and `inferred`. New matches use `manual`. Section 6 explains how the 10 inferred results were found.
 
 ## 5. Fixes already in place (and what they replaced)
 
@@ -130,8 +127,6 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 | `tools/add_player.py` | Adds a name to `data/players.json`. It refuses a name or alias that is already in use. |
 | `tests/` | Run `python -m unittest discover -s tests`. The tests cover the data, the build, and the JavaScript calculations (Node is needed for those). `tests/fixtures/matches-2026-44.json` is a frozen copy of the data for 44 matches. |
 | `tools/build_workbook.py` | Builds `dist/exports/player-combinations-2026.xlsx`. All counts are formulas over a `Match Data` sheet. The file has no stored values, so recalculate it in Excel or LibreOffice before use. |
-| `tools/chat/parse_chat.py`, `view_chat.py` | Parse the private chat into messages (saved in `private/messages.pkl`) and print any date range, for reading team sheets and results. |
-| `tools/archive/build_matches_from_chat.py` | Old and not maintained. It holds the hand-typed teams and results from the chat. The same data is now in `matches.json`. |
 
 ## 8. The deliverables
 
@@ -168,7 +163,6 @@ Sanity checks if you rebuild (44 matches): league table leaders are Colin 66*, M
 2. **The 15 Dec match has not been played yet.** The chat export ends on 12 Dec, and the teams are not made. Tony called it the last game of the year and a title decider. Add it as match 45 when it is played (use the Add tab). Tony's table used for inference was "ahead of" that game.
 3. **Inferred results are not facts.** Any statistic involving the 10 inferred matches (league points, win % together, form, streaks, head to head) carries that uncertainty. The pages say so, and the workbook flags them in yellow. The owner decided that they stay flagged.
 4. **Only 31 of 44 matches have scores.** Any goal statistic would use fewer matches.
-5. **Chat parsing is manual.** Team sheets are free text with nicknames and on-the-day edits, so `tools/archive/build_matches_from_chat.py` was hand-entered. A new match must be read and added by hand, using section 4, or entered in the Add tab.
 6. **Added matches live in the browser.** Export them and rebuild (section 8) to keep them. Clearing browser data removes them.
 7. **Privacy.** The chat export contains phone numbers and personal chatter. Do not publish it.
 8. **Jan 13** has no messages at all in the export (no heading for that day), so its team sheet comes from 9 Jan and its result is also inferred. The owner confirmed that the 9 Jan sheet is correct.
