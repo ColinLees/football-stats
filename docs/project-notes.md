@@ -30,7 +30,7 @@ src/
   app/app.css                     all styles
   app/js/*.js                     the code, one file per area, joined in name order (10-data, 20-compute, 30-stats, 40-predict-model, 50-shell, 60-add-form, 70-local-server, 80-predictor-tab, 85-league-predictions, 90-team-picker, 95-stats-tabs, 99-settings)
   pages/                          templates for the league table, title race, heat map and player profile pages
-tools/                            build, check, lock, serve and workbook tools (section 7)
+tools/                            build, check, lock, serve and workbook tools (section 6)
 tests/                            unit tests and fixtures
 dist/                             generated, never committed: index.html, four single pages, exports/
 public/                           generated, never committed: the public site
@@ -66,7 +66,7 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
 - "Regular" = about a third of the season's games (`regular_threshold` in Python, `regThreshold` in JavaScript; 15 games for 44 matches).
 - Win % together = wins / games together. A draw is a game but not a win.
 
-## 3b. Seasons
+## 4. Seasons
 
 One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season.
 
@@ -74,11 +74,11 @@ Table corrections for a season are in its `adjustments.json` (the build checks i
 
 A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). A locked season cannot be edited, and the build and the server refuse changes to it. 2026 was locked on 16 Dec 2026 with 45 matches. `tools/build_workbook.py` works on 2026 only.
 
-## 4. Adding game data
+## 5. Adding game data
 
 The owner adds game data in the app: the Add a game day tab and the local server (`python tools/serve_local.py`). The server writes `matches.json`, rebuilds, commits, and pushes if asked. The private chat export and phone number map, if present, stay in `private/` only as a record and are never published.
 
-## 7. Tools
+## 6. Tools
 
 Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed. The workbook tool also needs `openpyxl` (`pip install -r requirements.txt`).
 
@@ -91,13 +91,13 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 | `tests/` | Run `python -m unittest discover -s tests`. The tests cover the data, the build, and the JavaScript calculations (Node is needed for those). `tests/fixtures/matches-2026-44.json` is a frozen copy of the data for 44 matches. |
 | `tools/build_workbook.py` | Builds `dist/exports/player-combinations-2026.xlsx`. All counts are formulas over a `Match Data` sheet. The file has no stored values, so recalculate it in Excel or LibreOffice before use. |
 
-## 8. The deliverables
+## 7. The deliverables
 
 **Shared page design** (keep consistent): CSS variables `--bg #fafaf8`, `--fg #1d1d1b`, `--mut #6b6b66`, `--bd #dcdcd6`, `--card #fff`, accent hue `15,110,86` (dark mode `80,200,160`), up/down colours `#1b7f5c`/`#c0504d`. Each page supports dark mode, is a single self-contained HTML file with no external scripts, uses `viewport-fit=cover` with safe-area padding, and has a `claude:search` meta tag.
 
 **Combined page** (`dist/index.html`). Tabs, in order: Player league table, Title race, Match predictor, Team picker, Teammate heat map, Player profile, Add a game day, Settings. (Form and streaks, Head to head and Team combinations were removed on 16 Dec 2026.) The page works offline and follows the system light or dark setting. The address ends in `#0` to `#7` to link to a tab. The first, fifth and sixth tabs are the single pages inside iframes. The other seven are drawn by the combined page itself. All the data tabs update when a match is added.
 
-- **Player league table**: Played/Won/Drawn/Lost/Points, sortable columns, a dropdown plus arrow buttons to see the table after any match. The dropdown shows only "Match N · date". The banner has the match title, then a line with the result, then the two team lists. No team name is bold. Rank change arrows compare with the previous match. A green bar marks players in the selected match. Colin and Alex W have asterisks from match 44 (section 3b). Under the table, a "Predicted outcome" section shows, for the selected match, the model's chances of a Whites win, a draw, and a Colours win, the model pick, the actual result, and whether the pick was right. A folded list shows every prediction and a total (right picks of decisive matches, against always picking Colours). Each prediction is made only from the matches before it (walk-forward) and needs at least 10 earlier matches, so matches 1 to 10 have none. The league page does not hold the model. The combined page calculates the predictions and sends them to the page with `postMessage` after the page says it is ready, so the section stays hidden when the standalone page is opened alone. On the 44 matches the model picked the winner in 14 of 27 decisive matches (52%). Always picking Colours gave 16 (59%).
+- **Player league table**: Played/Won/Drawn/Lost/Points, sortable columns, a dropdown plus arrow buttons to see the table after any match. The dropdown shows only "Match N · date". The banner has the match title, then a line with the result, then the two team lists. No team name is bold. Rank change arrows compare with the previous match. A green bar marks players in the selected match. Colin and Alex W have asterisks from match 44 (section 4). Under the table, a "Predicted outcome" section shows, for the selected match, the model's chances of a Whites win, a draw, and a Colours win, the model pick, the actual result, and whether the pick was right. A folded list shows every prediction and a total (right picks of decisive matches, against always picking Colours). Each prediction is made only from the matches before it (walk-forward) and needs at least 10 earlier matches, so matches 1 to 10 have none. The league page does not hold the model. The combined page calculates the predictions and sends them to the page with `postMessage` after the page says it is ready, so the section stays hidden when the standalone page is opened alone. On the 44 matches the model picked the winner in 14 of 27 decisive matches (52%). Always picking Colours gave 16 (59%).
 - **Title race** (`src/pages/title-race.html`): line chart of points or rank after each match. Choose up to 8 players (players with 10 or more games are listed); the default is the top 5. Hover or touch for each match. The order of ranks uses the league table rules, and the Colin and Alex W adjustment is included.
 - **Match predictor**: the user puts players on Whites and Colours (any team sizes, and new names are allowed). The tab shows the chance of a Whites win, a draw, and a Colours win, a likely range for each, and a plain verdict ("Too close to call" when Whites and Colours are within 5 points). See "How the predictor works" below.
 - **Team picker**: the user marks who is playing (2 to 16 players, new names allowed) and the tab suggests five balanced splits. Each shows the chances of a Whites win, a draw, and a Colours win. It tests every possible split and ranks them by how close the Whites and Colours chances are, using the Match predictor ratings. **Rule: when Tony and Jon C are both playing, Tony is always on Whites and Jon C is always on Colours.** The rule is the `RULE_W` and `RULE_C` constants in `src/app/index.template.html`. With an odd number of players, the teams differ by one, and the user can choose which team gets the extra player. Shuffle shows other near-equal options. "Open in predictor" sends a split to the Match predictor tab. Balance is only as good as the ratings, which have little proven skill (see the predictor note below).
@@ -118,18 +118,18 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 
 Sanity checks if you rebuild (44 matches): league table leaders are Colin 66*, Matt 65, Carl 62; top teammates are Carl and Joe (24 games), Colin and Alex W (23), Tony and Joe (22); lowest regular pair is Tony and Jon C (1 game together). The longest winning run is 6 games (Colin) and the longest unbeaten run is 10 games (Matt). Matt's team won 11 of 14 games against Tony's team.
 
-## 9. Known gaps and risks
+## 8. Known gaps and risks
 
 1. **Only some matches have scores.** Any goal statistic would use fewer matches.
-2. **Added matches live in the browser** until you save them with the local server. Export them and rebuild (section 8) to keep them. Clearing browser data removes them.
+2. **Added matches live in the browser** until you save them with the local server. Export them and rebuild (section 7) to keep them. Clearing browser data removes them.
 3. **Privacy.** Do not publish private files. `private/` is ignored by git. The public site refuses pages that hold raw result text or team sheet dates.
-4. **Small samples.** Win rates for players with few games are not reliable. The tabs use minimum game settings for this reason. The Match predictor is the most affected (section 8).
+4. **Small samples.** Win rates for players with few games are not reliable. The tabs use minimum game settings for this reason. The Match predictor is the most affected (section 7).
 
-## 10. Decisions made and open questions
+## 9. Decisions made and open questions
 
 **Decided by the owner**
 - Game data is entered with the application, not imported.
-- 2026 is locked. Colin and Alex W show a correction in the league table (section 3b).
+- 2026 is locked. Colin and Alex W show a correction in the league table (section 4).
 - The public site has four pages: Player league table, Title race, Teammate heat map, Player profile.
 
 **Still open**

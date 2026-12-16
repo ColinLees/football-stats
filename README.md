@@ -86,7 +86,7 @@ Without the server, press **Export this season (JSON)** and save the file over `
 ## Rules for the data
 
 - New matches have `source` set to `manual`. The older labels `chat` and `inferred` stay valid only for the locked 2026 data.
-- The league table and the title race show a correction for Colin and Alex W (one more win and one fewer draw from match 44 of 2026), with an asterisk. See `docs/project-notes.md`, section 3b.
+- The league table and the title race show a correction for Colin and Alex W (one more win and one fewer draw from match 44 of 2026), with an asterisk. See `docs/project-notes.md`, section 4.
 - The match predictor has little proven skill. The page says so.
 
 ## Privacy
