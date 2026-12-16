@@ -166,13 +166,34 @@ def build_index(pages, d, meta, players, season, adj, seasons):
             .replace('@@SEASONS@@', js_json(seasons)))
 
 
-def season_links(years, latest, current, at_root):
-    """Menu entries (year and link) for the page of season `current`. The page is in the dist root when at_root is true."""
+def season_links(years, latest, current, at_root, upcoming=()):
+    """Menu entries (year and link) for the page of season `current`. The page is in the dist root when at_root is true.
+    A season in `upcoming` has no matches yet."""
     def href(y):
         if at_root:
             return 'index.html' if y == latest else '%s/index.html' % y
         return '../index.html' if y == latest else ('index.html' if y == current else '../%s/index.html' % y)
-    return [{'year': int(y), 'href': href(y)} for y in sorted(years, reverse=True)]
+    return [dict({'year': int(y), 'href': href(y)}, **({'upcoming': True} if y in upcoming else {})) for y in sorted(years, reverse=True)]
+
+
+UPCOMING_STYLE = (':root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--h:15,110,86;--card:#fff}'
+                  '@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d}}'
+                  'body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;'
+                  'padding:20px 16px 40px;max-width:1100px;margin-inline:auto}h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}'
+                  '.up{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:16px;box-shadow:inset 0 3px 0 rgb(var(--h));max-width:560px}'
+                  '.up b{font-size:17px}.up p{margin:8px 0 0}a{color:rgb(var(--h))}')
+
+
+def upcoming_page(season, latest, title):
+    """A page for a season with no matches yet. It says that the season is coming and links to the newest season."""
+    return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>%s %s</title>'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+            '<style>%s</style></head><body>'
+            '<h1>%s</h1><p class="s">Tuesday football, %s season.</p>'
+            '<div class="up"><b>The %s season has not started yet.</b>'
+            '<p>No match has been played. This page will show the %s statistics after the first match.</p>'
+            '<p><a href="../index.html">See the %s season</a></p></div></body></html>\n'
+            % (html.escape(title), season, UPCOMING_STYLE, html.escape(title), season, season, season, latest))
 
 
 def load_checked(season, players):
@@ -200,28 +221,36 @@ def main():
     if a.data_root:
         validate_data.DATA = Path(a.data_root)
     players = validate_data.load_players()
-    loaded = {}
+    loaded, upcoming = {}, []
     for season in validate_data.list_seasons():
         meta, d, adj = load_checked(season, players)
-        if not d:
-            print('Skipped season %s: it has no matches yet.' % season)
+        if not d:  # no matches yet: the season gets an "upcoming" page
+            upcoming.append(season)
             continue
         loaded[season] = (meta, d, adj)
     if not loaded:
         sys.exit('No season with matches was found in %s.' % (validate_data.DATA / 'seasons'))
     years = sorted(loaded)
-    latest = years[-1]
+    latest = years[-1]  # the newest season that has matches; it is also the main page
+    menu = sorted(years + upcoming)
     out = Path(a.out)
     for season in years:
         meta, d, adj = loaded[season]
         pages = build_pages(d, season, adj)
+        (out / season / '.upcoming').unlink(missing_ok=True)  # the season has matches now
         folders = [(out / season, False)] + ([(out, True)] if season == latest else [])
         for folder, at_root in folders:
             for (label, name), text in zip(PAGES, pages):
                 write(folder / name, text)
             write(folder / 'index.html', build_index(pages, d, meta, players, season, adj,
-                                                    season_links(years, latest, season, at_root)))
+                                                    season_links(menu, latest, season, at_root, upcoming)))
         print('Built season %s: %d matches%s' % (season, len(d), ' (newest, also in the main folder)' if season == latest else ''))
+    for season in upcoming:
+        for label, name in PAGES:
+            write(out / season / name, upcoming_page(season, latest, label))
+        write(out / season / 'index.html', upcoming_page(season, latest, 'Tuesday football'))
+        write(out / season / '.upcoming', '')
+        print('Built season %s: upcoming (no matches yet)' % season)
     print('Output folder:', out)
 
 

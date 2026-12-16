@@ -217,6 +217,46 @@ class BuildTests(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_upcoming_season(self):
+        # A season with no matches gets pages that say it is coming. The newest season with matches stays the main page.
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            empty = tmp / 'matches-2027.json'
+            empty.write_text(json.dumps({'schema_version': 2, 'season': 2027, 'matches': []}), encoding='utf-8')
+            root = make_data_root(tmp, {2026: (FIXTURE, ADJ_FIXTURE), 2027: (empty, None)})
+            self.assertEqual(self.build(root, tmp / 'dist').returncode, 0)
+            dist = tmp / 'dist'
+            self.assertIn('"year":2026,"href":"index.html"', (dist / 'index.html').read_text(encoding='utf-8'))
+            self.assertIn('"year":2027,"href":"2027/index.html","upcoming":true', (dist / 'index.html').read_text(encoding='utf-8'))
+            for name in ('index.html', 'league-table.html', 'title-race.html', 'teammate-heatmap.html', 'player-profile.html'):
+                page = (dist / '2027' / name).read_text(encoding='utf-8')
+                self.assertIn('The 2027 season has not started yet.', page, name)
+            work = tmp / 'work'
+            shutil.copytree(ROOT / 'tools', work / 'tools', ignore=shutil.ignore_patterns('__pycache__'))
+            shutil.copytree(dist, work / 'dist')
+            subprocess.run([sys.executable, str(work / 'tools' / 'make_public_site.py')], check=True, capture_output=True)
+            pub = work / 'public'
+            self.assertIn('Tuesday football 2026', (pub / 'index.html').read_text(encoding='utf-8'))
+            for name in ('index.html', 'league-table.html', 'title-race.html'):
+                page = (pub / '2027' / name).read_text(encoding='utf-8')
+                self.assertIn('has not started yet', page, name)
+                self.assertEqual(page.count('aria-current="page"'), 1, name)
+                self.assertIn('<option value="league-table.html" selected>2027</option>'.replace('league-table.html', name), page)
+            root_page = (pub / 'league-table.html').read_text(encoding='utf-8')
+            self.assertIn('<option value="2027/league-table.html">2027</option>', root_page)
+            # When the season gets its first match the upcoming marker goes away.
+            first = json.loads(FIXTURE.read_text(encoding='utf-8'))
+            first['season'] = 2027
+            first['matches'] = [dict(first['matches'][0], match_date='2027-01-12', team_sheet_date='2027-01-12')]
+            first['matches'][0]['result']['source'] = 'manual'
+            empty.write_text(json.dumps(first), encoding='utf-8')
+            shutil.copy(empty, root / 'seasons' / '2027' / 'matches.json')
+            self.assertEqual(self.build(root, dist).returncode, 0)
+            self.assertFalse((dist / '2027' / '.upcoming').exists())
+            self.assertIn('"2027-01-12"', (dist / 'league-table.html').read_text(encoding='utf-8'))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_build_stops_on_bad_data(self):
         tmp = Path(tempfile.mkdtemp())
         try:

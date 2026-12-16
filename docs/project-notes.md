@@ -68,7 +68,7 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
 
 ## 4. Seasons
 
-One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season.
+One folder per year in `data/seasons/`. The newest season is the default page. A season whose `matches.json` has an empty `matches` list is **upcoming**: the build writes pages that say the season has not started (`dist/<year>/.upcoming` marks it), the season menu lists it, and the main page stays on the newest season with matches. `data/seasons/2027/` is an upcoming season. The first match saved for it (through the local server) makes it a normal season and the new main page. A match dated in a year with no folder creates that season.
 
 Table corrections for a season are in its `adjustments.json` (the build checks it). 2026 has one: Colin and Alex W each get one more win and one fewer draw from match 44 (8 Dec) onward. The league table and the title race show them with an asterisk and a footnote. The player profile and the heat map count the match data only.
 

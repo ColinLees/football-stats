@@ -55,9 +55,13 @@ def nav(current_name, seasons, latest, current, at_root):
             '</select></label></nav>')
 
 
-def home_page(season, seasons, latest, at_root):
-    cards = ''.join('<a class="card" href="%s"><b>%s</b><span>%s</span></a>' % (n, html.escape(t), html.escape(d))
-                    for n, t, d in PAGES)
+def home_page(season, seasons, latest, at_root, upcoming=()):
+    if season in upcoming:
+        cards = ('<div class="card" style="margin-top:16px"><b>The %s season has not started yet.</b>'
+                 '<span>No match has been played. The statistics will show here after the first match.</span></div>' % season)
+    else:
+        cards = ''.join('<a class="card" href="%s"><b>%s</b><span>%s</span></a>' % (n, html.escape(t), html.escape(d))
+                        for n, t, d in PAGES)
     older = ''
     if len(seasons) > 1:
         links = ''.join('<a href="%s">%s</a>' % (page_href(at_root, latest, season, y, 'index.html'), y)
@@ -76,7 +80,8 @@ def main():
     seasons = sorted(p.name for p in dist.iterdir() if p.is_dir() and p.name.isdigit()) if dist.is_dir() else []
     if not seasons:
         sys.exit('Missing the season folders in dist/. Run python tools/build_site.py first.')
-    latest = seasons[-1]
+    upcoming = {s for s in seasons if (dist / s / '.upcoming').exists()}  # seasons with no matches yet
+    latest = [s for s in seasons if s not in upcoming][-1]  # the newest season with matches
     for season in seasons:
         for name, _, _ in PAGES:
             f = dist / season / name
@@ -100,7 +105,7 @@ def main():
                     sys.exit('Stopped: %s has an unexpected layout.' % (dist / season / name))
                 text = text.replace('</head><body>', NAV_STYLE + '</head><body>' + nav(name, seasons, latest, season, at_root), 1)
                 (folder / name).write_text(text, encoding='utf-8')
-            (folder / 'index.html').write_text(home_page(season, seasons, latest, at_root), encoding='utf-8')
+            (folder / 'index.html').write_text(home_page(season, seasons, latest, at_root, upcoming), encoding='utf-8')
             count += len(PAGES) + 1
     (out / '.nojekyll').write_text('', encoding='utf-8')
     print('Wrote', out, 'with', count, 'pages for seasons', ', '.join(seasons))

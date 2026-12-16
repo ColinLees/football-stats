@@ -49,6 +49,8 @@ Each year has its own folder in `data/seasons/`, for example `data/seasons/2026/
 
 To start a new season, add the first match of the new year in the Add a game day tab. Use **Save to project**. The server creates `data/seasons/<year>/matches.json`. Dates in a season must be in that year.
 
+A season with an empty `matches` list is upcoming, for example `data/seasons/2027/matches.json`. It shows in the Season menu, and its pages say that the season has not started. The first match you save for it makes it a normal season and the new default.
+
 A season can have an `adjustments.json` file. It lists wins and draws to add to some players from one date, and the text for the footnote. See `data/seasons/2026/adjustments.json`.
 
 When a season ends, lock it: `python tools/lock_season.py 2026`. A locked season keeps a fingerprint of its matches and `adjustments.json`. The data checks, the build and the tests fail if either file changes. The local server refuses to add matches to it, and the Add tab asks for a date in the next year. To fix a mistake on purpose, run `python tools/lock_season.py 2026 --unlock`, fix it, and lock it again.

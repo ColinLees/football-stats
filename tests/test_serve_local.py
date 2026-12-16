@@ -26,6 +26,7 @@ class ServeLocalTests(unittest.TestCase):
         for folder in ('data', 'tools', 'src'):
             shutil.copytree(ROOT / folder, cls.work / folder, ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copy(ROOT / '.gitignore', cls.work / '.gitignore')
+        shutil.rmtree(cls.work / 'data' / 'seasons' / '2027', ignore_errors=True)  # the tests start the 2027 season themselves
         run('git', 'init', '-q', '-b', 'main', cls.work.as_posix(), cwd=cls.tmp)
         for k, v in (('user.name', 'Test'), ('user.email', 'test@example.com')):
             run('git', 'config', k, v, cwd=cls.work)
