@@ -20,6 +20,7 @@ function refreshPages(){
 }
 
 
+if(META.locked){const lm=document.getElementById('lockmsg');if(lm)lm.hidden=false}
 // Season menu: each choice is a link to that season's page. The chosen tab stays chosen.
 (function(){const m=document.getElementById('season');if(!m)return;
  m.innerHTML=SEASONS.map(s=>'<option value="'+s.href+'"'+(String(s.year)===String(META.season)?' selected':'')+'>'+s.year+'</option>').join('');

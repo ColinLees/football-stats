@@ -16,6 +16,7 @@ The match date is unique, so it is also the id of the match.
 """
 import argparse
 import datetime
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -78,7 +79,27 @@ def load_season(season='2026', path=None):
     data = load_json(path or season_dir(season) / 'matches.json')
     if not isinstance(data, dict) or 'matches' not in data:
         raise ValueError('The match file must be an object with a "matches" list (format version 2).')
-    return {'schema_version': data.get('schema_version'), 'season': data.get('season')}, data['matches']
+    meta = {'schema_version': data.get('schema_version'), 'season': data.get('season')}
+    if data.get('locked'):
+        meta['locked'] = True
+        meta['lock_checksum'] = data.get('lock_checksum')
+    return meta, data['matches']
+
+
+def lock_checksum(matches, adjustments):
+    """A fingerprint of everything that a locked season must not change: the matches and the table corrections."""
+    text = json.dumps({'matches': matches, 'adjustments': adjustments}, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def check_lock(season, meta, matches, adjustments):
+    """Error lines for a locked season whose data changed. An unlocked season has none."""
+    if not meta.get('locked'):
+        return []
+    if meta.get('lock_checksum') != lock_checksum(matches, adjustments):
+        return ['Season %s is locked, but its matches or adjustments.json changed. Undo the change. '
+                'To change a locked season on purpose, run python tools/lock_season.py %s --unlock first.' % (season, season)]
+    return []
 
 
 def load_players(path=None):
@@ -240,7 +261,9 @@ def main(argv=None):
         errors, warnings = validate(meta, matches, players)
         if meta.get('season') != int(season):
             errors.append('The file says season %r but the folder is %s.' % (meta.get('season'), season))
-        errors += check_adjustments(load_adjustments(season), season, matches, players)
+        adj = load_adjustments(season)
+        errors += check_adjustments(adj, season, matches, players)
+        errors += check_lock(season, meta, matches, adj)
         for w in warnings:
             print('%s warning: %s' % (season, w))
         for e in errors:

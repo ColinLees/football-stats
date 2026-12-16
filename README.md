@@ -52,6 +52,8 @@ To start a new season, add the first match of the new year in the Add a game day
 
 A season can have an `adjustments.json` file. It lists wins and draws to add to some players from one date, and the text for the footnote. See `data/seasons/2026/adjustments.json`.
 
+When a season ends, lock it: `python tools/lock_season.py 2026`. A locked season keeps a fingerprint of its matches and `adjustments.json`. The data checks, the build and the tests fail if either file changes. The local server refuses to add matches to it, and the Add tab asks for a date in the next year. To fix a mistake on purpose, run `python tools/lock_season.py 2026 --unlock`, fix it, and lock it again.
+
 The word "regular" means a player who played in about a third of the matches of the season so far (15 of 44 matches in 2026).
 
 ## Where things are

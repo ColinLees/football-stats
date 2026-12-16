@@ -79,7 +79,7 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
 
 ## 3b. Seasons
 
-One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season. Table corrections for a season are in its `adjustments.json` (the build checks it). `tools/infer_missing_results.py` and `tools/build_workbook.py` still work on 2026 only.
+One folder per year in `data/seasons/`. The newest season is the default page. A season with no matches is skipped. A match dated in a new year, saved through the local server, creates that season. Table corrections for a season are in its `adjustments.json` (the build checks it). A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). 2026 was locked on 16 Dec 2026 with 45 matches. `tools/infer_missing_results.py` and `tools/build_workbook.py` still work on 2026 only.
 
 ## 4. Reading the chat: rules that matter
 

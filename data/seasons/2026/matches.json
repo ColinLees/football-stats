@@ -1,6 +1,8 @@
 {
     "schema_version": 2,
     "season": 2026,
+    "locked": true,
+    "lock_checksum": "c83b5a8f3c8a4096637a2f119b87f739bdf28e9e5d4f39c7add4cc627681250a",
     "matches": [
         {
             "team_sheet_date": "2026-01-09",

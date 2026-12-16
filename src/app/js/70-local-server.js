@@ -38,6 +38,7 @@ $('mf').addEventListener('submit',e=>{
  const last=BASE[BASE.length-1].match_date;
  if(!date)return say('Choose the match date.','err');
  const yr=date.slice(0,4);
+ if(META.locked&&yr===String(META.season))return say('Season '+META.season+' is locked. Choose a date in '+(META.season+1)+' or later to start the next season.','err');
  if(yr<String(META.season))return say('This page is for the '+META.season+' season. Open the '+yr+' season to add a match from '+yr+'.','err');
  if(yr>String(META.season)&&SEASONS.some(s=>String(s.year)===yr))return say('The '+yr+' season already exists. Choose it in the Season menu, then add the match there.','err');
  if(date<=last)return say('The date must be after the last match on file ('+fmtD(last)+').','err');

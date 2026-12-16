@@ -175,7 +175,8 @@ def build_index(pages, d, meta, players, season, adj, seasons):
         for i in range(3))
     buttons = ''.join('<button role="tab" aria-selected="%s" data-pane="%s">%s</button>' % (
         'true' if i == 0 else 'false', pane, label) for i, (label, pane) in enumerate(TABS))
-    meta = dict(meta, adjustments=adjustments_for(adj, d)['meta'])
+    meta = {k: v for k, v in meta.items() if k != 'lock_checksum'}
+    meta['adjustments'] = adjustments_for(adj, d)['meta']
     page = read_app_template(season, adj, d)
     return (page.replace('@@BUTTONS@@', buttons).replace('@@FRAMES@@', frames).replace('@@BASE@@', js_json(d))
             .replace('@@META@@', js_json(meta)).replace('@@PLAYERS@@', js_json([p['name'] for p in players]))
@@ -196,6 +197,7 @@ def load_checked(season, players):
     adj = validate_data.load_adjustments(season)
     errors, warnings = validate_data.validate(meta, d, players)
     errors += validate_data.check_adjustments(adj, season, d, players)
+    errors += validate_data.check_lock(season, meta, d, adj)
     if meta.get('season') != int(season):
         errors.append('The file says season %r but the folder is %s.' % (meta.get('season'), season))
     for w in warnings:

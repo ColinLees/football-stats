@@ -30,7 +30,10 @@ $('npb').addEventListener('click',addPlayer);
 $('np').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}});
 function say(t,k){const m=$('msg');m.textContent=t;m.className=k||''}
 
-function nextDate(){const l=BASE.concat(added).map(m=>m.match_date).sort(cmp).pop(),d=new Date(l+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10)}
+function nextDate(){const l=BASE.concat(added).map(m=>m.match_date).sort(cmp).pop();
+ if(META.locked&&l.slice(0,4)<=String(META.season)){ // locked season: the next match starts the next year, on its first Tuesday
+  const j=new Date((META.season+1)+'-01-01T00:00:00Z');j.setUTCDate(j.getUTCDate()+(2-j.getUTCDay()+7)%7);return j.toISOString().slice(0,10)}
+ const d=new Date(l+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10)}
 function drawAdded(){
  $('added').innerHTML=added.length?added.map((m,i)=>{const r=m.result,sc=r.whites_score!=null?' '+r.whites_score+'-'+r.colours_score:'';
   return '<div class="am"><span class="t"><b>'+fmtD(m.match_date)+'</b>'+(inSeason(m)?'':' <span class="mu">('+m.match_date.slice(0,4)+' season)</span>')+': '+(r.winner==='Draw'?'Draw':r.winner+' won')+sc+

@@ -29,6 +29,8 @@ class ServeLocalTests(unittest.TestCase):
         run('git', 'init', '-q', '-b', 'main', cls.work.as_posix(), cwd=cls.tmp)
         for k, v in (('user.name', 'Test'), ('user.email', 'test@example.com')):
             run('git', 'config', k, v, cwd=cls.work)
+        # The real 2026 season is locked. The tests need an open season, so unlock the copy.
+        run(sys.executable, str(cls.work / 'tools' / 'lock_season.py'), '2026', '--unlock', cwd=cls.tmp)
         run('git', 'add', '-A', cwd=cls.work)
         run('git', 'commit', '-q', '-m', 'start', cwd=cls.work)
         run('git', 'init', '-q', '--bare', cls.remote.as_posix(), cwd=cls.tmp)
@@ -78,20 +80,20 @@ class ServeLocalTests(unittest.TestCase):
 
     def test_1_status_and_page(self):
         code, st = self.call('/api/status?season=2026')
-        self.assertEqual((code, st['ok'], st['matches'], st['branch'], st['seasons']), (200, True, 44, 'main', ['2026']))
+        self.assertEqual((code, st['ok'], st['matches'], st['branch'], st['seasons']), (200, True, 45, 'main', ['2026']))
         with urllib.request.urlopen(self.url + '/') as r:
             self.assertIn(b'Tuesday football stats', r.read())
         with urllib.request.urlopen(self.url + '/2026/index.html') as r:
             self.assertIn(b'"season":2026', r.read())
 
     def test_2_rejects_foreign_origin_and_bad_data(self):
-        good = {'season': 2026, 'new_matches': [self.new_match('2026-12-15')]}
+        good = {'season': 2026, 'new_matches': [self.new_match('2026-12-22')]}
         self.assertEqual(self.call('/api/save', good, origin=False)[0], 403)
-        unknown = self.new_match('2026-12-15', whites=['Tony', 'Nobody Known'])
+        unknown = self.new_match('2026-12-22', whites=['Tony', 'Nobody Known'])
         code, res = self.call('/api/save', {'season': 2026, 'new_matches': [unknown]})
         self.assertEqual(code, 422)
         self.assertIn('Nobody Known', ' '.join(res['details']))
-        self.assertEqual(len(self.current()), 44)
+        self.assertEqual(len(self.current()), 45)
         duplicate = self.new_match('2026-12-08')
         self.assertEqual(self.call('/api/save', {'season': 2026, 'new_matches': [duplicate]})[0], 422)
         wrong_year = self.new_match('2027-01-05')
@@ -100,21 +102,21 @@ class ServeLocalTests(unittest.TestCase):
         self.assertEqual(self.call('/api/save', {'season': 2020, 'new_matches': [self.new_match('2020-01-07')]})[0], 409)
 
     def test_3_save_then_publish(self):
-        code, res = self.call('/api/save', {'season': 2026, 'new_matches': [self.new_match('2026-12-15')], 'publish': False})
+        code, res = self.call('/api/save', {'season': 2026, 'new_matches': [self.new_match('2026-12-22')], 'publish': False})
         self.assertEqual(code, 200, res)
         self.assertTrue(res['committed'] and not res['pushed'])
         saved = self.current()
-        self.assertEqual(len(saved), 45)
-        self.assertEqual(saved[44]['result']['source'], 'manual')
-        self.assertNotIn('inferred', saved[44]['result'])
-        self.assertEqual(run('git', 'log', '-1', '--format=%s', cwd=self.work).strip(), 'Add match: 2026-12-15')
+        self.assertEqual(len(saved), 46)
+        self.assertEqual(saved[45]['result']['source'], 'manual')
+        self.assertNotIn('inferred', saved[45]['result'])
+        self.assertEqual(run('git', 'log', '-1', '--format=%s', cwd=self.work).strip(), 'Add match: 2026-12-22')
         self.assertEqual(run('git', 'status', '--porcelain', cwd=self.work).strip(), '')
-        code, res = self.call('/api/save', {'season': 2026, 'new_matches': [self.new_match('2026-12-22')], 'publish': True})
+        code, res = self.call('/api/save', {'season': 2026, 'new_matches': [self.new_match('2026-12-29')], 'publish': True})
         self.assertEqual(code, 200, res)
         self.assertTrue(res['pushed'])
         self.assertEqual(run('git', 'rev-parse', 'main', cwd=self.work), run('git', 'rev-parse', 'main', cwd=self.remote))
         with urllib.request.urlopen(self.url + '/league-table.html') as r:
-            self.assertIn(b'2026-12-22', r.read())
+            self.assertIn(b'2026-12-29', r.read())
 
     def test_4_refuses_when_file_has_uncommitted_changes(self):
         path = self.work / 'data/seasons/2026/matches.json'
@@ -140,7 +142,17 @@ class ServeLocalTests(unittest.TestCase):
         code, st = self.call('/api/status?season=2027')
         self.assertEqual((st['matches'], st['seasons']), (2, ['2026', '2027']))
         # The 2026 season is still unchanged.
-        self.assertEqual(self.current()[43]['match_date'], '2026-12-08')
+        self.assertEqual(self.current()[44]['match_date'], '2026-12-15')
+
+    def test_6_a_locked_season_takes_no_matches(self):
+        run(sys.executable, str(self.work / 'tools' / 'lock_season.py'), '2026', cwd=self.work)
+        try:
+            code, res = self.call('/api/save', {'season': 2026, 'new_matches': [self.new_match('2026-12-29')]})
+            self.assertEqual(code, 409, res)
+            self.assertIn('locked', res['message'])
+            self.assertTrue(self.call('/api/status?season=2026')[1]['locked'])
+        finally:
+            run('git', 'checkout', '--', 'data', cwd=self.work)
 
 
 if __name__ == '__main__':

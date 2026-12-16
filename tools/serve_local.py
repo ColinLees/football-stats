@@ -52,7 +52,8 @@ def status(season):
     branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
     remote = git('remote', 'get-url', 'origin').stdout.strip()
     count = len(validate_data.load_season(season)[1]) if str(season) in seasons else 0
-    return {'ok': True, 'season': int(season), 'matches': count, 'seasons': seasons, 'branch': branch,
+    locked = bool(str(season) in seasons and validate_data.load_season(season)[0].get('locked'))
+    return {'ok': True, 'season': int(season), 'matches': count, 'locked': locked, 'seasons': seasons, 'branch': branch,
             'can_publish': bool(remote)}
 
 
@@ -69,6 +70,8 @@ def save(season, new_matches, publish):
     existing = validate_data.list_seasons()
     if path.is_file():
         meta, current = validate_data.load_season(season, path)
+        if meta.get('locked'):
+            raise SaveError('Season %d is locked, so nothing was saved. Matches in a new year start a new season.' % season, 409)
         creating = False
     else:
         if existing and season < int(existing[-1]):
@@ -79,11 +82,6 @@ def save(season, new_matches, publish):
         if not isinstance(m.get('result'), dict):
             raise SaveError('A match has no result.')
         m['result']['source'] = 'manual'
-    candidate = [clean_result(m) for m in current] + new
-    errors, warnings = validate_data.validate(meta, candidate, validate_data.load_players())
-    if errors:
-        raise SaveError('The new matches did not pass the data checks. Nothing was saved.', 422, errors)
-
     branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
     if branch != 'main':
         raise SaveError('The project is on branch "%s", not "main". Nothing was saved.' % branch, 409)
@@ -91,6 +89,11 @@ def save(season, new_matches, publish):
     dirty = git('status', '--porcelain', '--', rel).stdout.strip()
     if dirty:
         raise SaveError('%s has changes that are not committed. Commit or undo them first.' % path.name, 409)
+
+    candidate = [clean_result(m) for m in current] + new
+    errors, warnings = validate_data.validate(meta, candidate, validate_data.load_players())
+    if errors:
+        raise SaveError('The new matches did not pass the data checks. Nothing was saved.', 422, errors)
 
     before = None if creating else path.read_text(encoding='utf-8')
     doc = {'schema_version': meta['schema_version'], 'season': meta['season'], 'matches': candidate}

@@ -106,6 +106,38 @@ class FixtureTests(unittest.TestCase):
         self.assertTrue(errors)
 
 
+class LockTests(unittest.TestCase):
+    def test_2026_is_locked_and_unchanged(self):
+        meta, matches = load(LIVE)
+        self.assertTrue(meta.get('locked'))
+        adj = validate_data.load_adjustments('2026')
+        self.assertEqual(validate_data.check_lock('2026', meta, matches, adj), [])
+
+    def test_a_change_to_a_locked_season_is_found(self):
+        meta, matches = load(LIVE)
+        adj = validate_data.load_adjustments('2026')
+        changed = json.loads(json.dumps(matches))
+        changed[0]['result']['winner'] = 'Draw' if changed[0]['result']['winner'] != 'Draw' else 'Whites'
+        self.assertTrue(validate_data.check_lock('2026', meta, changed, adj))
+        adj2 = json.loads(json.dumps(adj))
+        adj2['players']['Colin']['wins'] = 2
+        self.assertTrue(validate_data.check_lock('2026', meta, matches, adj2))
+
+    def test_build_stops_when_locked_data_changes(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            root = make_data_root(tmp, {2026: (LIVE, ADJ_FIXTURE)})
+            doc = json.loads((root / 'seasons/2026/matches.json').read_text(encoding='utf-8'))
+            doc['matches'][3]['notes'] = 'edited by mistake'
+            (root / 'seasons/2026/matches.json').write_text(json.dumps(doc), encoding='utf-8')
+            run = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'),
+                                  '--data-root', str(root), '--out', str(tmp / 'out')], capture_output=True, text=True)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn('locked', run.stdout)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class BuildTests(unittest.TestCase):
     def build(self, root, out):
         return subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'),
