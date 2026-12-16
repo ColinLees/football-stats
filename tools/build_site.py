@@ -28,14 +28,15 @@ import validate_data  # noqa: E402
 def is_inferred(m):
     return m['result'].get('source') == 'inferred'
 
-# Tab order of the combined page: (label, pane id). f0, f1 and f2 are the three single pages.
-TABS = [('Player league table', 'f0'), ('Title race', 'p-race'),
+# Tab order of the combined page: (label, pane id). f0 to f3 are the four single pages.
+TABS = [('Player league table', 'f0'), ('Title race', 'f3'),
         ('Match predictor', 'p-pred'), ('Team picker', 'p-pick'),
         ('Teammate heat map', 'f1'), ('Player profile', 'f2'),
         ('Add a game day', 'add'), ('Settings', 'p-set')]
 PAGES = [('Player league table', 'league-table.html'),
          ('Teammate heat map', 'teammate-heatmap.html'),
-         ('Player profile', 'player-profile.html')]
+         ('Player profile', 'player-profile.html'),
+         ('Title race', 'title-race.html')]
 
 
 def read(path):
@@ -137,7 +138,12 @@ def build_pages(d, season, adj=None):
                     json.dumps(M, separators=(',', ':'), ensure_ascii=False))
     profile = patch(profile, r'(const ADJ=)(\d+,TT=\{.*?\})(;\n// <profile>)',
                     '%d,TT=%s' % (a['index'], json.dumps(a['tt'], separators=(',', ':'), ensure_ascii=False)))
-    return [counts(league), counts(heatmap), counts(profile)]
+    race = patch(season_text(read(ROOT / 'src/pages/title-race.html'), season), r'(const M=)(\[.*?\])(;\nconst ADJ=)',
+                 json.dumps(M, separators=(',', ':'), ensure_ascii=False))
+    race = patch(race, r'(const ADJ=)(\d+,TT=\{.*?\})(;\n// <race>)',
+                 '%d,TT=%s' % (a['index'], json.dumps(a['tt'], separators=(',', ':'), ensure_ascii=False)))
+    race = race.replace('@@ADJNOTE@@', a['race_note'])
+    return [counts(league), counts(heatmap), counts(profile), counts(race)]
 
 
 def read_app_template(season, adj=None, d=None):
@@ -146,7 +152,7 @@ def read_app_template(season, adj=None, d=None):
     css = read(app / 'app.css')
     js = ''.join(read(f) for f in sorted((app / 'js').glob('*.js')))
     page = read(app / 'index.template.html').replace('@@CSS@@', css).replace('@@JS@@', js)
-    return season_text(page, season).replace('@@RACENOTE@@', adjustments_for(adj, d or [])['race_note'])
+    return season_text(page, season)
 
 
 def js_json(x):

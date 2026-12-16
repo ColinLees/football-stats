@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Title race</title>
+<meta name="claude:search" content="Title race for the @@YEAR@@ Tuesday football games: a line chart of each player's points or rank after every match.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--h:15,110,86;--card:#fff;--up:#1b7f5c;--dn:#c0504d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d;--up:#3fb88f;--dn:#e07a77}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE8;--mut:#9a9a93;--bd:#35352f;--h:80,200,160;--card:#1f1f1d;--up:#3fb88f;--dn:#e07a77}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px;max-width:1100px;margin-inline:auto}
+:root{--s0:#1b7f5c;--s1:#c0504d;--s2:#3b6fb6;--s3:#c98a1b;--s4:#8a5fb4;--s5:#1f9bb0;--s6:#b5547a;--s7:#5c6b73}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s0:#3fb88f;--s1:#e07a77;--s2:#6f9fe0;--s3:#e0b04a;--s4:#b393dc;--s5:#52c5d8;--s6:#e08bb0;--s7:#a3b0b8}}
+:root[data-theme="dark"]{--s0:#3fb88f;--s1:#e07a77;--s2:#6f9fe0;--s3:#e0b04a;--s4:#b393dc;--s5:#52c5d8;--s6:#e08bb0;--s7:#a3b0b8}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;padding:7px 12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer}
+.opt{display:inline-flex;align-items:center;gap:6px;margin-right:16px}
+fieldset{border:0;margin:0;padding:0}
+.card{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:12px;margin-bottom:12px}
+.mu{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{padding:4px 10px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--card);font-weight:600;border-width:2px}
+.chips button:disabled{opacity:.4;cursor:default}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.cw{position:relative}
+#rsvg{width:100%;height:auto;display:block;touch-action:pan-y}
+#rsvg text{fill:var(--mut);font-size:11px}
+#rsvg .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#rsvg .gr{stroke:var(--bd);stroke-width:1}
+#rsvg .lab{font-weight:700;font-size:12px}
+#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;z-index:2}
+#tip b{display:block;margin-bottom:3px}
+</style></head><body>
+<h1>Title race</h1>
+<p class="s">How the table changed over the season. Choose up to 8 players. Hover or touch the chart to see each match. Players with 10 or more games are listed.</p>
+<div class="row"><fieldset class="row" style="gap:16px"><legend class="mu" style="position:absolute;left:-9999px">Chart type</legend>
+<label class="opt"><input type="radio" name="rm" value="pts"> Points</label><label class="opt"><input type="radio" name="rm" value="rank"> Rank</label></fieldset>
+<button type="button" id="rc-top">Top 5</button><button type="button" id="rc-none">Clear</button></div>
+<div class="chips" id="rc-p"></div>
+<div class="card cw" id="rc-c"></div>
+<p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. @@ADJNOTE@@ Results marked "inferred" came from the table, not the chat.</p>
+<script>
+const M=[];
+const ADJ=0,TT={};
+// <race>
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+// Points and rank of every player after each match. A row is {pts,rank}, keyed by player name.
+function raceRows(M){
+ const S={},rows=[];
+ M.forEach((m,i)=>{
+  [['W',m[5]],['C',m[6]]].forEach(([side,ps])=>ps.forEach(p=>{
+   const s=S[p]||(S[p]={P:0,W:0,Pts:0});s.P++;
+   if(m[1]==='D')s.Pts++;else if(m[1]===side){s.W++;s.Pts+=3}}));
+  const a=Object.keys(S).map(p=>{const s=S[p],x=i>=ADJ&&p in TT;
+   return {p,Pts:s.Pts+(x?3*TT[p][0]+TT[p][1]:0),W:s.W+(x?TT[p][0]:0),P:s.P}});
+  a.sort((x,y)=>y.Pts-x.Pts||y.W-x.W||x.P-y.P||cmp(x.p,y.p));
+  const pts={},rank={};a.forEach((s,k)=>{pts[s.p]=s.Pts;rank[s.p]=k+1});rows.push({pts,rank});});
+ return rows;
+}
+// </race>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtS=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const rs={mode:'pts',sel:null};
+let rview=null;
+function renderRace(){
+ const n=M.length,rows=raceRows(M),last=rows[n-1],G={};
+ M.forEach(m=>m[5].concat(m[6]).forEach(p=>G[p]=(G[p]||0)+1));
+ const cand=Object.keys(last.pts).filter(p=>G[p]>=10).sort((a,b)=>last.pts[b]-last.pts[a]||cmp(a,b));
+ if(!rs.sel)rs.sel=cand.slice(0,5);
+ rs.sel=rs.sel.filter(p=>cand.includes(p));
+ const sel=cand.filter(p=>rs.sel.includes(p));
+ $('rc-p').innerHTML=cand.map(p=>{const k=sel.indexOf(p);
+  return '<button type="button" data-p="'+esc(p)+'" aria-pressed="'+(k>=0)+'"'+(k<0&&sel.length>=8?' disabled':'')+'>'+
+  (k>=0?'<span class="dot" style="background:var(--s'+k+')"></span>':'')+esc(p)+' <span class="mu">'+last.pts[p]+'</span></button>'}).join('');
+ document.querySelectorAll('input[name=rm]').forEach(r=>r.checked=r.value===rs.mode);
+ const W=1000,H=440,L=46,R=118,T=14,B=30,pw=W-L-R,ph=H-T-B,x=i=>L+(n>1?pw*i/(n-1):0);
+ if(!sel.length){$('rc-c').innerHTML='<p class="mu">Choose at least one player.</p>';rview=null;return}
+ const vals=p=>rows.map(r=>r[rs.mode==='pts'?'pts':'rank'][p]);
+ let lo,hi,ticks=[];
+ if(rs.mode==='pts'){hi=Math.max(...sel.map(p=>Math.max(...vals(p).filter(v=>v!=null))));
+  const st=hi>60?20:hi>30?10:5;hi=Math.ceil(hi/st)*st;lo=0;for(let v=0;v<=hi;v+=st)ticks.push(v);}
+ else{hi=Math.max(...sel.map(p=>Math.max(...vals(p).filter(v=>v!=null))));lo=1;const st=Math.ceil(hi/8);for(let v=1;v<=hi;v+=st)ticks.push(v);}
+ const y=v=>rs.mode==='pts'?T+ph*(1-(v-lo)/((hi-lo)||1)):T+ph*((v-lo)/((hi-lo)||1));
+ let s='<svg id="rsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(rs.mode==='pts'?'Points':'Rank')+' after each match for the chosen players">';
+ ticks.forEach(v=>{s+='<line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'});
+ let pm='';M.forEach((m,i)=>{const mo=m[0].slice(0,7);if(mo!==pm){pm=mo;
+  s+='<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle">'+new Date(m[0]+'T00:00:00').toLocaleDateString('en-GB',{month:'short'})+'</text>'}});
+ const ends=[];
+ sel.forEach((p,k)=>{let path='',first=true;
+  rows.forEach((r,i)=>{const v=r[rs.mode==='pts'?'pts':'rank'][p];if(v==null)return;path+=(first?'M':'L')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' ';first=false});
+  s+='<path class="ln" d="'+path+'" style="stroke:var(--s'+k+')"/>';
+  ends.push({p,k,y:y(vals(p)[n-1])});});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+ ends.forEach(e=>{s+='<text class="lab" x="'+(W-R+8)+'" y="'+(e.y+4)+'" style="fill:var(--s'+e.k+')">'+esc(e.p)+' '+(rs.mode==='pts'?last.pts[e.p]:'#'+last.rank[e.p])+'</text>'});
+ s+='<line id="vl" y1="'+T+'" y2="'+(H-B)+'" stroke="currentColor" stroke-opacity=".35" visibility="hidden"/></svg><div id="tip" hidden></div>';
+ $('rc-c').innerHTML=s;
+ rview={n,rows,sel,x,W,L,R,M};
+}
+function raceMove(e){
+ const v=rview;if(!v)return;const svg=$('rsvg'),r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*v.W/r.width;
+ let i=Math.round((px-v.L)/((v.W-v.L-v.R)/(v.n-1||1)));i=Math.max(0,Math.min(v.n-1,i));
+ const vl=$('vl');vl.setAttribute('x1',v.x(i));vl.setAttribute('x2',v.x(i));vl.setAttribute('visibility','visible');
+ const row=v.rows[i],key=rs.mode==='pts'?'pts':'rank',m=v.M[i];
+ const list=v.sel.filter(p=>row[key][p]!=null).sort((a,b)=>rs.mode==='pts'?row.pts[b]-row.pts[a]:row.rank[a]-row.rank[b]||cmp(a,b));
+ const tip=$('tip');tip.hidden=false;
+ tip.innerHTML='<b>Match '+(i+1)+' &middot; '+fmtS(m[0])+(m[4]?' (inferred)':'')+'</b>'+list.map(p=>'<div><span class="dot" style="background:var(--s'+v.sel.indexOf(p)+')"></span>'+esc(p)+': '+(rs.mode==='pts'?row.pts[p]+' pts':'#'+row.rank[p])+'</div>').join('');
+ const cw=$('rc-c').getBoundingClientRect(),left=e.clientX-cw.left+14,tw=tip.offsetWidth;
+ tip.style.left=(left+tw>cw.width?e.clientX-cw.left-tw-14:left)+'px';tip.style.top=Math.max(0,e.clientY-cw.top-20)+'px';
+}
+$('rc-c').addEventListener('pointermove',e=>{if(e.target.closest('svg'))raceMove(e)});
+$('rc-c').addEventListener('pointerleave',()=>{const t=$('tip'),vl=$('vl');if(t)t.hidden=true;if(vl)vl.setAttribute('visibility','hidden')});
+$('rc-p').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;
+ const p=b.dataset.p;rs.sel=rs.sel.includes(p)?rs.sel.filter(x=>x!==p):rs.sel.concat([p]);renderRace()});
+document.querySelectorAll('input[name=rm]').forEach(r=>r.addEventListener('change',()=>{rs.mode=r.value;renderRace()}));
+$('rc-top').addEventListener('click',()=>{rs.sel=null;renderRace()});
+$('rc-none').addEventListener('click',()=>{rs.sel=[];renderRace()});
+
+renderRace();
+</script></body></html>

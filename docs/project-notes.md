@@ -4,14 +4,14 @@ Written 12 Dec 2026 for whoever picks this project up next. Updated the same day
 
 ## 1. What this project is
 
-The owner is part of a weekly Tuesday football group (organised by Tony Blaikie, who posts a league table at `tonyblaikie.com/football/leader2026.html`). Teams are **Whites** v **Colours**, usually 6 a side. The only record of who played on which team is a WhatsApp group chat: Tony posts a team sheet before each match, announces changes on the day, and sometimes posts the result afterwards.
+The owner is part of a weekly Tuesday football group. Teams are **Whites** v **Colours**, usually 6 a side. The only record of who played on which team is a WhatsApp group chat: Tony posts a team sheet before each match, announces changes on the day, and sometimes posts the result afterwards.
 
 The work so far turned that chat into structured data and built views on top of it:
 
 1. A match-by-match JSON dataset (44 matches, Jan 13 to Dec 8 2026, 25 players).
 2. A way to fill in the 10 matches where no result was posted, using Tony's final league table as a constraint.
 3. Deliverables built from the data: a teammate heat map, an individual league table with a match-by-match dropdown, and an Excel workbook with the heat maps and win % per pair.
-4. One combined page, `dist/index.html`, with eight tabs. It holds the three single pages (league table, heat map, player profile) and more tabs: Title race, Match predictor, Team picker, Add a game day, and Settings. The owner decided that this project stays local to this folder.
+4. One combined page, `dist/index.html`, with eight tabs. It holds the four single pages (league table, title race, heat map, player profile) and more tabs: Match predictor, Team picker, Add a game day, and Settings. The owner decided that this project stays local to this folder.
 
 ## 2. Project layout
 
@@ -31,7 +31,7 @@ src/
 tools/
   build_site.py                   ONE command that builds everything into dist/
   build_workbook.py               builds the Excel workbook into dist/exports/
-dist/                             generated, never committed: index.html, three single pages, exports/
+dist/                             generated, never committed: index.html, four single pages, exports/
 docs/                             project-notes.md (this file)
 (tests/ and .github/ are added in phases 2 and 3)
 ```
@@ -121,7 +121,7 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 
 | Tool | Purpose |
 |---|---|
-| `tools/build_site.py` | Builds `dist/`: the combined page `index.html` and the three single pages, for every season in `data/seasons/` (`dist/<year>/`), with the newest season also in `dist/`. It reads `data/seasons/<year>/matches.json` and the templates in `src/`. It also updates the match counts in the page text. It never changes the templates or the data. Use `--data` to build from a different match file. |
+| `tools/build_site.py` | Builds `dist/`: the combined page `index.html` and the four single pages, for every season in `data/seasons/` (`dist/<year>/`), with the newest season also in `dist/`. It reads `data/seasons/<year>/matches.json` and the templates in `src/`. It also updates the match counts in the page text. It never changes the templates or the data. Use `--data` to build from a different match file. |
 | `tools/validate_data.py` | Checks the match data and `players.json`. The build runs the same checks and stops on an error. Run it alone with `python tools/validate_data.py`. |
 | `tools/serve_local.py` | Runs the app on `127.0.0.1` only. The Add tab gets Save buttons. The server adds new matches to `matches.json`, rebuilds, commits, and pushes if asked. It rejects a request that did not come from its own page. Tests: `tests/test_serve_local.py`, on a copy of the project with a local git remote. |
 | `tools/add_player.py` | Adds a name to `data/players.json`. It refuses a name or alias that is already in use. |
@@ -135,7 +135,7 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 **Combined page** (`dist/index.html`). Tabs, in order: Player league table, Title race, Match predictor, Team picker, Teammate heat map, Player profile, Add a game day, Settings. (Form and streaks, Head to head and Team combinations were removed on 16 Dec 2026.) The page works offline and follows the system light or dark setting. The address ends in `#0` to `#7` to link to a tab. The first, fifth and sixth tabs are the single pages inside iframes. The other seven are drawn by the combined page itself. All the data tabs update when a match is added.
 
 - **Player league table**: Played/Won/Drawn/Lost/Points, sortable columns, a dropdown plus arrow buttons to see the table after any match. The dropdown shows only "Match N · date". The banner has the match title, then a line with the result (and "inferred"), then the two team lists. No team name is bold. Rank change arrows compare with the previous match. A green bar marks players in the selected match. Colin and Alex W have asterisks from match 44 (section 6). Under the table, a "Predicted outcome" section shows, for the selected match, the model's chances of a Whites win, a draw, and a Colours win, the model pick, the actual result, and whether the pick was right. A folded list shows every prediction and a total (right picks of decisive matches, against always picking Colours). Each prediction is made only from the matches before it (walk-forward) and needs at least 10 earlier matches, so matches 1 to 10 have none. The league page does not hold the model. The combined page calculates the predictions and sends them to the page with `postMessage` after the page says it is ready, so the section stays hidden when the standalone page is opened alone. On the 44 matches the model picked the winner in 14 of 27 decisive matches (52%). Always picking Colours gave 16 (59%).
-- **Title race**: line chart of points or rank after each match. Choose up to 8 players (players with 10 or more games are listed); the default is the top 5. Hover or touch for each match. The order of ranks uses the league table rules, and the Colin and Alex W adjustment is included.
+- **Title race** (`src/pages/title-race.html`): line chart of points or rank after each match. Choose up to 8 players (players with 10 or more games are listed); the default is the top 5. Hover or touch for each match. The order of ranks uses the league table rules, and the Colin and Alex W adjustment is included.
 - **Match predictor**: the user puts players on Whites and Colours (any team sizes, and new names are allowed). The tab shows the chance of a Whites win, a draw, and a Colours win, a likely range for each, and a plain verdict ("Too close to call" when Whites and Colours are within 5 points). See "How the predictor works" below.
 - **Team picker**: the user marks who is playing (2 to 16 players, new names allowed) and the tab suggests five balanced splits. Each shows the chances of a Whites win, a draw, and a Colours win. It tests every possible split and ranks them by how close the Whites and Colours chances are, using the Match predictor ratings. **Rule: when Tony and Jon C are both playing, Tony is always on Whites and Jon C is always on Colours.** The rule is the `RULE_W` and `RULE_C` constants in `src/app/index.template.html`. With an odd number of players, the teams differ by one, and the user can choose which team gets the extra player. Shuffle shows other near-equal options. "Open in predictor" sends a split to the Match predictor tab. Balance is only as good as the ratings, which have little proven skill (see the predictor note below).
 - **Player profile** (`src/pages/player-profile.html`): pick a player, or press the Profile link that shows when you hover a row in the league table. It shows the player's record, the team mates they played with most often (top 10, or all), and their win, draw and loss record against every other player (minimum games setting, default 3). Click a heading to sort, or a name to open that player. It counts the match data only, so Colin and Alex W differ from the league table by the correction, and the page says so. Public: yes.

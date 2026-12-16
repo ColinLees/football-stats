@@ -1,22 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tuesday football stats</title>
-<meta name="claude:search" content="Tuesday football statistics for @@YEAR@@ in one page with seven tabs: player league table, title race, match predictor, team picker, teammate heat map, a form to add a new game day, and settings.">
+<meta name="claude:search" content="Tuesday football statistics for @@YEAR@@ in one page with eight tabs: player league table, title race, match predictor, team picker, teammate heat map, player profile, a form to add a new game day, and settings.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 @@CSS@@</style></head><body>
 <div class="seasonbar"><label>Season <select id="season" aria-label="Season"></select></label></div>
 <div role="tablist" aria-label="Football stats views">@@BUTTONS@@</div>
 @@FRAMES@@
-<section id="p-race" class="pane" hidden aria-label="Title race"><div class="inner">
-<h1>Title race</h1>
-<p class="s">How the table changed over the season. Choose up to 8 players. Hover or touch the chart to see each match. Players with 10 or more games are listed.</p>
-<div class="row"><fieldset class="row" style="gap:16px"><legend class="mu" style="position:absolute;left:-9999px">Chart type</legend>
-<label class="opt"><input type="radio" name="rm" value="pts"> Points</label><label class="opt"><input type="radio" name="rm" value="rank"> Rank</label></fieldset>
-<button type="button" id="rc-top">Top 5</button><button type="button" id="rc-none">Clear</button></div>
-<div class="chips" id="rc-p"></div>
-<div class="card cw" id="rc-c"></div>
-<p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. @@RACENOTE@@ Results marked "inferred" came from the table, not the chat.</p>
-</div></section>
 <section id="p-pred" class="pane" hidden aria-label="Match predictor"><div class="inner">
 <h1>Match predictor</h1>
 <p class="s">Put the players on each team to see the chance of a Whites win, a draw, or a Colours win. The model learns a rating for each player from the past matches. Be careful: with so few matches, the result is a rough guide, not a promise. The box at the bottom shows how well the model did on past matches.</p>

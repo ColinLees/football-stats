@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
     ('league-table.html', 'Player league table', 'Points, wins and draws for each player, match by match.'),
+    ('title-race.html', 'Title race', 'How each player\'s points and rank changed over the season.'),
     ('teammate-heatmap.html', 'Teammate heat map', 'How often each pair of players shared a team.'),
     ('player-profile.html', 'Player profile', 'A player\'s most regular team mates and head to head record.'),
 ]

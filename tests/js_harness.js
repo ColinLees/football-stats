@@ -18,7 +18,7 @@ function block(name) {
 }
 const code = 'const cmp=(a,b)=>a<b?-1:a>b?1:0;\n' +
   block('compute') + block('stats') + block('predict') +
-  '\nreturn {compute,raceData,walkForward,toM};';
+  '\nreturn {compute,walkForward,toM};';
 const f = new Function('META', code)(META);
 // The player profile function lives in the profile page, between // <profile> markers.
 const pageText = fs.readFileSync(process.argv[2] + '/../pages/player-profile.html', 'utf8');
@@ -26,8 +26,15 @@ const pa = pageText.indexOf('// <profile>'), pb = pageText.indexOf('// </profile
 const profile = new Function(pageText.slice(pa, pb) + '\nreturn profile;')();
 const prof = {};
 ['Matt', 'Colin', 'Sam'].forEach(p => { prof[p] = profile(f.toM(d), p); });
+// The title race function lives in the title race page, between // <race> markers.
+const racePage = fs.readFileSync(process.argv[2] + '/../pages/title-race.html', 'utf8');
+const ra = racePage.indexOf('// <race>'), rb = racePage.indexOf('// </race>');
+const adjIdx = adjFile ? d.findIndex(m => m.match_date >= adjFile.from_date) : -1;
+const TT = {};
+if (adjFile) Object.keys(adjFile.players).forEach(p => { TT[p] = [adjFile.players[p].wins, adjFile.players[p].draws]; });
+const raceRows = new Function('ADJ', 'TT', racePage.slice(ra, rb) + '\nreturn raceRows;')(adjIdx >= 0 ? adjIdx : 1e9, TT);
 const c = f.compute(d);
-const race = f.raceData(d);
+const race = raceRows(f.toM(d));
 const wf = f.walkForward(d, { lambda: 8 }, 10);
 let hit = 0, decisive = 0, colours = 0;
 wf.forEach((p, i) => {

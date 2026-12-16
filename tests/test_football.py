@@ -143,7 +143,7 @@ class BuildTests(unittest.TestCase):
             root = make_data_root(tmp, {2026: (FIXTURE, ADJ_FIXTURE)})
             run = self.build(root, tmp / 'out')
             self.assertEqual(run.returncode, 0, run.stderr)
-            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html', 'player-profile.html'):
+            for name in ('index.html', 'league-table.html', 'teammate-heatmap.html', 'player-profile.html', 'title-race.html'):
                 for where in (tmp / 'out', tmp / 'out' / '2026'):
                     page = (where / name).read_text(encoding='utf-8')
                     self.assertNotIn('@@', page, name)
@@ -200,7 +200,7 @@ class BuildTests(unittest.TestCase):
             subprocess.run([sys.executable, str(work / 'tools' / 'make_public_site.py')], check=True, capture_output=True)
             pub = work / 'public'
             for where, season in ((pub, '2026'), (pub / '2026', '2026'), (pub / '2025', '2025')):
-                for page in ('league-table.html', 'teammate-heatmap.html', 'player-profile.html', 'index.html'):
+                for page in ('league-table.html', 'title-race.html', 'teammate-heatmap.html', 'player-profile.html', 'index.html'):
                     text = (where / page).read_text(encoding='utf-8')
                     self.assertEqual(text.count('aria-current="page"'), 1, (where, page))
                     self.assertIn('<select aria-label="Season"', text)
