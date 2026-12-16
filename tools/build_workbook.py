@@ -13,7 +13,6 @@ for m in d:
     for p in m['whites']+m['colours']: G[p]+=1
 players=[p for p,_ in sorted(G.items(),key=lambda x:(-x[1],x[0]))]
 n=len(players); N=len(d)
-NI=sum(1 for m in d if m['result'].get('source')=='inferred')  # matches whose winner came from the league table
 F='Arial'
 f_n=Font(name=F,size=10); f_b=Font(name=F,size=10,bold=True); f_h=Font(name=F,size=10,bold=True,color='FFFFFF')
 f_t=Font(name=F,size=14,bold=True); f_s=Font(name=F,size=9,italic=True,color='666666'); f_in=Font(name=F,size=10,bold=True,color='0000FF')
@@ -36,8 +35,7 @@ for r,m in enumerate(d,2):
     md.cell(r,3,res['whites_score']); md.cell(r,4,res['colours_score'])
     md.cell(r,5,res['winner'])
     md.cell(r,6,f'=IF(E{r}="Whites","W",IF(E{r}="Colours","C","D"))')
-    g=md.cell(r,7,'Inferred (season table)' if res.get('source')=='inferred' else ('Added by hand' if res.get('source')=='manual' else 'Chat'))
-    if res.get('source')=='inferred': g.fill=fill_y
+    g=md.cell(r,7,'Added by hand' if res.get('source')=='manual' else 'Imported')
     for p in m['whites']: md.cell(r,P0+players.index(p),'W')
     for p in m['colours']: md.cell(r,P0+players.index(p),'C')
     for c in range(1,P0+n):
@@ -46,7 +44,7 @@ for r,m in enumerate(d,2):
 md.freeze_panes='H2'
 for c,w in zip('ABCDEFG',[13,15,9,9,10,9,22]): md.column_dimensions[c].width=w
 for c in range(P0,P0+n): md.column_dimensions[L(c)].width=4.5
-md.cell(N+3,1,'W = player was on Whites, C = on Colours. Final teams after substitutions. Yellow rows: the winner was inferred from the final season table.').font=f_s
+md.cell(N+3,1,'W = player was on Whites, C = on Colours. Final teams after substitutions.').font=f_s
 last=P0+n-1
 def col(i): 
     c=L(P0+i); return f"'Match Data'!${c}$2:${c}${N+1}"
@@ -207,7 +205,6 @@ notes=['Notes',
  'Regulars = players with 15 or more games. Pairs involving occasional players are left out of the lists above, but they are all in the matrices and the Pairs sheet.',
  'Teammate Games: heat map of games on the same team. Win % Together: heat map of the share of those games the pair won (change the minimum games in cell B3).',
  'Win % counts only outright wins; a draw is not a win. Win % = wins / games together.',
- ('%d matches have a winner inferred from the final season table (flagged on Match Data), so win %% for pairs in those games carries some uncertainty.'%NI if NI else 'Every winner comes from a recorded result.'),
  '"Matt new" (1 game) is kept separate from Matt.',
  'All counts are formulas that read from the Match Data sheet. Edit a team or result there and everything updates.']
 for k,t in enumerate(notes):

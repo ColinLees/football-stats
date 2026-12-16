@@ -1,5 +1,5 @@
 // <compute>
-function toM(d){return d.map(m=>[m.match_date,m.result.winner[0],m.result.whites_score,m.result.colours_score,m.result.inferred?1:0,m.whites,m.colours])}
+function toM(d){return d.map(m=>[m.match_date,m.result.winner[0],m.result.whites_score,m.result.colours_score,0,m.whites,m.colours])}
 function pairKey(a,b){return a<b?a+'\u0000'+b:b+'\u0000'+a}
 function combos(arr,k){const out=[],cur=[];(function go(s){if(cur.length===k){out.push(cur.slice());return}for(let i=s;i<arr.length;i++){cur.push(arr[i]);go(i+1);cur.pop()}})(0);return out}
 // A regular is a player in about a third of the season's matches: 15 of 44 games, scaled to the season so far (at least 2).

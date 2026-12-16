@@ -39,7 +39,7 @@ fieldset{border:0;margin:0;padding:0}
 <button type="button" id="rc-top">Top 5</button><button type="button" id="rc-none">Clear</button></div>
 <div class="chips" id="rc-p"></div>
 <div class="card cw" id="rc-c"></div>
-<p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. @@ADJNOTE@@ Results marked "inferred" came from the table, not the chat.</p>
+<p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. @@ADJNOTE@@</p>
 <script>
 const M=[];
 const ADJ=0,TT={};
@@ -105,7 +105,7 @@ function raceMove(e){
  const row=v.rows[i],key=rs.mode==='pts'?'pts':'rank',m=v.M[i];
  const list=v.sel.filter(p=>row[key][p]!=null).sort((a,b)=>rs.mode==='pts'?row.pts[b]-row.pts[a]:row.rank[a]-row.rank[b]||cmp(a,b));
  const tip=$('tip');tip.hidden=false;
- tip.innerHTML='<b>Match '+(i+1)+' &middot; '+fmtS(m[0])+(m[4]?' (inferred)':'')+'</b>'+list.map(p=>'<div><span class="dot" style="background:var(--s'+v.sel.indexOf(p)+')"></span>'+esc(p)+': '+(rs.mode==='pts'?row.pts[p]+' pts':'#'+row.rank[p])+'</div>').join('');
+ tip.innerHTML='<b>Match '+(i+1)+' &middot; '+fmtS(m[0])+'</b>'+list.map(p=>'<div><span class="dot" style="background:var(--s'+v.sel.indexOf(p)+')"></span>'+esc(p)+': '+(rs.mode==='pts'?row.pts[p]+' pts':'#'+row.rank[p])+'</div>').join('');
  const cw=$('rc-c').getBoundingClientRect(),left=e.clientX-cw.left+14,tw=tip.offsetWidth;
  tip.style.left=(left+tw>cw.width?e.clientX-cw.left-tw-14:left)+'px';tip.style.top=Math.max(0,e.clientY-cw.top-20)+'px';
 }

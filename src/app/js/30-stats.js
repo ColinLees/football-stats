@@ -4,7 +4,7 @@ function records(d){
  const R={};
  d.forEach((m,i)=>{const w=m.result.winner;
   [[m.whites,'Whites'],[m.colours,'Colours']].forEach(([team,side])=>team.forEach(p=>{
-   (R[p]||(R[p]=[])).push({i,date:m.match_date,r:w==='Draw'?'D':w===side?'W':'L',inf:!!m.result.inferred});}));});
+   (R[p]||(R[p]=[])).push({i,date:m.match_date,r:w==='Draw'?'D':w===side?'W':'L'});}));});
  return R;
 }
 // </stats>

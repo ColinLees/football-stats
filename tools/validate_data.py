@@ -11,7 +11,7 @@ Data format (version 2), data/seasons/<season>/matches.json:
 A match has: team_sheet_date, match_date, whites, colours, result. It can also have notes (text).
 result has: winner (Whites, Colours or Draw), whites_score, colours_score, raw_text, source.
 source is "manual" (typed in by a person in the Add a game day tab; use this for new matches). Two more values are
-only for the old 2026 data: "chat" (the result was posted in the chat) and "inferred" (worked out from the league table).
+only for the old 2026 data: "chat" and "inferred". Do not use them for new matches.
 The match date is unique, so it is also the id of the match.
 """
 import argparse

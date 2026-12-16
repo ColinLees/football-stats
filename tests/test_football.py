@@ -147,6 +147,8 @@ class BuildTests(unittest.TestCase):
                 for where in (tmp / 'out', tmp / 'out' / '2026'):
                     page = (where / name).read_text(encoding='utf-8')
                     self.assertNotIn('@@', page, name)
+                    if name != 'index.html':  # the page text says nothing about inferred results
+                        self.assertNotIn('inferred', page.lower(), name)
             self.assertIn('44 matches', (tmp / 'out' / 'index.html').read_text(encoding='utf-8'))
             league = (tmp / 'out' / 'league-table.html').read_text(encoding='utf-8')
             self.assertIn('const ADJ=43,TT=', league)

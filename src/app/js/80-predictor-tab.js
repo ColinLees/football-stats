@@ -1,8 +1,8 @@
 // ---- Match predictor
-let pk={},pextra=[],pcache=null,pinf=true;
-const pOpts=()=>({lambda:8,skipInferred:!pinf});
+let pk={},pextra=[],pcache=null;
+const pOpts=()=>({lambda:8});
 function ensureModel(){
- const d=merged(),key=d.length+'|'+pinf;
+ const d=merged(),key=d.length;
  if(pcache&&pcache.key===key)return pcache;
  const o=pOpts(),model=fitModel(d,o);
  pcache={key,model,boots:bootModels(d,o,40),bt:backtest(d,o,14),G:gamesMap(d)};return pcache;
@@ -59,6 +59,5 @@ function pAddPlayer(){const raw=$('pnp').value.replace(/\s+/g,' ').trim();if(!ra
 $('pnpb').addEventListener('click',pAddPlayer);
 $('pnp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pAddPlayer()}});
 $('pclr').addEventListener('click',()=>{pk={};pextra=[];pDraw();predictRender()});
-$('pinf').addEventListener('change',()=>{pinf=$('pinf').checked;pcache=null;predictRender()});
 function predictRefresh(){pcache=null;pDraw();if(!$('p-pred').hidden)predictRender();else $('pout').innerHTML='<p class="mu" style="margin:0">Put at least one player on each team to see a prediction.</p>'}
 

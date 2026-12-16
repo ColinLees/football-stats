@@ -1,8 +1,7 @@
 const META=@@META@@;
 const PLAYERS=@@PLAYERS@@;
 const SEASONS=@@SEASONS@@;  // [{year, href}] for the season menu
-// The data file stores result.source (chat, inferred or manual). The page uses a derived flag, result.inferred.
-const norm=m=>{const r=m.result;if(!r.source)r.source=r.inferred?'inferred':'manual';r.inferred=r.source==='inferred';return m};
+const norm=m=>{if(!m.result.source)m.result.source='manual';return m};
 const BASE=@@BASE@@.map(norm);
 const KEY='tuesdayFootballAddedMatches';
 const cmp=(a,b)=>a<b?-1:a>b?1:0;

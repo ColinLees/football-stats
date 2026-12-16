@@ -45,7 +45,7 @@ $('added').addEventListener('click',e=>{const b=e.target.closest('[data-del]');i
  added.splice(+b.dataset.del,1);save();drawAdded();refreshPages();drawPlayers();say('Match removed.','ok');});
 $('clr').addEventListener('click',()=>{added=[];save();drawAdded();refreshPages();drawPlayers();say('All added matches removed.','ok')});
 $('exp').addEventListener('click',()=>{
- const out={schema_version:META.schema_version,season:META.season,matches:merged().map(m=>{const r=Object.assign({},m.result);delete r.inferred;return Object.assign({},m,{result:r})})};
+ const out={schema_version:META.schema_version,season:META.season,matches:merged()};
  const blob=new Blob([JSON.stringify(out,null,4)+'\n'],{type:'application/json'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='matches-'+META.season+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 

@@ -41,12 +41,12 @@ td.l a:hover{border-bottom-style:solid}
 <div class="card"><h2>Head to head against other players</h2><table id="oh"></table><p class="note">Games where the two players were on opposite teams. Wins, draws and losses are from this player's side.</p></div>
 </div>
 <p class="note" id="adj"></p>
-<p class="note">Results marked inferred in the league table count as normal results here. A draw is a game but not a win.</p>
+<p class="note">A draw is a game but not a win.</p>
 <script>
 const M=[];
 const ADJ=1000000,TT={};
 // <profile>
-// One player's record from the match list M. Each match is [date, winner letter (W, C or D), whites score, colours score, inferred, whites, colours].
+// One player's record from the match list M. Each match is [date, winner letter (W, C or D), whites score, colours score, 0 (not used), whites, colours].
 // tog: for each team mate, the games together and the wins, draws and losses. opp: the same against each opponent.
 function profile(M,p){
  const o={P:0,W:0,D:0,L:0,tog:{},opp:{}};

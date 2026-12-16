@@ -5,7 +5,6 @@
  fetch('/api/status?season='+META.season).then(r=>r.json()).then(st=>{if(!st.ok)return;
   $('srv').hidden=false;$('srvnote').hidden=false;if(!st.can_publish){$('sp').disabled=true;$('sp').title='This project has no GitHub remote.'}
  }).catch(()=>{});
- const strip=m=>{const r=Object.assign({},m.result);delete r.inferred;return Object.assign({},m,{result:r})};
  // Save each season's new matches in turn. A match dated in a later year starts that season.
  async function go(pub){
   if(!added.length)return say('Add a match first. There is nothing to save.','err');
@@ -18,7 +17,7 @@
    for(const y of years){
     const mine=added.filter(m=>m.match_date.slice(0,4)===y);
     const res=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({season:+y,new_matches:mine.map(strip),publish:pub})}).then(r=>r.json());
+     body:JSON.stringify({season:+y,new_matches:mine,publish:pub})}).then(r=>r.json());
     if(!res.ok){say((msgs.length?msgs.join(' ')+' ':'')+y+': '+res.message+(res.details&&res.details.length?' '+res.details.join(' '):''),'err');
      $('sv').disabled=$('sp').disabled=false;save();drawAdded();return}
     added=added.filter(m=>m.match_date.slice(0,4)!==y);save();
@@ -55,7 +54,7 @@ $('mf').addEventListener('submit',e=>{
   if(win==='Colours'&&csn<=wsn)return say('Colours won, so the Colours score must be higher.','err');
  }
  added.push({team_sheet_date:date,match_date:date,whites:w,colours:c,
-  result:{winner:win,whites_score:wsn,colours_score:csn,raw_text:null,source:'manual',inferred:false},notes:$('nt').value.trim()||'Added in the app.'});
+  result:{winner:win,whites_score:wsn,colours_score:csn,raw_text:null,source:'manual'},notes:$('nt').value.trim()||'Added in the app.'});
  save();
  Object.keys(sel).forEach(k=>delete sel[k]);extra=[];
  $('ws').value='';$('cs').value='';$('nt').value='';document.querySelectorAll('input[name=win]').forEach(r=>r.checked=false);

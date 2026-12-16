@@ -2,7 +2,7 @@
 const sig=x=>1/(1+Math.exp(-x));
 function fitModel(d,opts){
  opts=opts||{};const lam=opts.lambda!=null?opts.lambda:4,useB=opts.useB!==false,iters=opts.iters||500,sc=opts.sc||0.5;
- const ms=d.filter(m=>!(opts.skipInferred&&m.result.inferred));
+ const ms=d;
  const names=[...new Set(ms.flatMap(m=>m.whites.concat(m.colours)))].sort();
  const ix={};names.forEach((p,i)=>ix[p]=i);
  const X=ms.map(m=>({w:m.whites.map(p=>ix[p]),c:m.colours.map(p=>ix[p]),o:m.result.winner==='Draw'?'D':m.result.winner==='Whites'?'W':'L'}));
@@ -34,7 +34,7 @@ function backtest(d,opts,start){
  const oc=m=>m.result.winner==='Draw'?'D':m.result.winner==='Whites'?'W':'L';
  let hit=0,dec=0,hitC=0,ll=0,llb=0,n=0;
  for(let i=start;i<d.length;i++){
-  const tr=d.slice(0,i),m=d[i];if(opts.skipInferred&&m.result.inferred)continue;const mod=fitModel(tr,opts),p=predictMatch(mod,m.whites,m.colours),o=oc(m),q={W:p.w,L:p.c,D:p.d};
+  const tr=d.slice(0,i),m=d[i];const mod=fitModel(tr,opts),p=predictMatch(mod,m.whites,m.colours),o=oc(m),q={W:p.w,L:p.c,D:p.d};
   ll-=Math.log(Math.max(q[o],1e-6));
   const c={W:1,L:1,D:1};tr.forEach(t=>c[oc(t)]++);llb-=Math.log(c[o]/(tr.length+3));n++;
   if(o!=='D'){dec++;if((p.w>p.c)===(o==='W'))hit++;if(o==='L')hitC++}}

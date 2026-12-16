@@ -25,9 +25,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_data  # noqa: E402
 
 
-def is_inferred(m):
-    return m['result'].get('source') == 'inferred'
-
 # Tab order of the combined page: (label, pane id). f0 to f3 are the four single pages.
 TABS = [('Player league table', 'f0'), ('Title race', 'f3'),
         ('Match predictor', 'p-pred'), ('Team picker', 'p-pick'),
@@ -90,7 +87,7 @@ def compute(d):
     heat = {'players': players, 'games': [G[p] for p in players], 'mat': mat, 'top': top, 'low': low}
 
     M = [[m['match_date'], m['result']['winner'][0], m['result']['whites_score'],
-          m['result']['colours_score'], 1 if is_inferred(m) else 0,
+          m['result']['colours_score'], 0,
           m['whites'], m['colours']] for m in d]
     return heat, M
 
@@ -114,17 +111,13 @@ def build_pages(d, season, adj=None):
     heat, M = compute(d)
     n = len(d)
     nreg = sum(1 for g in heat['games'] if g >= regular_threshold(n))
-    inferred = sum(1 for m in d if is_inferred(m))
     a = adjustments_for(adj, d)
 
     def counts(s):  # the match counts in the page text
-        s = re.sub(r'(\d+) of the \d+', lambda m: '%d of the %d' % (inferred, n), s)
         thr = regular_threshold(n)
         s = re.sub(r'(\d+) players with \d+\+ games', lambda m: '%d players with %d+ games' % (nreg, thr), s)
         s = re.sub(r'\(\d+\+ games\)', '(%d+ games)' % thr, s)
         s = re.sub(r'in %s, \d+ matches' % season, 'in %s, %d matches' % (season, n), s)
-        if inferred == 0:  # no inferred results: drop the sentences about them
-            s = re.sub(r' \d+ of the \d+ results had no result in the chat and were inferred from the season table \(marked "inferred"\)\.', '', s)
         return s
 
     league = season_text(read(ROOT / 'src/pages/league-table.html'), season)

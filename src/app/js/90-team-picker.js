@@ -1,7 +1,7 @@
 // ---- Team picker
 const RULE_W='Tony',RULE_C='Jon C',TMAX=16;
 let tp={},textra=[],fcache=null,topts=[],tshuf=false;
-function getFit(){const d=merged(),key=d.length+'|'+pinf;if(fcache&&fcache.key===key)return fcache;fcache={key,model:fitModel(d,pOpts())};return fcache}
+function getFit(){const d=merged(),key=d.length;if(fcache&&fcache.key===key)return fcache;fcache={key,model:fitModel(d,pOpts())};return fcache}
 function tDraw(){
  const G=gamesBy();textra.forEach(p=>{if(!(p in G))G[p]=0});Object.keys(tp).forEach(p=>{if(!(p in G))G[p]=0});
  const names=Object.keys(G).sort((a,b)=>G[b]-G[a]||cmp(a,b)),n=Object.keys(tp).length;

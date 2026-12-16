@@ -85,8 +85,8 @@ Without the server, press **Export this season (JSON)** and save the file over `
 
 ## Rules for the data
 
-- A result with `source` set to `inferred` is an old 2026 result that the league table gave. Pages show these results as inferred. New matches have `source` set to `manual`.
-- Tony's league table has arithmetic errors for two players (Colin and Alex W). The league table page shows his figures with an asterisk. See `docs/project-notes.md`, section 6.
+- New matches have `source` set to `manual`. The older labels `chat` and `inferred` stay valid only for the locked 2026 data.
+- The league table and the title race show a correction for Colin and Alex W (one more win and one fewer draw from match 44 of 2026), with an asterisk. See `docs/project-notes.md`, section 3b.
 - The match predictor has little proven skill. The page says so.
 
 ## Privacy
