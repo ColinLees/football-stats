@@ -79,6 +79,8 @@ Use the local server. It saves the match into the project for you.
 3. Press **Save to project** to write `matches.json`, rebuild and make a git commit. Press **Save and publish** to do the same and also push to GitHub. The workflow then updates the public site.
 4. Press Ctrl+C in the terminal to stop the server.
 
+To see what the public site will look like on GitHub Pages, run `python tools/serve_local.py --public`. It builds the public site and shows it at http://127.0.0.1:8766/. This view is read only, so it has no Save buttons and shows only the four public pages. The app (default port 8765) can run at the same time.
+
 The server checks the data first and stops on an error. It only adds matches after the last one. It does not change old matches. It refuses to save if `matches.json` has uncommitted changes, or if the branch is not `main`.
 
 A new player must be in `data/players.json` first. Run `python tools/add_player.py "Name"`, then commit that file.

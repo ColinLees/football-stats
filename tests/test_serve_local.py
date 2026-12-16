@@ -155,6 +155,37 @@ class ServeLocalTests(unittest.TestCase):
         finally:
             run('git', 'checkout', '--', 'data', cwd=self.work)
 
+    def test_7_public_preview(self):
+        # --public shows the public site, as GitHub Pages will. It has no save function.
+        proc = subprocess.Popen([sys.executable, '-u', str(self.work / 'tools' / 'serve_local.py'),
+                                 '--port', '0', '--no-open', '--public'], cwd=self.tmp,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            url = None
+            for line in proc.stdout:
+                if line.startswith('Running at'):
+                    url = line.split()[2].rstrip('/')
+                    break
+            self.assertIsNotNone(url)
+            def get(path):
+                with urllib.request.urlopen(url + path) as r:
+                    return r.read().decode('utf-8')
+            self.assertIn('class="site-nav"', get('/'))
+            self.assertIn('class="site-nav"', get('/2026/'))
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                get('/api/status')
+            self.assertEqual(cm.exception.code, 404)
+            cm.exception.close()
+            req = urllib.request.Request(url + '/api/save', data=b'{}', headers={'Origin': url})
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req)
+            self.assertEqual(cm.exception.code, 404)
+            cm.exception.close()
+        finally:
+            proc.terminate()
+            proc.wait(timeout=10)
+            proc.stdout.close()
+
 
 if __name__ == '__main__':
     unittest.main()

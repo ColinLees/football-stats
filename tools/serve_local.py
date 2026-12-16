@@ -1,13 +1,15 @@
 """Run the app on your own computer, with a Save button that updates the project.
 
 Usage (from any folder):
-    python tools/serve_local.py [--port 8765] [--no-open]
+    python tools/serve_local.py [--port 8765] [--no-open] [--public]
 
 It serves dist/index.html (the newest season) at http://127.0.0.1:<port>/. Other seasons are at /<year>/index.html. It listens on this computer only.
 In the "Add a game day" tab, two buttons appear:
   - "Save to project": writes the new matches to data/seasons/<year>/matches.json (it creates the season if a match starts a new year),
     rebuilds the site and makes a git commit.
   - "Save and publish": does the same, then runs git push. The workflow then updates the public site.
+With --public it builds the public site (make_public_site.py) and serves public/ at http://127.0.0.1:8766/ (read only,
+no Save buttons), so you see what GitHub Pages will show.
 The server only adds new matches. It never changes old matches.
 It checks the data with tools/validate_data.py before it writes anything.
 """
@@ -142,6 +144,7 @@ def save(season, new_matches, publish):
 class Handler(http.server.BaseHTTPRequestHandler):
     server_version = 'FootballLocal'
     port = 0
+    public = False  # --public: serve the public/ folder as GitHub Pages does, with no save function
 
     def log_message(self, *a):
         pass
@@ -162,15 +165,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not self.host_ok():
             return self.send_json(403, {'ok': False, 'message': 'Wrong host.'})
         route = self.path.split('?')[0]
-        if route == '/api/status':
+        if route == '/api/status' and not self.public:
             try:
                 query = urllib.parse.parse_qs(self.path.partition('?')[2])
                 return self.send_json(200, status((query.get('season') or [max(validate_data.list_seasons())])[0]))
             except Exception as e:  # noqa: BLE001
                 return self.send_json(500, {'ok': False, 'message': str(e)})
-        dist = (ROOT / 'dist').resolve()
-        target = (dist / ('index.html' if route == '/' else route.lstrip('/'))).resolve()
-        if dist not in target.parents or not target.is_file():
+        dist = (ROOT / ('public' if self.public else 'dist')).resolve()
+        target = (dist / route.lstrip('/')).resolve()
+        if target.is_dir():  # like GitHub Pages: a folder shows its index.html
+            target = target / 'index.html'
+        if (dist not in target.parents and target != dist) or not target.is_file():
             return self.send_json(404, {'ok': False, 'message': 'Not found.'})
         data = target.read_bytes()
         self.send_response(200)
@@ -182,6 +187,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         origin = self.headers.get('Origin', '')
+        if self.public:
+            return self.send_json(404, {'ok': False, 'message': 'Not found.'})
         if not self.host_ok() or origin not in ('http://127.0.0.1:%d' % self.port, 'http://localhost:%d' % self.port):
             return self.send_json(403, {'ok': False, 'message': 'This request did not come from the app page.'})
         if self.path.split('?')[0] != '/api/save':
@@ -206,14 +213,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--port', type=int, default=8765)
     ap.add_argument('--no-open', action='store_true', help='do not open the browser')
+    ap.add_argument('--public', action='store_true',
+                    help='show the public site as it will look on GitHub Pages (read only, no save function)')
     a = ap.parse_args()
-    build = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py')])
-    if build.returncode != 0:
-        sys.exit('The site build failed. Fix the data first.')
+    if a.public and a.port == 8765:
+        a.port = 8766  # a different port, so the app and the public view can run together
+    for tool in ('build_site.py',) + (('make_public_site.py',) if a.public else ()):
+        build = subprocess.run([sys.executable, str(ROOT / 'tools' / tool)])
+        if build.returncode != 0:
+            sys.exit('The site build failed. Fix the data first.')
+    Handler.public = a.public
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), Handler)
     Handler.port = srv.server_address[1]
     url = 'http://127.0.0.1:%d/' % Handler.port
-    print('Running at', url, '(press Ctrl+C to stop)')
+    print('Running at', url, '(public site preview, read only)' if a.public else '', '(press Ctrl+C to stop)')
     if not a.no_open:
         webbrowser.open(url)
     try:
