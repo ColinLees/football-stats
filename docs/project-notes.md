@@ -87,7 +87,7 @@ See `docs/chat-reading-rules.md` for the name rules and the list of substitution
 
 ## 5. Fixes already in place (and what they replaced)
 
-The chat was first converted into `private/archive/raw_match_data_2-v2_original_flawed.json` (supplied by the owner, produced elsewhere). That file is kept only for provenance.
+The chat was first converted into a file supplied by the owner (`raw_match_data_2-v2_original_flawed.json`, produced elsewhere). The owner deleted that file and the other old versions on 16 Dec 2026, after the 2026 season was locked.
 
 | Issue | Fix |
 |---|---|
