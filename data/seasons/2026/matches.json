@@ -2,7 +2,7 @@
     "schema_version": 2,
     "season": 2026,
     "locked": true,
-    "lock_checksum": "304b771cca12bf20b898c020301b59379a0cf4672da983cbaae4676812f80e4d",
+    "lock_checksum": "40b9bb5dd73cd733228fcf2fe2b4d6e4dab7913792b89aeb6064367c9818bc83",
     "matches": [
         {
             "match_date": "2026-01-13",
@@ -25,8 +25,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -50,8 +49,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 15,
-                "colours_score": 13,
-                "source": "chat"
+                "colours_score": 13
             }
         },
         {
@@ -75,8 +73,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "chat"
+                "colours_score": null
             }
         },
         {
@@ -100,8 +97,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -125,8 +121,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 5,
-                "colours_score": 7,
-                "source": "chat"
+                "colours_score": 7
             }
         },
         {
@@ -150,8 +145,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 2,
-                "colours_score": 8,
-                "source": "chat"
+                "colours_score": 8
             }
         },
         {
@@ -175,8 +169,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 6,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -200,8 +193,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -225,8 +217,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 4,
-                "colours_score": 3,
-                "source": "chat"
+                "colours_score": 3
             }
         },
         {
@@ -250,8 +241,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -275,8 +265,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 4,
-                "colours_score": 8,
-                "source": "chat"
+                "colours_score": 8
             }
         },
         {
@@ -300,8 +289,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -325,8 +313,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 11,
-                "colours_score": 9,
-                "source": "chat"
+                "colours_score": 9
             }
         },
         {
@@ -350,8 +337,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 8,
-                "colours_score": 6,
-                "source": "chat"
+                "colours_score": 6
             }
         },
         {
@@ -375,8 +361,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -399,8 +384,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -424,8 +408,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -449,8 +432,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -474,8 +456,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 11,
-                "colours_score": 12,
-                "source": "chat"
+                "colours_score": 12
             }
         },
         {
@@ -499,8 +480,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "chat"
+                "colours_score": null
             }
         },
         {
@@ -524,8 +504,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 11,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -549,8 +528,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 12,
-                "colours_score": 8,
-                "source": "chat"
+                "colours_score": 8
             }
         },
         {
@@ -574,8 +552,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 8,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -599,8 +576,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 8,
-                "colours_score": 7,
-                "source": "chat"
+                "colours_score": 7
             }
         },
         {
@@ -624,8 +600,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "chat"
+                "colours_score": null
             }
         },
         {
@@ -649,8 +624,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": null,
-                "colours_score": null,
-                "source": "inferred"
+                "colours_score": null
             }
         },
         {
@@ -674,8 +648,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": 7,
-                "colours_score": 7,
-                "source": "chat"
+                "colours_score": 7
             }
         },
         {
@@ -699,8 +672,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": 7,
-                "colours_score": 7,
-                "source": "chat"
+                "colours_score": 7
             }
         },
         {
@@ -724,8 +696,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 12,
-                "colours_score": 9,
-                "source": "chat"
+                "colours_score": 9
             }
         },
         {
@@ -749,8 +720,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 8,
-                "colours_score": 12,
-                "source": "chat"
+                "colours_score": 12
             }
         },
         {
@@ -774,8 +744,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 11,
-                "colours_score": 8,
-                "source": "chat"
+                "colours_score": 8
             }
         },
         {
@@ -799,8 +768,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 5,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -824,8 +792,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 15,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -849,8 +816,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 12,
-                "colours_score": 9,
-                "source": "chat"
+                "colours_score": 9
             }
         },
         {
@@ -874,8 +840,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 9,
-                "colours_score": 11,
-                "source": "chat"
+                "colours_score": 11
             }
         },
         {
@@ -901,8 +866,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": 6,
-                "colours_score": 6,
-                "source": "chat"
+                "colours_score": 6
             }
         },
         {
@@ -926,8 +890,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 3,
-                "colours_score": 5,
-                "source": "chat"
+                "colours_score": 5
             }
         },
         {
@@ -949,8 +912,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 13,
-                "colours_score": 11,
-                "source": "chat"
+                "colours_score": 11
             }
         },
         {
@@ -972,8 +934,7 @@
             "result": {
                 "winner": "Draw",
                 "whites_score": 9,
-                "colours_score": 9,
-                "source": "chat"
+                "colours_score": 9
             }
         },
         {
@@ -997,8 +958,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 9,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -1022,8 +982,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 9,
-                "colours_score": 13,
-                "source": "chat"
+                "colours_score": 13
             }
         },
         {
@@ -1047,8 +1006,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 9,
-                "colours_score": 11,
-                "source": "chat"
+                "colours_score": 11
             }
         },
         {
@@ -1073,8 +1031,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 5,
-                "colours_score": 16,
-                "source": "chat"
+                "colours_score": 16
             }
         },
         {
@@ -1098,8 +1055,7 @@
             "result": {
                 "winner": "Whites",
                 "whites_score": 12,
-                "colours_score": 10,
-                "source": "chat"
+                "colours_score": 10
             }
         },
         {
@@ -1123,8 +1079,7 @@
             "result": {
                 "winner": "Colours",
                 "whites_score": 7,
-                "colours_score": 8,
-                "source": "manual"
+                "colours_score": 8
             }
         }
     ]

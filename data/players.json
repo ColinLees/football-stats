@@ -1,126 +1,81 @@
 {
   "schema_version": 1,
-  "description": "Every player who has played. \"name\" is the one spelling used in the match data. \"aliases\" are other spellings seen in the chat.",
+  "description": "Every player who has played. \"name\" is the one spelling used in the match data.",
   "players": [
     {
-      "name": "Colin",
-      "aliases": [
-        "Col"
-      ]
+      "name": "Colin"
     },
     {
-      "name": "Tony",
-      "aliases": []
+      "name": "Tony"
     },
     {
-      "name": "Carl",
-      "aliases": []
+      "name": "Carl"
     },
     {
-      "name": "Alex W",
-      "aliases": [
-        "Alex",
-        "Alex of old",
-        "Old Alex"
-      ]
+      "name": "Alex W"
     },
     {
-      "name": "Joe",
-      "aliases": []
+      "name": "Joe"
     },
     {
-      "name": "Jon G",
-      "aliases": []
+      "name": "Jon G"
     },
     {
-      "name": "Matt",
-      "aliases": [
-        "Matt old"
-      ]
+      "name": "Matt"
     },
     {
-      "name": "Tom W",
-      "aliases": [
-        "Tommy"
-      ]
+      "name": "Tom W"
     },
     {
-      "name": "Jon C",
-      "aliases": [
-        "Jonc"
-      ]
+      "name": "Jon C"
     },
     {
-      "name": "Shrav",
-      "aliases": [
-        "Sharav"
-      ]
+      "name": "Shrav"
     },
     {
-      "name": "Alex P",
-      "aliases": [
-        "New Alex",
-        "Alex new",
-        "Alex p"
-      ]
+      "name": "Alex P"
     },
     {
-      "name": "Mitch",
-      "aliases": []
+      "name": "Mitch"
     },
     {
-      "name": "Ste",
-      "aliases": []
+      "name": "Ste"
     },
     {
-      "name": "Aaron",
-      "aliases": []
+      "name": "Aaron"
     },
     {
-      "name": "Paul B",
-      "aliases": []
+      "name": "Paul B"
     },
     {
-      "name": "Tom H",
-      "aliases": []
+      "name": "Tom H"
     },
     {
-      "name": "Duncan",
-      "aliases": []
+      "name": "Duncan"
     },
     {
-      "name": "Paul G",
-      "aliases": [
-        "Paul Garratt"
-      ]
+      "name": "Paul G"
     },
     {
-      "name": "Ian",
-      "aliases": []
+      "name": "Ian"
     },
     {
-      "name": "Chris",
-      "aliases": []
+      "name": "Chris"
     },
     {
-      "name": "James",
-      "aliases": []
+      "name": "James"
     },
     {
-      "name": "Mark",
-      "aliases": []
+      "name": "Mark"
     },
     {
-      "name": "Kieran",
-      "aliases": []
+      "name": "Kieran"
     },
     {
-      "name": "Matt new",
-      "aliases": []
+      "name": "Matt new"
     },
     {
-      "name": "Sam",
-      "aliases": []
+      "name": "Sam"
     }
   ]
 }
