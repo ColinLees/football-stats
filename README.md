@@ -1,31 +1,48 @@
 # Tuesday football stats
 
 Statistics for the weekly Tuesday football group. Two teams, Whites and Colours, play each week.
-The project turns the match record into one web page with eight tabs: the league table, a title race chart,
-a match predictor, a team picker, a teammate heat map, a player profile, a form to add a game day, and settings.
+The site is a Blazor WebAssembly application written in C#. It shows the league table, a title race chart,
+a teammate heat map and a player profile. On your own computer it also has a match predictor, a team picker,
+a form to add a game day, and settings.
+
+The public site is https://colinlees.github.io/football-stats/.
 
 ## Quick start
 
-You need Python 3. Run these commands from the project folder.
+You need the .NET SDK 10 (`dotnet --version`). Run these commands from the project folder.
 
 ```powershell
-python tools/build_site.py
+dotnet run --project src/Football.Cli -- serve
 ```
 
-This writes the site to `dist/`. Open `dist/index.html` in a browser. It works offline.
+The first run builds the site into `site/`. It takes a minute. Then the command opens the site in your browser. Press Ctrl+C in the terminal to stop it.
 
-## Check the data and run the tests
+In this file, `football <command>` means `dotnet run --project src/Football.Cli -- <command>`.
+To make a short command, run `function football { dotnet run --project src/Football.Cli -- @args }` in PowerShell.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `football validate [--season YEAR]` | Checks the match data and `data/players.json`. It prints each problem and stops with an error code. |
+| `football serve [--port N] [--public] [--no-open] [--rebuild]` | Runs the site on `127.0.0.1` only. It shows the local tabs and saves matches. `--public` shows the public site only, read only, as GitHub Pages will show it. `--rebuild` builds the site again. |
+| `football add-player "Name"` | Adds a name to `data/players.json`. It refuses a name that is already in use. |
+| `football lock YEAR [--unlock]` | Locks a season, or unlocks it. |
+| `football build-data --out FOLDER` | Copies the data files and `index.json` to a folder. The web project uses this command. |
+
+Add `--data FOLDER` to a command to use a different data folder.
+
+## Tests
 
 ```powershell
-python tools/validate_data.py
-python -m unittest discover -s tests
+dotnet test tests/Football.Tests
 ```
 
-The build also runs the data checks. It stops if the data has an error. To add a new player name, run `python tools/add_player.py "Name"` first.
+The tests compare the C# results with reference files made once from the earlier JavaScript and Python code. They also check the validator, the lock checksum and the save code.
 
 ## Publish on GitHub Pages
 
-The workflow `.github/workflows/pages.yml` checks the data, runs the tests, builds the site and publishes it. It runs on each push to `main`. Only the league table, the heat map and the player profile are published. The combined page holds all match data, so it stays local.
+The workflow `.github/workflows/pages.yml` runs the tests, checks the data, publishes `src/Football.Web` and deploys it. It runs on each push to `main`. The published site has the four public pages. The local tabs do not show, because the save server is not there.
 
 Set up once:
 
@@ -38,51 +55,47 @@ The site shows first names of the players. Ask the group before you publish.
 
 ## Seasons
 
-Each year has its own folder in `data/seasons/`, for example `data/seasons/2026/`. The build makes a set of pages for every season in `dist/<year>/`. The newest season is also in the main `dist/` folder, so it is the default. Every page has a Season menu to see the older years. The public site works the same way (`public/<year>/`).
+Each year has its own folder in `data/seasons/`, for example `data/seasons/2026/`. The newest season is the default. Every page has a Season menu to see the older years.
 
 To start a new season, add the first match of the new year in the Add a game day tab. Use **Save to project**. The server creates `data/seasons/<year>/matches.json`. Dates in a season must be in that year.
 
-A season with an empty `matches` list is upcoming, for example `data/seasons/2027/matches.json`. It shows in the Season menu, and its pages say that the season has not started. The first match you save for it makes it a normal season and the new default.
+A season with an empty `matches` list is upcoming, for example `data/seasons/2027/matches.json`. It shows in the Season menu, and its pages say that the season has not started. The first match you save for it makes it a normal season.
 
 A season can have an `adjustments.json` file. It lists wins and draws to add to some players from one date, and the text for the footnote. See `data/seasons/2026/adjustments.json`.
 
-When a season ends, lock it: `python tools/lock_season.py 2026`. A locked season keeps a fingerprint of its matches and `adjustments.json`. The data checks, the build and the tests fail if either file changes. The local server refuses to add matches to it, and the Add tab asks for a date in the next year. To fix a mistake on purpose, run `python tools/lock_season.py 2026 --unlock`, fix it, and lock it again.
+When a season ends, lock it: `football lock 2026`. A locked season keeps a fingerprint of its matches and `adjustments.json`. The data check fails if either file changes. The server refuses to add matches to it. To fix a mistake on purpose, run `football lock 2026 --unlock`, fix it, and lock it again.
 
-The word "regular" means a player who played in about a third of the matches of the season so far (15 of 44 matches in 2026).
+The word "regular" means a player who played in about a third of the matches of the season so far.
 
 ## Where things are
 
 | Folder | Content |
 |---|---|
-| `data/seasons/<year>/` | One folder for each season: the match data (`matches.json`), and optional `adjustments.json` (corrections to the league table). |
-| `data/players.json` | The list of known players and their aliases. |
-| `tests/` | The automatic tests and a frozen copy of the data. |
-| `src/` | The page templates. The build copies the data into them. Do not edit `dist/`. |
-| `tools/` | The build command and the other tools. |
-| `docs/` | `project-notes.md` (how the project works, decisions, known gaps). |
-| `private/` | An old chat export and a phone number map, kept as a record. Never commit this folder. |
-| `dist/` | The built site. It is generated, so it is not committed. |
+| `data/seasons/<year>/` | One folder for each season: `matches.json`, and optional `adjustments.json`. |
+| `data/players.json` | The list of known players. |
+| `src/Football.Core/` | The logic: data files, validator, lock checksum, statistics, predictor, save code. |
+| `src/Football.Cli/` | The `football` program and the local server. |
+| `src/Football.Web/` | The Blazor WebAssembly site. |
+| `tests/Football.Tests/` | The tests and the reference files in `reference/`. |
+| `docs/` | `project-notes.md` (how the project works). |
+| `site/` | The site that `football serve` builds. It is generated and not committed. |
+| `private/` | An old chat export and a phone number map. Never commit this folder. |
 
 ## Add a match
 
-Use the local server. It saves the match into the project for you.
-
-1. Run `python tools/serve_local.py`. It opens the app in your browser.
+1. Run `football serve`.
 2. Go to the **Add a game day** tab. Enter the date, the players on each team, the winner, and the score if you have one.
-3. Press **Save to project** to write `matches.json`, rebuild and make a git commit. Press **Save and publish** to do the same and also push to GitHub. The workflow then updates the public site.
+3. Press **Save to project** to write `matches.json` and make a git commit. Press **Save and publish** to do the same and also push to GitHub. The workflow then updates the public site.
 4. Press Ctrl+C in the terminal to stop the server.
-
-To see what the public site will look like on GitHub Pages, run `python tools/serve_local.py --public`. It builds the public site and shows it at http://127.0.0.1:8766/. This view is read only, so it has no Save buttons and shows only the four public pages. The app (default port 8765) can run at the same time.
 
 The server checks the data first and stops on an error. It only adds matches after the last one. It does not change old matches. It refuses to save if `matches.json` has uncommitted changes, or if the branch is not `main`.
 
-A new player must be in `data/players.json` first. Run `python tools/add_player.py "Name"`, then commit that file.
+A new player must be in `data/players.json` first. Run `football add-player "Name"`, then commit that file.
 
-Without the server, press **Export this season (JSON)** and save the file over `data/seasons/<year>/matches.json`. Matches that you add in the page are kept only in your browser until you save them.
+Matches that you add in the page are kept only in your browser until you save them. **Export this season (JSON)** saves them to a file.
 
 ## Rules for the data
 
-- New matches have `source` set to `manual`. The older labels `chat` and `inferred` stay valid only for the locked 2026 data.
 - The league table and the title race show a correction for Colin and Alex W (one more win and one fewer draw from match 44 of 2026), with an asterisk. See `docs/project-notes.md`, section 4.
 - The match predictor has little proven skill. The page says so.
 
