@@ -1,0 +1,29 @@
+@* A list of players. Each row has a button for Whites and a button for Colours, or one button when TwoSides is false. *@
+<div class="pl">
+    @foreach (var n in Names)
+    {
+        var name = n;
+        <div class="pr">
+            <span class="n" title="@name">@name</span>
+            <span class="g" title="Games played">@Games.GetValueOrDefault(name)</span>
+            @if (TwoSides)
+            {
+                <button type="button" aria-pressed="@(Side(name) == 'W' ? "true" : "false")" @onclick="() => OnPick.InvokeAsync((name, 'W'))">Whites</button>
+                <button type="button" aria-pressed="@(Side(name) == 'C' ? "true" : "false")" @onclick="() => OnPick.InvokeAsync((name, 'C'))">Colours</button>
+            }
+            else
+            {
+                <button type="button" aria-pressed="@(Side(name) != null ? "true" : "false")" disabled="@(Side(name) == null && Full)" @onclick="() => OnPick.InvokeAsync((name, 'P'))">Playing</button>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Names { get; set; } = default!;
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, int> Games { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<string, char?> Side { get; set; } = default!;
+    [Parameter] public bool TwoSides { get; set; } = true;
+    [Parameter] public bool Full { get; set; }
+    [Parameter, EditorRequired] public EventCallback<(string Name, char Side)> OnPick { get; set; }
+}

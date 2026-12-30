@@ -1,0 +1,150 @@
+@page "/league-table"
+@page "/league-table.html"
+@page "/{Year:int}/league-table"
+@page "/{Year:int}/league-table.html"
+@inherits SeasonPage
+@inject ModelCache Models
+
+<PageTitle>Player league table @ResolvedYear</PageTitle>
+<SeasonGate Year="ResolvedYear">
+    <h1>Player league table</h1>
+    <p class="s">3 points for a win, 1 for a draw, 0 for a loss. Pick a match to see the table as it stood after it. Ranked by points, then wins, then fewest games played.</p>
+    <div class="ctl">
+        <button type="button" title="Previous match" disabled="@(_cur == 0)" @onclick="Prev">&#9664;</button>
+        <select aria-label="Match" @onchange="Pick">
+            @for (var i = 0; i < Matches.Count; i++)
+            {
+                <option value="@i" selected="@(i == _cur)">Match @(i + 1) &middot; @Day(Matches[i].Date)</option>
+            }
+        </select>
+        <button type="button" title="Next match" disabled="@(_cur == Matches.Count - 1)" @onclick="Next">&#9654;</button>
+    </div>
+    @{ var m = Matches[_cur]; }
+    <div id="banner">
+        <b>Match @(_cur + 1) &middot; @Day(m.Date) @m.Date[..4]</b>
+        <div class="t res">@Result(m)</div>
+        <div class="t"><span>Whites: @string.Join(", ", m.Whites.OrderBy(x => x, StringComparer.Ordinal))</span><br /><span>Colours: @string.Join(", ", m.Colours.OrderBy(x => x, StringComparer.Ordinal))</span></div>
+    </div>
+    <div class="wrap">
+        <table class="league">
+            <tr>
+                @foreach (var h in Headings)
+                {
+                    <th title="@h.Tip" class="@(h.Key == "name" ? "n" : "")">@h.Label</th>
+                }
+            </tr>
+            @{ var rows = Standings.After(Matches, _cur, Season.Adjustments); var maxPts = rows.Max(r => r.Pts); }
+            @foreach (var r in rows)
+            {
+                var a = maxPts == 0 ? 0 : (double)r.Pts / maxPts;
+                var bg = $"rgba(var(--h),{(0.06 + 0.94 * a).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)})";
+                var star = r.Adj ? "*" : "";
+                <tr>
+                    <td class="r">@r.Rank</td>
+                    <td class="p">@r.Name@star <a class="pf" href="@(Paths.Href(ResolvedYear, "player-profile") + "?player=" + Uri.EscapeDataString(r.Name))" title="Open the profile of @r.Name">Profile &rsaquo;</a></td>
+                    <td>@r.P</td>
+                    <td>@r.W@star</td>
+                    <td>@r.D@star</td>
+                    <td>@r.L</td>
+                    <td class="pts" style="background:@bg;color:@(a > .55 ? "#fff" : "inherit")">@r.Pts@star</td>
+                    <td class="wp">@WinPct(r)%</td>
+                </tr>
+            }
+        </table>
+    </div>
+    <div class="leg">@Season.Adjustments?.LeagueNote</div>
+    @if (Data.LocalMode)
+    {
+        var preds = Models.WalkForward(ResolvedYear, Matches);
+        var p = preds[_cur];
+        <div class="pred">
+            <h2>Predicted outcome for match @(_cur + 1)</h2>
+            @if (p is null)
+            {
+                <p class="mu">There is no prediction for this match. The model needs at least 10 earlier matches.</p>
+            }
+            else
+            {
+                int W = R(100 * p.W), C = R(100 * p.C), D = 100 - W - C;
+                var pick = p.W >= p.C ? "Whites" : "Colours";
+                <div class="pb" aria-hidden="true"><span style="flex:@W;background:var(--pw)"></span><span style="flex:@D;background:var(--mut)"></span><span style="flex:@C;background:var(--pc)"></span></div>
+                <div class="pl2">
+                    <span><span class="dot" style="background:var(--pw)"></span>Whites win @W%</span>
+                    <span><span class="dot" style="background:var(--mut)"></span>Draw @D%</span>
+                    <span><span class="dot" style="background:var(--pc)"></span>Colours win @C%</span>
+                </div>
+                <p>Model pick: <b>@pick</b> (@Math.Max(W, C)%)@if (Math.Abs(W - C) < 5) { <span class="mu"> (too close to call)</span> }. Actual: <b>@Actual(m)</b>.
+                    @if (m.Winner == 'D') { <span class="mu">A draw, so the pick was not tested.</span> }
+                    else if ((m.Winner == 'W') == (p.W >= p.C)) { <span class="ok">Pick was right</span> }
+                    else { <span class="bad">Pick was wrong</span> }</p>
+            }
+            @{
+                int n = 0, dec = 0, hit = 0, hc = 0;
+                for (var i = 0; i < preds.Count; i++)
+                {
+                    var q = preds[i]; if (q is null) continue;
+                    n++;
+                    var x = Matches[i];
+                    if (x.Winner != 'D') { dec++; if ((x.Winner == 'W') == (q.W >= q.C)) hit++; if (x.Winner == 'C') hc++; }
+                }
+            }
+            @if (n > 0 && dec > 0)
+            {
+                <p class="mu">Over the @n matches with a prediction, the model picked the winner in @hit of @dec decisive matches (@R(100.0 * hit / dec)%). Always picking Colours would have been right @hc times (@R(100.0 * hc / dec)%).</p>
+                <details>
+                    <summary>All predictions</summary>
+                    <table>
+                        <tr><th>#</th><th>Date</th><th>Whites</th><th>Draw</th><th>Colours</th><th>Pick</th><th>Actual</th><th>Pick</th></tr>
+                        @for (var i = 0; i < preds.Count; i++)
+                        {
+                            var q = preds[i]; if (q is null) continue;
+                            var x = Matches[i];
+                            int w = R(100 * q.W), c = R(100 * q.C);
+                            <tr class="@(i == _cur ? "cur" : "")">
+                                <td>@(i + 1)</td><td>@Day(x.Date)</td><td>@w%</td><td>@(100 - w - c)%</td><td>@c%</td>
+                                <td>@(q.W >= q.C ? "Whites" : "Colours")</td><td>@Actual(x)</td>
+                                <td>@if (x.Winner == 'D') { <span class="mu">draw</span> } else if ((x.Winner == 'W') == (q.W >= q.C)) { <span class="ok">right</span> } else { <span class="bad">wrong</span> }</td>
+                            </tr>
+                        }
+                    </table>
+                </details>
+                <p class="mu" style="font-size:12px">Each prediction uses only the matches before it and the teams that played. It uses the same ratings as the Match predictor tab. The model has little proven skill.</p>
+            }
+        </div>
+    }
+</SeasonGate>
+
+@code {
+    record Heading(string Key, string Label, string Tip);
+
+    static readonly Heading[] Headings =
+    {
+        new("rank", "#", "Rank"), new("name", "Player", "Player"), new("P", "P", "Played"), new("W", "W", "Won"),
+        new("D", "D", "Drawn"), new("L", "L", "Lost"), new("Pts", "Pts", "Points"), new("wp", "Win %", "Share of games won"),
+    };
+
+    IReadOnlyList<Match> Matches => Season.Matches;
+    int _cur;
+    int _loadedYear = -1;
+
+    protected override void OnParametersSet()
+    {
+        // Show the newest match when the season changes.
+        if (HasMatches && _loadedYear != ResolvedYear) { _loadedYear = ResolvedYear; _cur = Matches.Count - 1; }
+    }
+
+    static int R(double x) => (int)Math.Floor(x + 0.5);
+    static string Actual(Match m) => m.Winner == 'D' ? "Draw" : (m.Winner == 'W' ? "Whites" : "Colours") + " won";
+
+    static int WinPct(StandingRow r) => r.P == 0 ? 0 : (int)Math.Round(100.0 * r.W / r.P, MidpointRounding.AwayFromZero);
+
+    static string Result(Match m)
+    {
+        var who = m.Winner == 'D' ? "Draw" : (m.Winner == 'W' ? "Whites" : "Colours") + " won";
+        return m.WhitesScore is { } w && m.ColoursScore is { } c ? $"{who} {Math.Max(w, c)}-{Math.Min(w, c)}" : who;
+    }
+
+    void Prev() { if (_cur > 0) _cur--; }
+    void Next() { if (_cur < Matches.Count - 1) _cur++; }
+    void Pick(ChangeEventArgs e) => _cur = int.Parse((string)e.Value!);
+}

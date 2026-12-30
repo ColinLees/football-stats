@@ -1,0 +1,191 @@
+@page "/title-race"
+@page "/title-race.html"
+@page "/{Year:int}/title-race"
+@page "/{Year:int}/title-race.html"
+@inherits SeasonPage
+@inject IJSRuntime Js
+
+<PageTitle>Title race @ResolvedYear</PageTitle>
+<SeasonGate Year="ResolvedYear">
+    <h1>Title race</h1>
+    <p class="s">How the table changed over the season. Choose up to 8 players. Hover or touch the chart to see each match. Players with 10 or more games are listed.</p>
+    @{
+        var rows = Rows();
+        var n = Season.Matches.Count;
+        var last = rows[n - 1];
+        var cand = last.Pts.Keys.Where(p => Games(p) >= 10).OrderByDescending(p => last.Pts[p]).ThenBy(p => p, StringComparer.Ordinal).ToList();
+        _sel ??= cand.Take(5).ToList();
+        _sel = _sel.Where(cand.Contains).ToList();
+        var sel = cand.Where(_sel.Contains).ToList();
+    }
+    <div class="row">
+        <fieldset class="row" style="gap:16px">
+            <legend class="mu" style="position:absolute;left:-9999px">Chart type</legend>
+            <label class="opt"><input type="radio" name="rm" checked="@(!_rank)" @onchange="() => _rank = false" /> Points</label>
+            <label class="opt"><input type="radio" name="rm" checked="@_rank" @onchange="() => _rank = true" /> Rank</label>
+        </fieldset>
+        <button type="button" @onclick="() => _sel = null">Top 5</button>
+        <button type="button" @onclick="() => _sel = new List<string>()">Clear</button>
+    </div>
+    <div class="chips">
+        @foreach (var p in cand)
+        {
+            var k = sel.IndexOf(p);
+            var name = p;
+            <button type="button" aria-pressed="@(k >= 0 ? "true" : "false")" disabled="@(k < 0 && sel.Count >= 8)" @onclick="() => Toggle(name)">
+                @if (k >= 0) { <span class="dot" style="background:var(--s@(k))"></span> }@p <span class="mu">@last.Pts[p]</span>
+            </button>
+        }
+    </div>
+    <div class="card cw" id="rc-c" @onpointermove="e => Move(e, n, sel)" @onpointerleave="() => _hover = null">
+        @if (sel.Count == 0)
+        {
+            <p class="mu">Choose at least one player.</p>
+        }
+        else
+        {
+            @RenderChart(rows, sel, last, n)
+        }
+    </div>
+    <p class="s" style="font-size:13px">Rank uses the same order as the league table: points, then wins, then fewest games played. @Season.Adjustments?.RaceNote</p>
+</SeasonGate>
+
+@code {
+    const double W = 1000, H = 440, L = 46, R = 118, T = 14, B = 30;
+    static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
+
+    bool _rank;
+    List<string>? _sel;
+    int _loadedYear = -1;
+    int? _hover;
+    double _tipX, _tipY;
+    List<RaceRow>? _rows;
+    Dictionary<string, int> _games = new();
+
+    List<RaceRow> Rows()
+    {
+        if (_rows is null || _loadedYear != ResolvedYear)
+        {
+            _rows = TitleRace.Rows(Season.Matches, Season.Adjustments);
+            _games = Season.Matches.SelectMany(m => m.Players).GroupBy(p => p).ToDictionary(g => g.Key, g => g.Count());
+            _loadedYear = ResolvedYear;
+            _sel = null;
+            _hover = null;
+        }
+        return _rows;
+    }
+
+    int Games(string p) => _games.GetValueOrDefault(p);
+
+    void Toggle(string p) => _sel = _sel!.Contains(p) ? _sel.Where(x => x != p).ToList() : _sel.Append(p).ToList();
+
+    static string F(double v) => v.ToString("0.#", Inv);
+
+    async Task Move(PointerEventArgs e, int n, List<string> sel)
+    {
+        if (sel.Count == 0) return;
+        var r = await Js.InvokeAsync<double[]>("footballChartRect", "rc-c");
+        var px = (e.ClientX - r[0]) * W / Math.Max(1, r[2]);
+        var i = (int)Math.Round((px - L) / ((W - L - R) / (n > 1 ? n - 1 : 1)));
+        _hover = Math.Max(0, Math.Min(n - 1, i));
+        var left = e.ClientX - r[0] + 14;
+        _tipX = left + 190 > r[2] ? e.ClientX - r[0] - 190 - 14 : left;
+        _tipY = Math.Max(0, e.ClientY - r[1] - 20);
+    }
+
+    RenderFragment RenderChart(List<RaceRow> rows, List<string> sel, RaceRow last, int n) => __b =>
+    {
+        double X(int i) => L + (n > 1 ? (W - L - R) * i / (n - 1) : 0);
+        var ph = H - T - B;
+        double Val(RaceRow r, string p) => _rank ? r.Rank[p] : r.Pts[p];
+        bool Has(RaceRow r, string p) => r.Pts.ContainsKey(p);
+        var hi = sel.Max(p => rows.Where(r => Has(r, p)).Max(r => Val(r, p)));
+        double lo, step;
+        var ticks = new List<double>();
+        if (!_rank)
+        {
+            step = hi > 60 ? 20 : hi > 30 ? 10 : 5;
+            hi = Math.Ceiling(hi / step) * step; lo = 0;
+            for (double v = 0; v <= hi; v += step) ticks.Add(v);
+        }
+        else
+        {
+            lo = 1; step = Math.Ceiling(hi / 8);
+            for (double v = 1; v <= hi; v += step) ticks.Add(v);
+        }
+        double Y(double v) => !_rank ? T + ph * (1 - (v - lo) / ((hi - lo) == 0 ? 1 : hi - lo)) : T + ph * ((v - lo) / ((hi - lo) == 0 ? 1 : hi - lo));
+
+        var seq = 0;
+        __b.OpenElement(seq++, "svg");
+        __b.AddAttribute(seq++, "id", "rsvg");
+        __b.AddAttribute(seq++, "viewBox", $"0 0 {W} {H}");
+        __b.AddAttribute(seq++, "role", "img");
+        __b.AddAttribute(seq++, "aria-label", (_rank ? "Rank" : "Points") + " after each match for the chosen players");
+        foreach (var v in ticks)
+        {
+            __b.OpenElement(seq++, "line"); __b.AddAttribute(seq++, "class", "gr");
+            __b.AddAttribute(seq++, "x1", F(L)); __b.AddAttribute(seq++, "x2", F(W - R)); __b.AddAttribute(seq++, "y1", F(Y(v))); __b.AddAttribute(seq++, "y2", F(Y(v)));
+            __b.CloseElement();
+            __b.OpenElement(seq++, "text"); __b.AddAttribute(seq++, "x", F(L - 8)); __b.AddAttribute(seq++, "y", F(Y(v) + 4)); __b.AddAttribute(seq++, "text-anchor", "end");
+            __b.AddContent(seq++, F(v)); __b.CloseElement();
+        }
+        var month = "";
+        for (var i = 0; i < n; i++)
+        {
+            var mo = Season.Matches[i].Date[..7];
+            if (mo == month) continue;
+            month = mo;
+            __b.OpenElement(seq++, "text"); __b.AddAttribute(seq++, "x", F(X(i))); __b.AddAttribute(seq++, "y", F(H - 10)); __b.AddAttribute(seq++, "text-anchor", "middle");
+            __b.AddContent(seq++, new DateTime(int.Parse(mo[..4]), int.Parse(mo[5..]), 1).ToString("MMM", Inv)); __b.CloseElement();
+        }
+        var ends = new List<(string P, int K, double Y)>();
+        for (var k = 0; k < sel.Count; k++)
+        {
+            var p = sel[k];
+            var path = new System.Text.StringBuilder();
+            var first = true;
+            for (var i = 0; i < n; i++)
+            {
+                if (!Has(rows[i], p)) continue;
+                path.Append(first ? 'M' : 'L').Append(X(i).ToString("0.0", Inv)).Append(' ').Append(Y(Val(rows[i], p)).ToString("0.0", Inv)).Append(' ');
+                first = false;
+            }
+            __b.OpenElement(seq++, "path"); __b.AddAttribute(seq++, "class", "ln"); __b.AddAttribute(seq++, "d", path.ToString());
+            __b.AddAttribute(seq++, "style", $"stroke:var(--s{k})"); __b.CloseElement();
+            ends.Add((p, k, Y(Val(last, p))));
+        }
+        ends = ends.OrderBy(e => e.Y).ToList();
+        for (var i = 1; i < ends.Count; i++)
+            if (ends[i].Y - ends[i - 1].Y < 13) ends[i] = ends[i] with { Y = ends[i - 1].Y + 13 };
+        foreach (var e in ends)
+        {
+            __b.OpenElement(seq++, "text"); __b.AddAttribute(seq++, "class", "lab"); __b.AddAttribute(seq++, "x", F(W - R + 8)); __b.AddAttribute(seq++, "y", F(e.Y + 4));
+            __b.AddAttribute(seq++, "style", $"fill:var(--s{e.K})");
+            __b.AddContent(seq++, e.P + " " + (_rank ? "#" + last.Rank[e.P] : last.Pts[e.P].ToString()));
+            __b.CloseElement();
+        }
+        if (_hover is { } hv)
+        {
+            __b.OpenElement(seq++, "line"); __b.AddAttribute(seq++, "y1", F(T)); __b.AddAttribute(seq++, "y2", F(H - B));
+            __b.AddAttribute(seq++, "x1", F(X(hv))); __b.AddAttribute(seq++, "x2", F(X(hv)));
+            __b.AddAttribute(seq++, "stroke", "currentColor"); __b.AddAttribute(seq++, "stroke-opacity", ".35"); __b.CloseElement();
+        }
+        __b.CloseElement(); // svg
+        if (_hover is { } h)
+        {
+            var row = rows[h];
+            var list = sel.Where(p => Has(row, p)).OrderBy(p => _rank ? row.Rank[p] : -row.Pts[p]).ThenBy(p => p, StringComparer.Ordinal).ToList();
+            __b.OpenElement(seq++, "div"); __b.AddAttribute(seq++, "id", "tip");
+            __b.AddAttribute(seq++, "style", $"left:{F(_tipX)}px;top:{F(_tipY)}px");
+            __b.OpenElement(seq++, "b"); __b.AddContent(seq++, $"Match {h + 1} · {Day(Season.Matches[h].Date)}"); __b.CloseElement();
+            foreach (var p in list)
+            {
+                __b.OpenElement(seq++, "div");
+                __b.OpenElement(seq++, "span"); __b.AddAttribute(seq++, "class", "dot"); __b.AddAttribute(seq++, "style", $"background:var(--s{sel.IndexOf(p)})"); __b.CloseElement();
+                __b.AddContent(seq++, $"{p}: " + (_rank ? "#" + row.Rank[p] : row.Pts[p] + " pts"));
+                __b.CloseElement();
+            }
+            __b.CloseElement();
+        }
+    };
+}

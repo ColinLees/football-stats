@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
+  <!-- The CLI program copies the data files into wwwroot/data before each build (football build-data). -->
+  <ItemGroup>
+    <ProjectReference Include="..\Football.Cli\Football.Cli.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <Target Name="CopySiteData" BeforeTargets="ResolveStaticWebAssetsInputs;GenerateStaticWebAssetsManifest;_GenerateBlazorWebAssemblyManifest;BeforeBuild" Condition="'$(SkipSiteData)' != 'true'">
+    <Exec Command="dotnet run -c $(Configuration) --project &quot;$(MSBuildThisFileDirectory)..\Football.Cli\Football.Cli.csproj&quot; -- build-data --out &quot;$(MSBuildThisFileDirectory)wwwroot\data&quot;" />
+    <ItemGroup>
+      <Content Include="wwwroot\data\**" Exclude="@(Content)" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Football.Core\Football.Core.csproj" />
+  </ItemGroup>
+
+</Project>

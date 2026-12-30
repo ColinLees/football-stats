@@ -1,0 +1,47 @@
+@* One table of the player profile: a list of players with games, wins, draws, losses and win %. Click a heading to sort. *@
+<table>
+    <tr>
+        @foreach (var (key, label) in Columns)
+        {
+            <th class="@(key == "n" ? "l" : "") @(key == State.Key ? "on" : "")" @onclick="() => State.Click(key)">@label@(key == State.Key ? (State.Asc ? " ▲" : " ▼") : "")</th>
+        }
+    </tr>
+    @{ var all = Rows(); var shown = Limit > 0 ? all.Take(Limit).ToList() : all; }
+    @foreach (var r in shown)
+    {
+        var cls = Colour ? (r.Pct >= 55 ? "up" : r.Pct <= 40 ? "dn" : "") : "";
+        <tr>
+            <td class="l"><a href="javascript:void(0)" @onclick="() => Open.InvokeAsync(r.Name)" @onclick:preventDefault>@r.Name</a></td>
+            <td>@r.G</td><td>@r.W</td><td>@r.D</td><td>@r.L</td><td class="@cls">@r.Pct%</td>
+        </tr>
+    }
+    @if (shown.Count == 0)
+    {
+        <tr><td class="l mu" colspan="6">No players with @Min or more games.</td></tr>
+    }
+</table>
+
+@code {
+    record Row(string Name, int G, int W, int D, int L, int Pct);
+
+    static readonly (string, string)[] Columns = { ("n", "Player"), ("g", "Games"), ("W", "W"), ("D", "D"), ("L", "L"), ("pct", "Win %") };
+
+    [Parameter, EditorRequired] public Dictionary<string, Record> Data { get; set; } = default!;
+    [Parameter] public int Min { get; set; } = 1;
+    [Parameter] public int Limit { get; set; }
+    [Parameter, EditorRequired] public TableState State { get; set; } = default!;
+    [Parameter] public bool Colour { get; set; }
+    [Parameter, EditorRequired] public EventCallback<string> Open { get; set; }
+
+    List<Row> Rows()
+    {
+        var rows = Data.Select(kv => new Row(kv.Key, kv.Value.Games, kv.Value.W, kv.Value.D, kv.Value.L,
+            kv.Value.Games == 0 ? 0 : (int)Math.Round(100.0 * kv.Value.W / kv.Value.Games, MidpointRounding.AwayFromZero)))
+            .Where(r => r.G >= Min).ToList();
+        int Value(Row r) => State.Key switch { "g" => r.G, "W" => r.W, "D" => r.D, "L" => r.L, _ => r.Pct };
+        IOrderedEnumerable<Row> ordered = State.Key == "n"
+            ? (State.Asc ? rows.OrderBy(r => r.Name, StringComparer.Ordinal) : rows.OrderByDescending(r => r.Name, StringComparer.Ordinal))
+            : (State.Asc ? rows.OrderBy(Value) : rows.OrderByDescending(Value));
+        return ordered.ThenByDescending(r => r.G).ThenBy(r => r.Name, StringComparer.Ordinal).ToList();
+    }
+}

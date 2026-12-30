@@ -1,0 +1,87 @@
+@page "/teammate-heatmap"
+@page "/teammate-heatmap.html"
+@page "/{Year:int}/teammate-heatmap"
+@page "/{Year:int}/teammate-heatmap.html"
+@inherits SeasonPage
+
+<PageTitle>Teammate heat map @ResolvedYear</PageTitle>
+<SeasonGate Year="ResolvedYear">
+    @{ var h = Heat(); var max = Max(h); }
+    <h1>Who plays with whom</h1>
+    <p class="s">Games on the same team in @ResolvedYear, @Season.Matches.Count matches. Diagonal (dashed) shows each player's games played. Players are ordered by games played.</p>
+    <div id="info">@(_info ?? "Hover or tap a cell")</div>
+    <div class="wrap">
+        <table class="heat">
+            <tr>
+                <th></th>
+                @foreach (var p in h.Players)
+                {
+                    <th class="c">@p</th>
+                }
+            </tr>
+            @for (var i = 0; i < h.Players.Count; i++)
+            {
+                var row = i;
+                <tr>
+                    <th class="r">@h.Players[i]</th>
+                    @for (var j = 0; j < h.Players.Count; j++)
+                    {
+                        var col = j;
+                        var v = h.Matrix[i][j];
+                        if (i == j)
+                        {
+                            <td class="d" @onmouseover="() => Show(h, row, col)" @onclick="() => Show(h, row, col)">@v</td>
+                        }
+                        else
+                        {
+                            var a = max == 0 ? 0 : (double)v / max;
+                            var bg = $"rgba(var(--h),{(v > 0 ? 0.08 + 0.92 * a : 0.04).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)})";
+                            <td style="background:@bg;color:@(a > .55 ? "#fff" : "inherit")" @onmouseover="() => Show(h, row, col)" @onclick="() => Show(h, row, col)">@(v > 0 ? v.ToString() : "")</td>
+                        }
+                    }
+                </tr>
+            }
+        </table>
+    </div>
+    <div class="leg">fewer<i></i>more games together</div>
+    <div class="cols">
+        <div class="card"><h2>Most often teammates</h2><ol>@foreach (var x in h.Top) { <li>@x.A &amp; @x.B<span>@x.Games</span></li> }</ol></div>
+        <div class="card"><h2>Least often teammates</h2><ol>@foreach (var x in h.Low) { <li>@x.A &amp; @x.B<span>@x.Games</span></li> }</ol>
+            <div class="n">Regulars only (@h.Threshold+ games). Several pairs have never shared a team, but only among occasional players.</div></div>
+    </div>
+</SeasonGate>
+
+@code {
+    string? _info;
+    int _loadedYear = -1;
+    HeatMapResult? _heat;
+
+    HeatMapResult Heat()
+    {
+        if (_loadedYear != ResolvedYear || _heat is null)
+        {
+            _heat = HeatMap.Compute(Season.Matches);
+            _loadedYear = ResolvedYear;
+            _info = null;
+        }
+        return _heat;
+    }
+
+    /// <summary>The most games two different players shared a team. It sets the darkest colour.</summary>
+    static int Max(HeatMapResult h)
+    {
+        var max = 0;
+        for (var i = 0; i < h.Players.Count; i++)
+            for (var j = 0; j < h.Players.Count; j++)
+                if (i != j && h.Matrix[i][j] > max) max = h.Matrix[i][j];
+        return max;
+    }
+
+    void Show(HeatMapResult h, int i, int j)
+    {
+        var v = h.Matrix[i][j];
+        _info = i == j
+            ? $"{h.Players[i]}: {v} games played"
+            : $"{h.Players[i]} & {h.Players[j]}: {v} game{(v == 1 ? "" : "s")} as teammates (of {Math.Min(h.Matrix[i][i], h.Matrix[j][j])} possible)";
+    }
+}

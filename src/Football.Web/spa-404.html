@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tuesday football</title>
+<script>
+// GitHub Pages shows this file for an unknown address. Send a deep link of the new site to its home page,
+// which then shows the right page. __BASE__ is replaced when the site is published.
+var base = '__BASE__';
+var l = location;
+if (l.pathname.indexOf(base) === 0) l.replace(base + '?redirect=' + encodeURIComponent(l.pathname + l.search + l.hash));
+else l.replace('__ROOT__');
+</script>
+</head>
+<body><p>Page not found. <a href="__ROOT__">Go to the home page</a>.</p></body>
+</html>

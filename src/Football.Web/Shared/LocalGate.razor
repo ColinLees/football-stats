@@ -1,0 +1,16 @@
+@* The tabs that need the local server show their content only in local mode. *@
+@inject SiteData Data
+@if (Data.LocalMode)
+{
+    @ChildContent
+}
+else
+{
+    <h1>@Title</h1>
+    <p class="s">This tab works only when you run the site on your own computer. Run <code>football serve</code> in the project folder.</p>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

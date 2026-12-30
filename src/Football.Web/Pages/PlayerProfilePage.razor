@@ -1,0 +1,115 @@
+@page "/player-profile"
+@page "/player-profile.html"
+@page "/{Year:int}/player-profile"
+@page "/{Year:int}/player-profile.html"
+@inherits SeasonPage
+
+<PageTitle>Player profile @ResolvedYear</PageTitle>
+<SeasonGate Year="ResolvedYear">
+    <h1>@(_player ?? "Player profile")</h1>
+    <p class="s">The team mates a player played with most often, and their record against every other player in @ResolvedYear.</p>
+    <div class="ctl">
+        <label>Player
+            <select aria-label="Player" @onchange="PickPlayer">
+                @foreach (var n in _names)
+                {
+                    <option value="@n" selected="@(n == _player)">@n (@_games[n])</option>
+                }
+            </select>
+        </label>
+        <label>Minimum games against
+            <input type="number" min="1" step="1" value="@_min" aria-label="Minimum games against" @onchange="MinChanged" />
+        </label>
+    </div>
+    @if (_profile is not null)
+    {
+        <div class="sum">
+            @foreach (var (value, label) in Tiles())
+            {
+                <div><b>@value</b><span>@label</span></div>
+            }
+        </div>
+        <div class="cols">
+            <div class="card">
+                <h2>Most regular team mates</h2>
+                <ProfileTable Data="_profile.WithTeamMates" Min="1" Limit="@(_showAll ? 0 : 10)" State="_tog" Colour="false" Open="Open" />
+                @if (_profile.WithTeamMates.Count > 10)
+                {
+                    <p class="note"><button type="button" @onclick="() => _showAll = !_showAll">@(_showAll ? "Show the top 10" : $"Show all {_profile.WithTeamMates.Count} team mates")</button></p>
+                }
+            </div>
+            <div class="card">
+                <h2>Head to head against other players</h2>
+                <ProfileTable Data="_profile.Against" Min="_min" Limit="0" State="_opp" Colour="true" Open="Open" />
+                <p class="note">Games where the two players were on opposite teams. Wins, draws and losses are the view of @_player.</p>
+            </div>
+        </div>
+        @if (Season.Adjustments is { } adj && adj.Players.TryGetValue(_player!, out var corr))
+        {
+            <p class="note">The league table adds a correction for @_player (@Signed(corr.Wins) win, @Signed(corr.Draws) draw) from match @(Season.AdjustmentIndex + 1). This page counts the match data only, so its totals differ from the league table by that correction.</p>
+        }
+    }
+    <p class="note">A draw is a game but not a win. Elo starts at 1000 for every player and carries over between seasons. Each result moves the rating by up to 32 points. The Elo shown is the rating at the end of this season.</p>
+</SeasonGate>
+
+@code {
+    [SupplyParameterFromQuery(Name = "player")] public string? PlayerQuery { get; set; }
+
+    List<string> _names = new();
+    Dictionary<string, int> _games = new();
+    string? _player;
+    ProfileResult? _profile;
+    int _min = 3;
+    bool _showAll;
+    int _loadedYear = -1;
+    readonly TableState _tog = new(), _opp = new();
+
+    static string Signed(int v) => (v > 0 ? "+" : "") + v;
+
+    protected override void OnParametersSet()
+    {
+        if (!HasMatches) return;
+        if (_loadedYear != ResolvedYear)
+        {
+            _loadedYear = ResolvedYear;
+            _games = Season.Matches.SelectMany(m => m.Players).GroupBy(p => p).ToDictionary(g => g.Key, g => g.Count());
+            _names = _games.Keys.OrderByDescending(n => _games[n]).ThenBy(n => n, StringComparer.Ordinal).ToList();
+            _player = null;
+        }
+        // The player can come from ?player=Name, or from the old style address #Name.
+        var wanted = PlayerQuery ?? Uri.UnescapeDataString(new Uri(Nav.Uri).Fragment.TrimStart('#'));
+        if (!string.IsNullOrEmpty(wanted) && _names.Contains(wanted) && wanted != _player) Choose(wanted);
+        else if (_player is null) Choose(_names[0]);
+    }
+
+    void Choose(string name)
+    {
+        _player = name;
+        _showAll = false;
+        _profile = PlayerProfile.For(Season.Matches, name);
+    }
+
+    void PickPlayer(ChangeEventArgs e) => Choose((string)e.Value!);
+
+    void Open(string name) => Choose(name);
+
+    void MinChanged(ChangeEventArgs e) => _min = int.TryParse((string?)e.Value, out var v) ? Math.Max(1, v) : 1;
+
+    IEnumerable<(string, string)> Tiles()
+    {
+        var p = _profile!;
+        yield return (p.P.ToString(), "Played");
+        yield return (p.W.ToString(), "Won");
+        yield return (p.D.ToString(), "Drawn");
+        yield return (p.L.ToString(), "Lost");
+        yield return ((p.P == 0 ? 0 : (int)Math.Round(100.0 * p.W / p.P, MidpointRounding.AwayFromZero)) + "%", "Win %");
+        var snap = Data.Elo.FirstOrDefault(s => s.Season == ResolvedYear);
+        var e = snap?.Players.FirstOrDefault(x => x.Name == _player);
+        if (e is not null)
+        {
+            yield return (Math.Round(e.Rating).ToString("0"), "Elo");
+            yield return ($"{e.Rank} of {e.Of}", "Elo rank");
+            yield return (Math.Round(e.Peak).ToString("0"), "Peak Elo");
+        }
+    }
+}

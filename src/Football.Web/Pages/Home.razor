@@ -1,0 +1,26 @@
+@page "/"
+@page "/index.html"
+@page "/{Year:int}"
+@page "/{Year:int}/index.html"
+@inherits SeasonPage
+
+<PageTitle>Tuesday football @ResolvedYear</PageTitle>
+<SeasonGate Year="ResolvedYear">
+    <h1>Tuesday football @ResolvedYear</h1>
+    <p class="s">Whites v Colours, every Tuesday. Statistics for @ResolvedYear.</p>
+    <div class="cards">
+        @foreach (var p in SitePaths.Pages)
+        {
+            <a class="card link" href="@Paths.Href(ResolvedYear, p.Slug)"><b>@p.Title</b><span>@p.About</span></a>
+        }
+    </div>
+</SeasonGate>
+@if (Data.Years.Count > 1)
+{
+    <p class="s others">Other seasons:
+        @foreach (var y in Data.Years.Where(y => y != ResolvedYear))
+        {
+            <a href="@Paths.Href(y, "")">@y</a>
+        }
+    </p>
+}

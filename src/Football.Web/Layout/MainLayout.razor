@@ -1,0 +1,77 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject SiteData Data
+@inject SitePaths Paths
+@inject NavigationManager Nav
+@inject LocalState Local
+@inject Themes ThemeService
+
+@if (_error is not null)
+{
+    <p class="s">The data could not be loaded: @_error</p>
+}
+else if (!_ready)
+{
+    <p class="s">Loading...</p>
+}
+else
+{
+    var year = Paths.YearOf(Nav.Uri);
+    var slug = Paths.SlugOf(Nav.Uri);
+    <nav class="site-nav" aria-label="Site">
+        <NavLink href="@Paths.Href(year, "")" Match="NavLinkMatch.All" class="@Cls(slug == "")">Home</NavLink>
+        @foreach (var p in SitePaths.Pages)
+        {
+            <NavLink href="@Paths.Href(year, p.Slug)" class="@Cls(slug == p.Slug)">@p.Title</NavLink>
+        }
+        @if (Data.LocalMode)
+        {
+            foreach (var p in SitePaths.LocalPages)
+            {
+                <NavLink href="@(p.Slug == "settings" ? p.Slug : Paths.Href(year, p.Slug))" class="@Cls(slug == p.Slug)">@p.Title</NavLink>
+            }
+        }
+        <label class="season">Season
+            <select aria-label="Season" value="@year" @onchange="SeasonChanged">
+                @foreach (var y in Data.Years)
+                {
+                    <option value="@y" selected="@(y == year)">@y</option>
+                }
+            </select>
+        </label>
+    </nav>
+    @Body
+}
+
+@code {
+    bool _ready;
+    string? _error;
+
+    static string? Cls(bool current) => current ? "current" : null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Nav.LocationChanged += OnLocation;
+        try
+        {
+            await Data.EnsureIndex();
+            await Local.Init();
+            await ThemeService.Init();
+            _ready = true;
+        }
+        catch (Exception e)
+        {
+            _error = e.Message;
+        }
+    }
+
+    void OnLocation(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) => StateHasChanged();
+
+    void SeasonChanged(ChangeEventArgs e)
+    {
+        var year = int.Parse((string)e.Value!);
+        Nav.NavigateTo(Paths.Href(year, Paths.SlugOf(Nav.Uri)));
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocation;
+}

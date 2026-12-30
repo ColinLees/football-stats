@@ -1,0 +1,11 @@
+<div class="card notice">
+    <b>The @Year season has not started yet.</b>
+    <span>No match has been played. The statistics will show here after the first match.</span>
+    <a href="@Paths.Href(Data.Latest, "")">See the @Data.Latest season</a>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public int Year { get; set; }
+    [Inject] SiteData Data { get; set; } = default!;
+    [Inject] SitePaths Paths { get; set; } = default!;
+}

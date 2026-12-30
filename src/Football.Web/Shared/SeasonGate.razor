@@ -1,0 +1,21 @@
+@* Shows a message when the season does not exist or has no matches. Otherwise it shows the page. *@
+@if (!Data.Known(Year))
+{
+    <h1>Season not found</h1>
+    <p class="s">There is no data for @Year. <a href="@Paths.Href(Data.Latest, "")">See the @Data.Latest season</a>.</p>
+}
+else if (Data.IsUpcoming(Year))
+{
+    <Upcoming Year="Year" />
+}
+else
+{
+    @ChildContent
+}
+
+@code {
+    [Parameter, EditorRequired] public int Year { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Inject] SiteData Data { get; set; } = default!;
+    [Inject] SitePaths Paths { get; set; } = default!;
+}

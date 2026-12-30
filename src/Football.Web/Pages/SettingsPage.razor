@@ -1,0 +1,56 @@
+@page "/settings"
+@inject Themes Theme
+@implements IDisposable
+
+<PageTitle>Settings</PageTitle>
+<LocalGate Title="Settings">
+    <h1>Settings</h1>
+    <p class="s">Change how the site looks. The choices apply to every page at once and are saved in this browser.</p>
+    <div class="card">
+        <h2>Appearance</h2>
+        <fieldset>
+            <legend class="mu" style="position:absolute;left:-9999px">Appearance</legend>
+            @foreach (var (value, label) in new[] { ("system", "Same as my device"), ("light", "Light"), ("dark", "Dark") })
+            {
+                var v = value;
+                <label class="opt"><input type="radio" name="smode" checked="@(Theme.Mode == v)" @onchange="() => Theme.SetMode(v)" /> @label</label>
+            }
+        </fieldset>
+    </div>
+    <div class="card">
+        <h2>Colour theme</h2>
+        <div class="tg" role="radiogroup" aria-label="Colour theme">
+            @foreach (var (key, t) in Themes.All)
+            {
+                var k = key;
+                var v = Theme.Dark ? t.Dark : t.Light;
+                <label class="tc">
+                    <input type="radio" name="sth" checked="@(Theme.Theme == k)" @onchange="() => Theme.SetTheme(k)" />
+                    <span class="sw" aria-hidden="true"><i style="background:@v.Bg"></i><i style="background:@v.Card"></i><i style="background:rgb(@v.H)"></i><i style="background:@v.Fg"></i></span>
+                    <b>@t.Name</b>
+                </label>
+            }
+        </div>
+    </div>
+    <div class="card">
+        <h2>Chart and result colours</h2>
+        <fieldset>
+            <legend class="mu" style="position:absolute;left:-9999px">Chart and result colours</legend>
+            @foreach (var (key, chart) in Themes.Charts)
+            {
+                var k = key;
+                <label class="opt"><input type="radio" name="schart" checked="@(Theme.Chart == k)" @onchange="() => Theme.SetChart(k)" /> @chart.Name</label>
+            }
+        </fieldset>
+        <p class="s" style="margin:8px 0 0;font-size:13px">This changes the win and loss colours, the Title race lines, and the prediction bars.</p>
+    </div>
+    <button type="button" @onclick="Theme.Reset">Reset to defaults</button>
+</LocalGate>
+
+@code {
+    protected override void OnInitialized() => Theme.Changed += Refresh;
+
+    void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Theme.Changed -= Refresh;
+}

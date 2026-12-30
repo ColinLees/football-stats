@@ -1,0 +1,153 @@
+@page "/match-predictor"
+@page "/{Year:int}/match-predictor"
+@inherits SeasonPage
+@inject ModelCache Models
+@inject TeamSelection Selection
+
+<PageTitle>Match predictor @ResolvedYear</PageTitle>
+<LocalGate Title="Match predictor">
+    <h1>Match predictor</h1>
+    <p class="s">Put the players on each team to see the chance of a Whites win, a draw, or a Colours win. The model learns a rating for each player from the past matches. Be careful: with so few matches, the result is a rough guide, not a promise. The box at the bottom shows how well the model did on past matches.</p>
+    @if (!HasMatches)
+    {
+        <p class="s">The @ResolvedYear season has no matches yet, so there is nothing to learn from.</p>
+    }
+    else
+    {
+        <div class="card">
+            <h2>Players</h2>
+            <p class="s" style="margin-bottom:8px">Press Whites or Colours next to each player. Press the same button again to remove the player. The teams can have different sizes.</p>
+            <PlayerRows Names="Names()" Games="_games" Side="n => Selection.Teams.TryGetValue(n, out var s) ? s : null" OnPick="PickSide" />
+            <div class="row" style="margin-top:10px">
+                <input type="text" placeholder="New player name" aria-label="New player name" @bind="_newPlayer" @bind:event="oninput" @onkeydown="NewKey" />
+                <button type="button" @onclick="AddPlayer">Add player</button>
+                <button type="button" @onclick="Clear">Clear teams</button>
+            </div>
+            <div class="sum2"><div><b>Whites (@Team('W').Count):</b> @(Team('W').Count == 0 ? "none yet" : string.Join(", ", Team('W')))</div><div><b>Colours (@Team('C').Count):</b> @(Team('C').Count == 0 ? "none yet" : string.Join(", ", Team('C')))</div></div>
+        </div>
+        <div aria-live="polite">
+            @if (Team('W').Count == 0 || Team('C').Count == 0)
+            {
+                <p class="mu" style="margin:0">Put at least one player on each team to see a prediction.</p>
+            }
+            else if (_fit is null)
+            {
+                <p class="mu" style="margin:0">Calculating the ratings...</p>
+            }
+            else
+            {
+                var v = Compute(_fit);
+<div>
+            <div class="card">
+                <div class="big">@(v.Close ? "Too close to call" : v.Win + " are more likely to win")</div>
+                <div>@(v.Close ? $"Whites {v.W}%, Colours {v.C}%" : $"{v.Top}% chance of a win. {v.Cert}.") Draw @v.D%.</div>
+                <div class="pbar" aria-hidden="true"><span style="flex:@v.W;background:var(--s2)"></span><span style="flex:@v.D;background:var(--mut)"></span><span style="flex:@v.C;background:var(--s3)"></span></div>
+                <div class="pleg">
+                    <span><span class="dot" style="background:var(--s2)"></span><b>Whites win @v.W%</b> <span class="mu">(likely range @v.Rw.Item1 to @v.Rw.Item2%)</span></span>
+                    <span><span class="dot" style="background:var(--mut)"></span><b>Draw @v.D%</b> <span class="mu">(range @v.Rd.Item1 to @v.Rd.Item2%)</span></span>
+                    <span><span class="dot" style="background:var(--s3)"></span><b>Colours win @v.C%</b> <span class="mu">(likely range @v.Rc.Item1 to @v.Rc.Item2%)</span></span>
+                </div>
+            </div>
+            <details>
+                <summary>Player ratings used</summary>
+                <table class="st" style="margin-top:6px">
+                    <tr><th class="l">Player</th><th>Team</th><th>Games</th><th title="Positive means the team did better with this player">Rating</th></tr>
+                    @foreach (var r in v.Rows)
+                    {
+                        <tr><td class="l">@r.x</td><td>@r.t</td><td>@r.g</td><td>@Signed(r.r)</td></tr>
+                    }
+                    <tr><td class="l mu" colspan="3">Whites v Colours effect (Colours have won more often)</td><td>@Signed(v.Model.B)</td></tr>
+                </table>
+                <p class="s" style="font-size:13px;margin:6px 0 0">A team score is the sum of its player ratings. A higher number means a better chance for that side. The ratings are small and move a lot when new matches are added.</p>
+            </details>
+            <div class="card" style="margin-top:10px">
+                <h2>How good is this model?</h2>
+                <p style="margin:0 0 6px">The model replayed @v.Bt.N past matches (match @(v.Bt.Start + 1) onward), using only the matches before each one. It picked the winner in <b>@v.Bt.Hit of @v.Bt.Dec</b> decisive matches (@v.Pc%). Always picking Colours would have been right @v.Bt.HitC times (@v.Pcc%), so the model is @v.Cmpw that simple guess.</p>
+                <p class="s" style="margin:0;font-size:13px">With so few matches, any result here can change by chance. The likely ranges come from 40 re-runs on resampled matches.</p>
+            </div>
+        </div>
+            }
+        </div>
+    }
+</LocalGate>
+
+@code {
+    Dictionary<string, int> _games = new();
+    string _newPlayer = "";
+    ModelCache.Fitted? _fit;
+    int _fitYear = -1;
+    bool _calculating;
+
+    List<string> Team(char side) => Selection.Teams.Where(kv => kv.Value == side).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
+
+    IReadOnlyList<string> Names()
+    {
+        _games = Season.Matches.SelectMany(m => m.Players).GroupBy(p => p).ToDictionary(g => g.Key, g => g.Count());
+        foreach (var p in Selection.Extra.Concat(Selection.Teams.Keys)) _games.TryAdd(p, 0);
+        return _games.Keys.OrderByDescending(p => _games[p]).ThenBy(p => p, StringComparer.Ordinal).ToList();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!HasMatches || _fitYear == ResolvedYear || _calculating) return;
+        _calculating = true;
+        _fit = null;
+        await Task.Delay(30); // let the page show first: the fit takes a moment in the browser
+        _fit = Models.Get(ResolvedYear, Season.Matches);
+        _fitYear = ResolvedYear;
+        _calculating = false;
+    }
+
+    void PickSide((string Name, char Side) pick)
+    {
+        if (Selection.Teams.TryGetValue(pick.Name, out var s) && s == pick.Side) Selection.Teams.Remove(pick.Name);
+        else Selection.Teams[pick.Name] = pick.Side;
+    }
+
+    void NewKey(KeyboardEventArgs e) { if (e.Key == "Enter") AddPlayer(); }
+
+    void AddPlayer()
+    {
+        var raw = string.Join(' ', _newPlayer.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        if (raw.Length == 0) return;
+        _newPlayer = "";
+        if (_games.Keys.Concat(Selection.Extra).Any(p => string.Equals(p, raw, StringComparison.OrdinalIgnoreCase))) return;
+        Selection.Extra.Add(raw);
+    }
+
+    void Clear() { Selection.Teams.Clear(); Selection.Extra.Clear(); }
+
+    static int R(double x) => (int)Math.Floor(x + 0.5);
+
+    static double Quantile(IEnumerable<double> values, double f)
+    {
+        var s = values.OrderBy(x => x).ToList();
+        return s[Math.Max(0, Math.Min(s.Count - 1, R(f * (s.Count - 1))))];
+    }
+
+    static string Signed(double v) => (v >= 0 ? "+" : "") + v.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+
+    sealed record View(int W, int C, int D, (int, int) Rw, (int, int) Rc, (int, int) Rd, bool Close, string Win, int Top, string Cert,
+        List<(string x, string t, double r, int g)> Rows, Backtest Bt, int Pc, int Pcc, string Cmpw, RatingModel Model);
+
+    View Compute(ModelCache.Fitted fit)
+    {
+        var w = Team('W'); var c = Team('C');
+        var p = Predictor.Predict(fit.Model, w, c);
+        var rg = fit.Boots.Select(m => Predictor.Predict(m, w, c)).ToList();
+        int W = R(100 * p.W), C = R(100 * p.C), D = 100 - W - C;
+        (int, int) Range(Func<Probabilities, double> f) => (R(100 * Quantile(rg.Select(f), .1)), R(100 * Quantile(rg.Select(f), .9)));
+        var rw = Range(x => x.W); var rc = Range(x => x.C); var rd = Range(x => x.D);
+        var rngTop = W >= C ? rw : rc;
+        var span = rngTop.Item2 - rngTop.Item1;
+        var bt = fit.Backtest;
+        var noSkill = bt.Hit <= bt.HitC;
+        var cert = noSkill || span >= 25 ? (span >= 40 ? "Very uncertain" : "Uncertain") : "Moderately certain";
+        var rows = w.Select(x => (x, t: "Whites")).Concat(c.Select(x => (x, t: "Colours")))
+            .Select(t => (t.x, t.t, r: fit.Model.Rating.GetValueOrDefault(t.x), g: _games.GetValueOrDefault(t.x)))
+            .OrderByDescending(t => t.r).ThenBy(t => t.x, StringComparer.Ordinal).ToList();
+        return new View(W, C, D, rw, rc, rd, Math.Abs(W - C) < 5, W >= C ? "Whites" : "Colours", Math.Max(W, C), cert, rows, bt,
+            bt.Dec > 0 ? R(100.0 * bt.Hit / bt.Dec) : 0, bt.Dec > 0 ? R(100.0 * bt.HitC / bt.Dec) : 0,
+            bt.Hit > bt.HitC ? "better than" : bt.Hit < bt.HitC ? "worse than" : "the same as", fit.Model);
+    }
+}

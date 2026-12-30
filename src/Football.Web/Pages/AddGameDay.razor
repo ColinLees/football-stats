@@ -1,0 +1,266 @@
+@page "/add-game-day"
+@page "/{Year:int}/add-game-day"
+@inherits SeasonPage
+@inject LocalState Local
+@inject IJSRuntime Js
+
+<PageTitle>Add a game day @ResolvedYear</PageTitle>
+<LocalGate Title="Add a game day">
+    @if (!Known)
+    {
+        <h1>Season not found</h1>
+    }
+    else
+    {
+        <h1>Add a game day</h1>
+        <p class="s">Choose the date, put each player on a team, and pick the winner. The score is optional. The teams can have different sizes. The other tabs update when you add the match. The match is kept in this browser until you press Save to project.</p>
+        <form @onsubmit="Submit" @onsubmit:preventDefault>
+            <div class="card"><div class="row"><label for="md">Match date</label><input type="date" id="md" value="@_date" @onchange="DateChanged" /></div></div>
+            <div class="card">
+                <h2>Players</h2>
+                <p class="s" style="margin-bottom:8px">Press Whites or Colours next to each player. Press the same button again to remove the player from the team.</p>
+                <PlayerRows Names="Names()" Games="_games" Side="n => _sel.TryGetValue(n, out var s) ? s : null" OnPick="PickSide" />
+                <div class="row" style="margin-top:10px">
+                    <input type="text" placeholder="New player name" aria-label="New player name" @bind="_newPlayer" @bind:event="oninput" @onkeydown="NewKey" />
+                    <button type="button" @onclick="AddPlayer">Add player</button>
+                </div>
+                <div class="sum2"><div><b>Whites (@Team('W').Count):</b> @(Team('W').Count == 0 ? "none yet" : string.Join(", ", Team('W')))</div><div><b>Colours (@Team('C').Count):</b> @(Team('C').Count == 0 ? "none yet" : string.Join(", ", Team('C')))</div></div>
+            </div>
+            <div class="card">
+                <fieldset>
+                    <legend>Winner</legend>
+                    @foreach (var w in new[] { "Whites", "Colours", "Draw" })
+                    {
+                        var win = w;
+                        <label class="opt"><input type="radio" name="win" checked="@(_winner == win)" @onchange="() => _winner = win" /> @win</label>
+                    }
+                </fieldset>
+                <div class="row" style="margin-top:12px">
+                    <label>Score (optional)</label>
+                    <span>Whites <input type="number" min="0" step="1" inputmode="numeric" aria-label="Whites score" @bind="_ws" @bind:event="oninput" /></span>
+                    <span>Colours <input type="number" min="0" step="1" inputmode="numeric" aria-label="Colours score" @bind="_cs" @bind:event="oninput" /></span>
+                </div>
+            </div>
+            <button class="go" type="submit">Add match</button>
+            <div id="msg" class="@_kind" role="status" aria-live="polite">@_message</div>
+        </form>
+        @if (Season.Locked)
+        {
+            <p class="s" style="font-weight:600">This season is locked. It takes no new matches. A match dated in the next year starts the next season.</p>
+        }
+        <div class="card">
+            <h2>Matches you added</h2>
+            @if (Local.Added.Count == 0)
+            {
+                <p class="mu" style="margin:0">No matches added yet.</p>
+            }
+            @for (var i = 0; i < Local.Added.Count; i++)
+            {
+                var index = i;
+                var m = Local.Added[i];
+                var r = (System.Text.Json.Nodes.JsonObject)m["result"]!;
+                var date = (string)m["match_date"]!;
+                var winner = (string)r["winner"]!;
+                <div class="am">
+                    <span class="t"><b>@Long(date)</b>@if (!date.StartsWith(ResolvedYear.ToString())) { <span class="mu"> (@date[..4] season)</span> }: @(winner == "Draw" ? "Draw" : winner + " won")@(r["whites_score"] is not null ? $" {(int)r["whites_score"]!}-{(int)r["colours_score"]!}" : "") <span class="mu">(@(((System.Text.Json.Nodes.JsonArray)m["whites"]!).Count) v @(((System.Text.Json.Nodes.JsonArray)m["colours"]!).Count))</span></span>
+                    <button type="button" @onclick="() => Remove(index)">Remove</button>
+                </div>
+            }
+            <div class="row" style="margin-top:10px">
+                <button type="button" @onclick="Export">Export this season (JSON)</button>
+                <button type="button" disabled="@(Local.Added.Count == 0)" @onclick="ClearAll">Remove all added matches</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+                <button type="button" disabled="@_busy" @onclick="() => Go(false)">Save to project</button>
+                <button type="button" disabled="@(_busy || !Data.CanPublish)" title="@(Data.CanPublish ? "" : "This project has no GitHub remote.")" @onclick="() => Go(true)">Save and publish</button>
+            </div>
+            <p class="s" style="margin:8px 0 0;font-size:13px">Connected to the local server. "Save to project" writes <code>matches.json</code> and makes a git commit. "Save and publish" also pushes to GitHub.</p>
+        </div>
+    }
+</LocalGate>
+
+@code {
+    readonly Dictionary<string, char> _sel = new();
+    readonly List<string> _extra = new();
+    Dictionary<string, int> _games = new();
+    string _date = "";
+    string _newPlayer = "";
+    string? _winner;
+    string _ws = "", _cs = "";
+    string _message = "";
+    string _kind = "";
+    bool _busy;
+    int _loadedYear = -1;
+
+    static string Long(string date) => DateTime.ParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture).ToString("d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
+
+    protected override void OnParametersSet()
+    {
+        if (!Known || _loadedYear == ResolvedYear) return;
+        _loadedYear = ResolvedYear;
+        _sel.Clear(); _extra.Clear();
+        _date = NextDate();
+        _message = ""; _kind = "";
+    }
+
+    protected override void OnInitialized() { }
+
+    void DateChanged(ChangeEventArgs e) => _date = (string?)e.Value ?? "";
+
+    void Say(string text, string kind = "") { _message = text; _kind = kind; }
+
+    List<string> Team(char side) => _sel.Where(kv => kv.Value == side).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
+
+    IReadOnlyList<string> Names()
+    {
+        _games = Season.Matches.SelectMany(m => m.Players).GroupBy(p => p).ToDictionary(g => g.Key, g => g.Count());
+        foreach (var p in Data.PlayerNames.Concat(_extra).Concat(_sel.Keys)) _games.TryAdd(p, 0);
+        return _games.Keys.OrderByDescending(p => _games[p]).ThenBy(p => p, StringComparer.Ordinal).ToList();
+    }
+
+    void PickSide((string Name, char Side) pick)
+    {
+        if (_sel.TryGetValue(pick.Name, out var s) && s == pick.Side) _sel.Remove(pick.Name);
+        else _sel[pick.Name] = pick.Side;
+    }
+
+    void NewKey(KeyboardEventArgs e) { if (e.Key == "Enter") AddPlayer(); }
+
+    void AddPlayer()
+    {
+        var raw = string.Join(' ', _newPlayer.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        if (raw.Length == 0) return;
+        var hit = _games.Keys.Concat(_extra).FirstOrDefault(p => string.Equals(p, raw, StringComparison.OrdinalIgnoreCase));
+        _newPlayer = "";
+        if (hit is not null) { Say($"\"{hit}\" is already in the list.", "err"); return; }
+        _extra.Add(raw);
+        Say("");
+    }
+
+    /// <summary>The newest date of any saved or added match, in any season.</summary>
+    string? LastDate() => Data.Years.SelectMany(y => Data.Season(y).Matches).Select(m => m.Date).DefaultIfEmpty().Max(StringComparer.Ordinal);
+
+    static string FirstTuesday(int year)
+    {
+        var d = new DateTime(year, 1, 1);
+        while (d.DayOfWeek != DayOfWeek.Tuesday) d = d.AddDays(1);
+        return d.ToString("yyyy-MM-dd");
+    }
+
+    string NextDate()
+    {
+        var last = LastDate();
+        // A locked season takes no new match, so the next match starts the next year, on its first Tuesday.
+        if (Season.Locked && (last is null || string.CompareOrdinal(last[..4], ResolvedYear.ToString()) <= 0)) return FirstTuesday(ResolvedYear + 1);
+        if (last is null) return FirstTuesday(ResolvedYear);
+        var next = DateTime.ParseExact(last, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture).AddDays(7);
+        return next.Year < ResolvedYear ? FirstTuesday(ResolvedYear) : next.ToString("yyyy-MM-dd");
+    }
+
+    async Task Submit()
+    {
+        var date = _date;
+        var w = Team('W'); var c = Team('C');
+        var year = ResolvedYear.ToString();
+        if (string.IsNullOrEmpty(date)) { Say("Choose the match date.", "err"); return; }
+        var yr = date[..4];
+        if (Season.Locked && yr == year) { Say($"Season {year} is locked. Choose a date in {ResolvedYear + 1} or later to start the next season.", "err"); return; }
+        if (string.CompareOrdinal(yr, year) < 0) { Say($"This page is for the {year} season. Open the {yr} season to add a match from {yr}.", "err"); return; }
+        if (string.CompareOrdinal(yr, year) > 0 && Data.Known(int.Parse(yr)) && !Data.IsUpcoming(int.Parse(yr)))
+        { Say($"The {yr} season already exists. Choose it in the Season menu, then add the match there.", "err"); return; }
+        var last = Data.Years.SelectMany(y => Data.Season(y).BaseMatches).Select(m => m.Date).DefaultIfEmpty().Max(StringComparer.Ordinal);
+        if (last is not null && string.CompareOrdinal(date, last) <= 0) { Say($"The date must be after the last match on file ({Long(last)}).", "err"); return; }
+        if (Local.Added.Any(m => (string)m["match_date"]! == date)) { Say($"A match on {Long(date)} is already added.", "err"); return; }
+        if (w.Count == 0 || c.Count == 0) { Say("Put at least one player on each team.", "err"); return; }
+        if (_winner is null) { Say("Choose the winner, or Draw.", "err"); return; }
+        int? wsn = null, csn = null;
+        var ws = _ws?.Trim() ?? ""; var cs = _cs?.Trim() ?? "";
+        if (ws.Length > 0 || cs.Length > 0)
+        {
+            if (ws.Length == 0 || cs.Length == 0) { Say("Enter both scores, or leave both empty.", "err"); return; }
+            if (!ws.All(char.IsAsciiDigit) || !cs.All(char.IsAsciiDigit)) { Say("Scores must be whole numbers.", "err"); return; }
+            wsn = int.Parse(ws); csn = int.Parse(cs);
+            if (_winner == "Draw" && wsn != csn) { Say("A draw needs equal scores.", "err"); return; }
+            if (_winner == "Whites" && wsn <= csn) { Say("Whites won, so the Whites score must be higher.", "err"); return; }
+            if (_winner == "Colours" && csn <= wsn) { Say("Colours won, so the Colours score must be higher.", "err"); return; }
+        }
+        var match = new System.Text.Json.Nodes.JsonObject
+        {
+            ["match_date"] = date,
+            ["whites"] = new System.Text.Json.Nodes.JsonArray(w.Select(x => (System.Text.Json.Nodes.JsonNode)x).ToArray()),
+            ["colours"] = new System.Text.Json.Nodes.JsonArray(c.Select(x => (System.Text.Json.Nodes.JsonNode)x).ToArray()),
+            ["result"] = new System.Text.Json.Nodes.JsonObject { ["winner"] = _winner, ["whites_score"] = wsn, ["colours_score"] = csn },
+        };
+        await Local.Add(match);
+        _sel.Clear(); _extra.Clear(); _winner = null; _ws = ""; _cs = "";
+        _date = NextDate();
+        var newPlayers = w.Concat(c).Where(p => !Data.PlayerNames.Contains(p)).ToList();
+        Say($"Match added for {Long(date)}." + (string.CompareOrdinal(yr, year) > 0 ? $" It starts the {yr} season. Use Save to project to create that season." : "") +
+            (newPlayers.Count > 0 ? $" New player not in data/players.json: {string.Join(", ", newPlayers)}. Run football add-player before you save." : "") +
+            (Local.CanStore ? "" : " Your browser did not keep it, so it will be lost when you close this page. Use Export."), Local.CanStore ? "ok" : "err");
+    }
+
+    async Task Remove(int i) { await Local.RemoveAt(i); Say("Match removed.", "ok"); }
+
+    async Task ClearAll() { await Local.Clear(); Say("All added matches removed.", "ok"); }
+
+    async Task Export()
+    {
+        var matches = new System.Text.Json.Nodes.JsonArray();
+        foreach (var m in Season.Matches)
+            matches.Add(new System.Text.Json.Nodes.JsonObject
+            {
+                ["match_date"] = m.Date,
+                ["whites"] = new System.Text.Json.Nodes.JsonArray(m.Whites.Select(x => (System.Text.Json.Nodes.JsonNode)x).ToArray()),
+                ["colours"] = new System.Text.Json.Nodes.JsonArray(m.Colours.Select(x => (System.Text.Json.Nodes.JsonNode)x).ToArray()),
+                ["result"] = new System.Text.Json.Nodes.JsonObject
+                {
+                    ["winner"] = m.Winner == 'W' ? "Whites" : m.Winner == 'C' ? "Colours" : "Draw",
+                    ["whites_score"] = m.WhitesScore, ["colours_score"] = m.ColoursScore,
+                },
+            });
+        var doc = new System.Text.Json.Nodes.JsonObject { ["schema_version"] = 2, ["season"] = ResolvedYear, ["matches"] = matches };
+        await Js.InvokeVoidAsync("footballDownload", $"matches-{ResolvedYear}.json", Football.Core.Json.PyJson.Dump(doc, 4));
+    }
+
+    /// <summary>Save each season's new matches in turn. A match dated in a later year starts that season.</summary>
+    async Task Go(bool publish)
+    {
+        if (Local.Added.Count == 0) { Say("Add a match first. There is nothing to save.", "err"); return; }
+        var years = Local.Added.Select(m => ((string)m["match_date"]!)[..4]).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+        var dates = string.Join(", ", Local.Added.Select(m => Long((string)m["match_date"]!)));
+        var text = (publish ? "Save and push to GitHub: " : "Save to the project: ") + Local.Added.Count + " match(es) on " + dates + "." +
+                   (years.Any(y => y != ResolvedYear.ToString()) ? "\n\nOne or more matches start a new season." : "") + (publish ? "\n\nThis updates the public site." : "");
+        if (!await Js.InvokeAsync<bool>("footballConfirm", text)) return;
+        _busy = true;
+        Say("Saving...");
+        StateHasChanged();
+        var messages = new List<string>();
+        try
+        {
+            foreach (var y in years)
+            {
+                var mine = Local.Added.Where(m => ((string)m["match_date"]!).StartsWith(y)).ToList();
+                var res = await Local.Save(int.Parse(y), mine, publish);
+                if (!((bool?)res["ok"] ?? false))
+                {
+                    var details = res["details"] is System.Text.Json.Nodes.JsonArray d && d.Count > 0 ? " " + string.Join(" ", d.Select(x => (string)x!)) : "";
+                    Say((messages.Count > 0 ? string.Join(" ", messages) + " " : "") + y + ": " + (string?)res["message"] + details, "err");
+                    return;
+                }
+                await Local.RemoveYear(y);
+                messages.Add(y + ": " + (string?)res["message"] + (res["details"] is System.Text.Json.Nodes.JsonArray dd && dd.Count > 0 ? " " + string.Join(" ", dd.Select(x => (string)x!)) : ""));
+            }
+            await Data.Reload();
+            Local.Reapply();
+            _loadedYear = -1;
+            OnParametersSet();
+            Say(string.Join(" ", messages), "ok");
+        }
+        catch (HttpRequestException)
+        {
+            Say("The local server did not answer. Is football serve still running?", "err");
+        }
+        finally { _busy = false; }
+    }
+}
