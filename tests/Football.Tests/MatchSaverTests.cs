@@ -79,7 +79,7 @@ public sealed class MatchSaverTests : IDisposable
         Assert.Equal("Saved 1 match(es) and made a commit.", r.Message);
         Assert.False(r.CreatedSeason);
         var doc = JsonNode.Parse(File.ReadAllText(File2027))!;
-        Assert.Equal(1, doc["matches"]!.AsArray().Count);
+        Assert.Single(doc["matches"]!.AsArray());
         Assert.Equal("Whites", (string)doc["matches"]![0]!["result"]!["winner"]!);
         Assert.Equal("Add match: 2027-01-05", _git.Run("log", "-1", "--format=%s").Output.Trim());
         Assert.Equal("", _git.Run("status", "--porcelain").Output.Trim());
