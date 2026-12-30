@@ -20,20 +20,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-dotnet@v4
         with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+          dotnet-version: '10.0.x'
+      - name: Test the code
+        run: dotnet test tests/Football.Tests -c Release
       - name: Check the data
-        run: python tools/validate_data.py
-      - name: Run the tests
-        run: python -m unittest discover -s tests
-      - name: Build the site
-        run: python tools/build_site.py
-      - name: Make the public folder
-        run: python tools/make_public_site.py
+        run: dotnet run -c Release --project src/Football.Cli -- validate
+      - name: Publish the site
+        run: |
+          dotnet publish src/Football.Web -c Release -o out
+          mkdir -p public
+          cp -r out/wwwroot/. public/
+          sed -i 's#<base href="/" />#<base href="/football-stats/" />#' public/index.html
+          grep -q 'base href="/football-stats/"' public/index.html
+          sed -e 's#__BASE__#/football-stats/#g' -e 's#__ROOT__#/football-stats/#g' src/Football.Web/spa-404.html > public/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

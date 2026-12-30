@@ -1,16 +1,16 @@
 # Private data: never commit (phone numbers and personal chat)
 private/
 
-# Generated files: build them with tools/build_site.py
-dist/
-
 # Tool and editor files
-__pycache__/
-*.pyc
-*.pkl
-.venv/
-venv/
 .playwright-mcp/
 .vscode/
 .idea/
-public/
+
+bin/
+obj/
+
+# Copied by the web project from data/ (football build-data)
+src/Football.Web/wwwroot/data/
+
+# The published site that "football serve" builds
+site/
