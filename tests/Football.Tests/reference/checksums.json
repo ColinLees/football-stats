@@ -1,0 +1,1186 @@
+[
+ {
+  "name": "season 2026",
+  "matches": [
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Mitch",
+     "Joe",
+     "Shrav",
+     "Ian"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Tom W",
+     "Jon G",
+     "Alex W",
+     "Paul B"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Shrav",
+     "Tom W",
+     "Sam",
+     "Mitch"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Ian",
+     "Duncan",
+     "Joe",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 15,
+     "colours_score": 13
+    }
+   },
+   {
+    "match_date": "2026-01-27",
+    "whites": [
+     "Tony",
+     "Paul B",
+     "Carl",
+     "Joe",
+     "Jon G",
+     "Alex W"
+    ],
+    "colours": [
+     "Jon C",
+     "Shrav",
+     "Colin",
+     "Mitch",
+     "Tom W",
+     "Duncan"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-02-03",
+    "whites": [
+     "Tony",
+     "Jon G",
+     "Alex P",
+     "James",
+     "Shrav",
+     "Chris"
+    ],
+    "colours": [
+     "Carl",
+     "Tom W",
+     "Duncan",
+     "Mitch",
+     "Alex W",
+     "Matt"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-02-10",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Tom W",
+     "Jon G",
+     "Joe",
+     "Duncan"
+    ],
+    "colours": [
+     "Paul B",
+     "Colin",
+     "Mitch",
+     "Alex W",
+     "Ste",
+     "Alex P"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 5,
+     "colours_score": 7
+    }
+   },
+   {
+    "match_date": "2026-02-17",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Mitch",
+     "Jon G",
+     "Joe",
+     "Matt"
+    ],
+    "colours": [
+     "Shrav",
+     "Colin",
+     "Tom W",
+     "Alex W",
+     "Ste",
+     "Chris"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 8
+    }
+   },
+   {
+    "match_date": "2026-02-24",
+    "whites": [
+     "Tony",
+     "Joe",
+     "Alex W",
+     "Tom W",
+     "Mitch",
+     "Jon G"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Colin",
+     "Duncan",
+     "Matt",
+     "Shrav"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 6,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-03-03",
+    "whites": [
+     "Tony",
+     "Shrav",
+     "Ste",
+     "Carl",
+     "Alex W",
+     "Matt"
+    ],
+    "colours": [
+     "Paul B",
+     "Chris",
+     "Joe",
+     "Colin",
+     "Jon G",
+     "Tom W"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-03-10",
+    "whites": [
+     "Tony",
+     "Kieran",
+     "Carl",
+     "Ste",
+     "Tom W",
+     "Mitch"
+    ],
+    "colours": [
+     "Jon C",
+     "Shrav",
+     "Colin",
+     "Jon G",
+     "Alex P",
+     "Chris"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 4,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-03-17",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Jon G",
+     "Matt",
+     "Alex W",
+     "Mitch"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Joe",
+     "Shrav",
+     "Tom W",
+     "Ste"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-03-24",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Joe",
+     "Tom W",
+     "Shrav",
+     "Mitch"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Jon G",
+     "Duncan",
+     "Matt",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 4,
+     "colours_score": 8
+    }
+   },
+   {
+    "match_date": "2026-03-31",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Matt",
+     "Shrav",
+     "Alex P",
+     "Joe"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Ian",
+     "Mitch",
+     "Aaron",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-04-07",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Ste",
+     "Aaron",
+     "Matt",
+     "Tom H"
+    ],
+    "colours": [
+     "Ian",
+     "Colin",
+     "Mitch",
+     "Tom W",
+     "Shrav",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 11,
+     "colours_score": 9
+    }
+   },
+   {
+    "match_date": "2026-04-14",
+    "whites": [
+     "Alex P",
+     "Carl",
+     "Tom W",
+     "Mitch",
+     "Joe",
+     "Tom H"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Matt",
+     "Aaron",
+     "Alex W",
+     "Ste"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 8,
+     "colours_score": 6
+    }
+   },
+   {
+    "match_date": "2026-04-28",
+    "whites": [
+     "Tony",
+     "Paul B",
+     "Colin",
+     "Jon G",
+     "Aaron",
+     "Matt"
+    ],
+    "colours": [
+     "Jon C",
+     "Ian",
+     "Joe",
+     "Alex W",
+     "Alex P",
+     "Tom W"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-05-05",
+    "whites": [
+     "Jon C",
+     "Tony",
+     "Mitch",
+     "Duncan",
+     "Matt",
+     "Alex P"
+    ],
+    "colours": [
+     "Colin",
+     "Tom W",
+     "Aaron",
+     "Jon G",
+     "James"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-05-12",
+    "whites": [
+     "Tony",
+     "Ste",
+     "Joe",
+     "Paul B",
+     "Alex P",
+     "Duncan"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Jon G",
+     "Ian",
+     "Matt",
+     "Aaron"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-06-02",
+    "whites": [
+     "Tony",
+     "Ste",
+     "Joe",
+     "Tom W",
+     "Matt",
+     "Mitch"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Jon G",
+     "Alex W",
+     "Paul B",
+     "James"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-06-09",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Tom W",
+     "Joe",
+     "Mitch",
+     "Jon G"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Matt",
+     "Alex W",
+     "Duncan",
+     "Alex P"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 11,
+     "colours_score": 12
+    }
+   },
+   {
+    "match_date": "2026-06-16",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Mitch",
+     "Alex P",
+     "Tom H",
+     "Aaron"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Matt",
+     "Jon G",
+     "Alex W",
+     "Ste"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-06-23",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Mitch",
+     "Tom H",
+     "Joe",
+     "Aaron"
+    ],
+    "colours": [
+     "Alex P",
+     "Colin",
+     "Matt",
+     "Tom W",
+     "Jon G",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 11,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-06-30",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Joe",
+     "Matt",
+     "Tom H",
+     "Mitch"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Alex W",
+     "Jon G",
+     "Ste",
+     "Tom W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 12,
+     "colours_score": 8
+    }
+   },
+   {
+    "match_date": "2026-07-07",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Joe",
+     "Ste",
+     "Tom W",
+     "Alex P"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Alex W",
+     "Tom H",
+     "Matt",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 8,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-07-14",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Alex W",
+     "Mitch",
+     "Matt",
+     "Ste"
+    ],
+    "colours": [
+     "Shrav",
+     "Colin",
+     "Jon G",
+     "Aaron",
+     "Tom W",
+     "Tom H"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 8,
+     "colours_score": 7
+    }
+   },
+   {
+    "match_date": "2026-07-21",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Tom W",
+     "Paul B",
+     "Jon G",
+     "Aaron"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Matt",
+     "Shrav",
+     "Alex P",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-07-28",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Alex P",
+     "Matt",
+     "Joe",
+     "Aaron"
+    ],
+    "colours": [
+     "Shrav",
+     "Colin",
+     "Paul B",
+     "Tom W",
+     "Ste",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-08-04",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Tom W",
+     "Alex P",
+     "Aaron",
+     "Paul G"
+    ],
+    "colours": [
+     "Paul B",
+     "Tom H",
+     "Duncan",
+     "Jon G",
+     "Alex W",
+     "Shrav"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 7,
+     "colours_score": 7
+    }
+   },
+   {
+    "match_date": "2026-08-11",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Mitch",
+     "Aaron",
+     "Tom H",
+     "Joe"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Jon G",
+     "Alex W",
+     "Tom W",
+     "Ste"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 7,
+     "colours_score": 7
+    }
+   },
+   {
+    "match_date": "2026-08-18",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Tom W",
+     "Mitch",
+     "Shrav",
+     "Joe"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Matt",
+     "Duncan",
+     "Aaron",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 12,
+     "colours_score": 9
+    }
+   },
+   {
+    "match_date": "2026-08-25",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Tom W",
+     "Mitch",
+     "Joe",
+     "Aaron"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Matt",
+     "Duncan",
+     "Alex W",
+     "Shrav"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 8,
+     "colours_score": 12
+    }
+   },
+   {
+    "match_date": "2026-09-01",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Matt new",
+     "Joe",
+     "Matt",
+     "Tom H"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Paul G",
+     "Ste",
+     "Paul B",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 11,
+     "colours_score": 8
+    }
+   },
+   {
+    "match_date": "2026-09-08",
+    "whites": [
+     "Tony",
+     "Paul B",
+     "Colin",
+     "Mitch",
+     "Paul G",
+     "Alex W"
+    ],
+    "colours": [
+     "Jon C",
+     "Shrav",
+     "Carl",
+     "Ste",
+     "Jon G",
+     "Joe"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 5,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-09-15",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Shrav",
+     "Paul G",
+     "Tom H",
+     "Matt"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Paul B",
+     "Alex P",
+     "Aaron",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 15,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-09-22",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Ste",
+     "Paul B",
+     "Matt",
+     "Aaron"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Joe",
+     "Shrav",
+     "Tom W",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 12,
+     "colours_score": 9
+    }
+   },
+   {
+    "match_date": "2026-09-29",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Alex W",
+     "Alex P",
+     "Aaron",
+     "Tom W"
+    ],
+    "colours": [
+     "Paul B",
+     "Carl",
+     "Joe",
+     "Shrav",
+     "Jon G",
+     "Matt"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 9,
+     "colours_score": 11
+    }
+   },
+   {
+    "match_date": "2026-10-06",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Matt",
+     "Ste",
+     "Aaron",
+     "Alex P",
+     "Jon G"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Tom W",
+     "Joe",
+     "Alex W",
+     "Shrav",
+     "Paul G"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 6,
+     "colours_score": 6
+    }
+   },
+   {
+    "match_date": "2026-10-13",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Joe",
+     "Tom W",
+     "Alex P",
+     "Aaron"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Ste",
+     "Matt",
+     "Shrav",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 3,
+     "colours_score": 5
+    }
+   },
+   {
+    "match_date": "2026-10-20",
+    "whites": [
+     "Tony",
+     "Carl",
+     "Matt",
+     "Alex P",
+     "Joe"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Jon G",
+     "Paul G",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 13,
+     "colours_score": 11
+    }
+   },
+   {
+    "match_date": "2026-10-27",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Alex W",
+     "Matt",
+     "Duncan"
+    ],
+    "colours": [
+     "Mark",
+     "Ste",
+     "Joe",
+     "Tom W",
+     "Paul G"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 9,
+     "colours_score": 9
+    }
+   },
+   {
+    "match_date": "2026-11-03",
+    "whites": [
+     "Tony",
+     "Tom W",
+     "Carl",
+     "Paul G",
+     "Joe",
+     "Duncan"
+    ],
+    "colours": [
+     "Jon C",
+     "Matt",
+     "Colin",
+     "Alex P",
+     "Alex W",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 9,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-11-10",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Ste",
+     "Matt",
+     "Tom H",
+     "Mitch"
+    ],
+    "colours": [
+     "Alex P",
+     "Carl",
+     "Joe",
+     "Tom W",
+     "Alex W",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 9,
+     "colours_score": 13
+    }
+   },
+   {
+    "match_date": "2026-11-17",
+    "whites": [
+     "Tony",
+     "Colin",
+     "Tom H",
+     "Aaron",
+     "Paul G",
+     "Alex W"
+    ],
+    "colours": [
+     "Jon C",
+     "Carl",
+     "Joe",
+     "Tom W",
+     "Alex P",
+     "Jon G"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 9,
+     "colours_score": 11
+    }
+   },
+   {
+    "match_date": "2026-12-01",
+    "whites": [
+     "Tony",
+     "Aaron",
+     "Tom H",
+     "Paul G",
+     "Matt",
+     "Shrav",
+     "Jon G"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Carl",
+     "Joe",
+     "Alex P",
+     "Alex W"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 5,
+     "colours_score": 16
+    }
+   },
+   {
+    "match_date": "2026-12-08",
+    "whites": [
+     "Shrav",
+     "Carl",
+     "Joe",
+     "Tom H",
+     "Matt",
+     "Tony"
+    ],
+    "colours": [
+     "Jon C",
+     "Colin",
+     "Alex W",
+     "Ste",
+     "Alex P",
+     "Mark"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 12,
+     "colours_score": 10
+    }
+   },
+   {
+    "match_date": "2026-12-15",
+    "whites": [
+     "Carl",
+     "Colin",
+     "Duncan",
+     "Shrav",
+     "Tom W",
+     "Tony"
+    ],
+    "colours": [
+     "Alex W",
+     "Joe",
+     "Jon C",
+     "Mark",
+     "Matt",
+     "Tom H"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 7,
+     "colours_score": 8
+    }
+   }
+  ],
+  "adjustments": {
+   "schema_version": 2,
+   "season": 2026,
+   "description": "Corrections to the league table for a season. From from_date, each listed player gets the extra wins and draws below. League points are 3 per win plus 1 per draw. Tony's table has an arithmetic error: it counts one draw as a win for Colin and Alex W.",
+   "from_date": "2026-12-08",
+   "players": {
+    "Colin": {
+     "wins": 1,
+     "draws": -1
+    },
+    "Alex W": {
+     "wins": 1,
+     "draws": -1
+    }
+   },
+   "league_note": "* From match 44 (8 Dec) onward, Colin and Alex W include the figures from Tony's published table: one more win and one fewer draw each (after match 44: Colin 20 wins, 6 draws, 66 points; Alex W 16 wins, 5 draws, 53 points). Tony's table has an arithmetic error: it counts one draw as a win for each of them. The match data from the chat gives Colin 19 wins, 7 draws, 64 points and Alex W 15 wins, 6 draws, 51 points. Earlier matches use the chat data.",
+   "race_note": "Colin and Alex W include Tony's table adjustment from match 44."
+  },
+  "checksum": "40b9bb5dd73cd733228fcf2fe2b4d6e4dab7913792b89aeb6064367c9818bc83",
+  "stored": "40b9bb5dd73cd733228fcf2fe2b4d6e4dab7913792b89aeb6064367c9818bc83"
+ },
+ {
+  "name": "season 2027",
+  "matches": [],
+  "adjustments": null,
+  "checksum": "97c6d0665d2138bc268fa7a91a46613d8e2780418b933a8bb9318fd34f145624",
+  "stored": null
+ },
+ {
+  "name": "edge: empty",
+  "matches": [],
+  "adjustments": null,
+  "checksum": "97c6d0665d2138bc268fa7a91a46613d8e2780418b933a8bb9318fd34f145624",
+  "stored": null
+ },
+ {
+  "name": "edge: text escapes",
+  "matches": [
+   {
+    "b": "quote \" back \\ slash / tab \t nl \n cr \r bs \b ff \f ctl \u0001 del ",
+    "a": 1
+   }
+  ],
+  "adjustments": null,
+  "checksum": "e06dffe09199c432e1c0e7adcbeaa2745f557cb94aeaa68996d2d9819b90d7dc",
+  "stored": null
+ },
+ {
+  "name": "edge: non-ASCII text",
+  "matches": [
+   {
+    "n": "Zoë é 中 😀 <&>'"
+   }
+  ],
+  "adjustments": {
+   "x": "café"
+  },
+  "checksum": "8191a16c02e75c1b9edd540a137b7579fd5c58850cced52ac4ab9cd51b8adfc8",
+  "stored": null
+ },
+ {
+  "name": "edge: key order and nesting",
+  "matches": [
+   {
+    "z": {
+     "b": [
+      3,
+      2,
+      {
+       "y": null,
+       "x": true
+      }
+     ],
+     "a": false
+    },
+    "a": 0
+   }
+  ],
+  "adjustments": {
+   "k": {
+    "b": 1,
+    "a": 2
+   }
+  },
+  "checksum": "f931cecac7747de25390e812374b31eaa4eff2e5fd5f121d2eb24a1590286075",
+  "stored": null
+ },
+ {
+  "name": "edge: numbers",
+  "matches": [
+   {
+    "i": 0,
+    "n": -5,
+    "big": 12345678901,
+    "f": 1.5,
+    "g": 0.1
+   }
+  ],
+  "adjustments": null,
+  "checksum": "9d83d0e24decfdda71d48f423745a2e58c6d93ad476009d493ce918726035fe9",
+  "stored": null
+ }
+]

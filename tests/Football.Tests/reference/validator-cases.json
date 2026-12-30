@@ -1,0 +1,5767 @@
+[
+ {
+  "kind": "validate",
+  "name": "good data",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "good data, no player list",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": null,
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "wrong schema version",
+  "meta": {
+   "schema_version": 1,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "schema_version must be 2, found 1."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "schema version missing",
+  "meta": {
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "schema_version must be 2, found None."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "schema version is text",
+  "meta": {
+   "schema_version": "two",
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "schema_version must be 2, found 'two'."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "season is text",
+  "meta": {
+   "schema_version": 2,
+   "season": "2026"
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "season must be a whole number such as 2026."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "season missing",
+  "meta": {
+   "schema_version": 2
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "season must be a whole number such as 2026."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "player list has a repeated name",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   },
+   {
+    "name": "ann"
+   }
+  ],
+  "errors": [
+   "Player list: the name \"ann\" is used twice (also \"Ann\")."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "match is not an object",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   "x"
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (?): must be an object."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "match is missing keys",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06"
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): missing \"whites\".",
+   "Match 1 (2026-01-06): missing \"colours\".",
+   "Match 1 (2026-01-06): missing \"result\".",
+   "Match 1 (2026-01-06): whites must be a list of at least one player name.",
+   "Match 1 (2026-01-06): colours must be a list of at least one player name.",
+   "Match 1 (2026-01-06): result must be an object."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "bad date text",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "6 Jan",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (6 Jan): match_date must be a date like 2026-03-31."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "date in another year",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2025-12-30",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2025-12-30): the date is not in season 2026."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "not a Tuesday",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-07",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": [
+   "Match 1 (2026-01-07): Wednesday is not a Tuesday."
+  ]
+ },
+ {
+  "kind": "validate",
+  "name": "same date twice",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 2 (2026-01-06): another match has the same date.",
+   "Match 2 (2026-01-06): matches must be in date order, oldest first."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "dates out of order",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 2 (2026-01-06): matches must be in date order, oldest first."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "team is empty",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): whites must be a list of at least one player name."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "team is not a list",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": "Eve",
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): colours must be a list of at least one player name."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "team has a blank name",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     ""
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): whites must be a list of at least one player name."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "player twice in a team",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Ann",
+     "Bob",
+     "Cat"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): a player is listed twice in whites."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "player on both teams",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Ann",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): on both teams: Ann."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "player spelled differently",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): \"ann\" is spelled differently from the player \"Ann\". Use that spelling."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "player not in the list",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Zed",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): \"Zed\" is not in data/players.json. Add the player with football add-player."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "small teams",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob"
+    ],
+    "colours": [
+     "Eve",
+     "Fay"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": [
+   "Match 1 (2026-01-06): whites has 2 players, which is unusual.",
+   "Match 1 (2026-01-06): colours has 2 players, which is unusual."
+  ]
+ },
+ {
+  "kind": "validate",
+  "name": "big teams",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan",
+     "Ian",
+     "Jon",
+     "Kim",
+     "Lee",
+     "Gus"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": [
+   "Match 1 (2026-01-06): whites has 9 players, which is unusual.",
+   "Match 1 (2026-01-06): the teams have very different sizes (9 v 3)."
+  ]
+ },
+ {
+  "kind": "validate",
+  "name": "teams of different size",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan",
+     "Ian",
+     "Jon"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": [
+   "Match 1 (2026-01-06): the teams have very different sizes (6 v 3)."
+  ]
+ },
+ {
+  "kind": "validate",
+  "name": "result is not an object",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": "Whites"
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): result must be an object."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "result is missing",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ]
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): missing \"result\".",
+   "Match 1 (2026-01-06): result must be an object."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "bad winner",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Reds",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): winner must be Whites, Colours or Draw."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "one score only",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): give both scores or neither."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "no scores",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": null,
+     "colours_score": null
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "score is a fraction",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5.5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): scores must be whole numbers, 0 or more."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "score is negative",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": -1,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): scores must be whole numbers, 0 or more."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "score is a boolean",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": true,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): scores must be whole numbers, 0 or more."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "score is text",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": "5",
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): scores must be whole numbers, 0 or more."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "score disagrees with winner",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): the score 5-3 does not agree with the winner \"Colours\"."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "draw with different scores",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 4
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 3 (2026-01-20): the score 3-4 does not agree with the winner \"Draw\"."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "whites win with equal scores",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 5
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "Match 1 (2026-01-06): the score 5-5 does not agree with the winner \"Whites\"."
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "validate",
+  "name": "no matches",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments good",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "kind": "adjustments",
+  "name": "no adjustments",
+  "adjustments": null,
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments wrong season",
+  "adjustments": {
+   "season": 2025,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: season must be 2026."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments bad date",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "soon",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: from_date must be a date in 2026."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments date in another year",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2025-01-07",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: from_date must be a date in 2026."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments date after the last match",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-12-29",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: no match on or after from_date."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments unknown player",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Zed": {
+     "wins": 1,
+     "draws": 0
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: \"Zed\" is not in data/players.json."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments bad numbers",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1.5,
+     "draws": "x"
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: \"Ann\" needs whole numbers for wins and draws."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments player not an object",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": 3
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: \"Ann\" needs whole numbers for wins and draws."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments notes are not text",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   },
+   "league_note": 3,
+   "race_note": [
+    "x"
+   ]
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": [
+   "adjustments.json: league_note must be text.",
+   "adjustments.json: race_note must be text."
+  ]
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments good notes",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   },
+   "league_note": "x",
+   "race_note": "y"
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": [
+   {
+    "name": "Ann"
+   },
+   {
+    "name": "Bob"
+   },
+   {
+    "name": "Cat"
+   },
+   {
+    "name": "Dan"
+   },
+   {
+    "name": "Eve"
+   },
+   {
+    "name": "Fay"
+   },
+   {
+    "name": "Gus"
+   },
+   {
+    "name": "Hal"
+   },
+   {
+    "name": "Ian"
+   },
+   {
+    "name": "Jon"
+   },
+   {
+    "name": "Kim"
+   },
+   {
+    "name": "Lee"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "kind": "adjustments",
+  "name": "adjustments no player list",
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Zed": {
+     "wins": 1,
+     "draws": 0
+    }
+   }
+  },
+  "season": "2026",
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "players": null,
+  "errors": []
+ },
+ {
+  "kind": "lock",
+  "name": "lock matches: unchanged",
+  "season": "2026",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026,
+   "locked": true,
+   "lock_checksum": "e77a4cc3b3648fe4ef6450d49b6a47482c00b17529c2dd638da36ed380a79302"
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "adjustments": null,
+  "errors": []
+ },
+ {
+  "kind": "lock",
+  "name": "lock matches: changed",
+  "season": "2026",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026,
+   "locked": true,
+   "lock_checksum": "e77a4cc3b3648fe4ef6450d49b6a47482c00b17529c2dd638da36ed380a79302"
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 9,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "adjustments": null,
+  "errors": [
+   "Season 2026 is locked, but its matches or adjustments.json changed. Undo the change. To change a locked season on purpose, run football lock 2026 --unlock first."
+  ]
+ },
+ {
+  "kind": "lock",
+  "name": "lock with adjustments: unchanged",
+  "season": "2026",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026,
+   "locked": true,
+   "lock_checksum": "f401985a80f0aab3dcf731324e630da0f59a840cfe1a365a86ef6851e461d995"
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "errors": []
+ },
+ {
+  "kind": "lock",
+  "name": "lock with adjustments: changed",
+  "season": "2026",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026,
+   "locked": true,
+   "lock_checksum": "f401985a80f0aab3dcf731324e630da0f59a840cfe1a365a86ef6851e461d995"
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 9,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "adjustments": {
+   "season": 2026,
+   "from_date": "2026-01-13",
+   "players": {
+    "Ann": {
+     "wins": 1,
+     "draws": -1
+    }
+   }
+  },
+  "errors": [
+   "Season 2026 is locked, but its matches or adjustments.json changed. Undo the change. To change a locked season on purpose, run football lock 2026 --unlock first."
+  ]
+ },
+ {
+  "kind": "lock",
+  "name": "not locked",
+  "season": "2026",
+  "meta": {
+   "schema_version": 2,
+   "season": 2026
+  },
+  "matches": [
+   {
+    "match_date": "2026-01-06",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Whites",
+     "whites_score": 5,
+     "colours_score": 3
+    }
+   },
+   {
+    "match_date": "2026-01-13",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Colours",
+     "whites_score": 2,
+     "colours_score": 4
+    }
+   },
+   {
+    "match_date": "2026-01-20",
+    "whites": [
+     "Ann",
+     "Bob",
+     "Cat",
+     "Dan"
+    ],
+    "colours": [
+     "Eve",
+     "Fay",
+     "Gus",
+     "Hal"
+    ],
+    "result": {
+     "winner": "Draw",
+     "whites_score": 3,
+     "colours_score": 3
+    }
+   }
+  ],
+  "adjustments": null,
+  "errors": []
+ }
+]
