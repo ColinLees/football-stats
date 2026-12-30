@@ -2,10 +2,9 @@
     "schema_version": 2,
     "season": 2026,
     "locked": true,
-    "lock_checksum": "c83b5a8f3c8a4096637a2f119b87f739bdf28e9e5d4f39c7add4cc627681250a",
+    "lock_checksum": "304b771cca12bf20b898c020301b59379a0cf4672da983cbaae4676812f80e4d",
     "matches": [
         {
-            "team_sheet_date": "2026-01-09",
             "match_date": "2026-01-13",
             "whites": [
                 "Tony",
@@ -27,12 +26,10 @@
                 "winner": "Whites",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-01-16",
             "match_date": "2026-01-20",
             "whites": [
                 "Tony",
@@ -54,12 +51,10 @@
                 "winner": "Whites",
                 "whites_score": 15,
                 "colours_score": 13,
-                "raw_text": "15 -13 win whites scraped home.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-01-26",
             "match_date": "2026-01-27",
             "whites": [
                 "Tony",
@@ -81,12 +76,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": "Colours scraped home a stuffy win.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-02-03",
             "match_date": "2026-02-03",
             "whites": [
                 "Tony",
@@ -108,13 +101,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
-            },
-            "notes": "Teams were 6 v 5 until Matt stepped in to make 6 v 6."
+            }
         },
         {
-            "team_sheet_date": "2026-02-09",
             "match_date": "2026-02-10",
             "whites": [
                 "Tony",
@@ -136,12 +126,10 @@
                 "winner": "Colours",
                 "whites_score": 5,
                 "colours_score": 7,
-                "raw_text": "Good close game  7-5 colours ..thanks for retrieving balls Tom",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-02-16",
             "match_date": "2026-02-17",
             "whites": [
                 "Tony",
@@ -163,12 +151,10 @@
                 "winner": "Colours",
                 "whites_score": 2,
                 "colours_score": 8,
-                "raw_text": "Sorry rubbish teams tonight.  Colours won in a canter 8-2",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-02-20",
             "match_date": "2026-02-24",
             "whites": [
                 "Tony",
@@ -190,12 +176,10 @@
                 "winner": "Colours",
                 "whites_score": 6,
                 "colours_score": 10,
-                "raw_text": "Great game until last 5 minutes.  Went from 6 all to 10-6 to the colours.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-02-27",
             "match_date": "2026-03-03",
             "whites": [
                 "Tony",
@@ -217,12 +201,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-03-06",
             "match_date": "2026-03-10",
             "whites": [
                 "Tony",
@@ -244,12 +226,10 @@
                 "winner": "Whites",
                 "whites_score": 4,
                 "colours_score": 3,
-                "raw_text": "Closest ever game. Whites scraped a 4-3:win.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-03-13",
             "match_date": "2026-03-17",
             "whites": [
                 "Tony",
@@ -271,12 +251,10 @@
                 "winner": "Whites",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-03-23",
             "match_date": "2026-03-24",
             "whites": [
                 "Tony",
@@ -298,12 +276,10 @@
                 "winner": "Colours",
                 "whites_score": 4,
                 "colours_score": 8,
-                "raw_text": "Another nail biter 8-4 to the lucky colours.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-03-30",
             "match_date": "2026-03-31",
             "whites": [
                 "Tony",
@@ -325,13 +301,10 @@
                 "winner": "Draw",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
-            },
-            "notes": "Revised on the day: Ian replaced Tom W (dropped out); Matt and Mitch swapped sides."
+            }
         },
         {
-            "team_sheet_date": "2026-04-07",
             "match_date": "2026-04-07",
             "whites": [
                 "Tony",
@@ -353,13 +326,10 @@
                 "winner": "Whites",
                 "whites_score": 11,
                 "colours_score": 9,
-                "raw_text": "Close game 11 9 to team whites. Claiming late win.",
                 "source": "chat"
-            },
-            "notes": "Revised sides on the day after Joe dropped out and Ian came in."
+            }
         },
         {
-            "team_sheet_date": "2026-04-13",
             "match_date": "2026-04-14",
             "whites": [
                 "Alex P",
@@ -381,12 +351,10 @@
                 "winner": "Whites",
                 "whites_score": 8,
                 "colours_score": 6,
-                "raw_text": "So whites won 8-6",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-04-27",
             "match_date": "2026-04-28",
             "whites": [
                 "Tony",
@@ -408,12 +376,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-05-05",
             "match_date": "2026-05-05",
             "whites": [
                 "Jon C",
@@ -434,13 +400,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
-            },
-            "notes": "6 v 5."
+            }
         },
         {
-            "team_sheet_date": "2026-05-12",
             "match_date": "2026-05-12",
             "whites": [
                 "Tony",
@@ -462,12 +425,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-06-01",
             "match_date": "2026-06-02",
             "whites": [
                 "Tony",
@@ -489,12 +450,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-06-05",
             "match_date": "2026-06-09",
             "whites": [
                 "Tony",
@@ -516,12 +475,10 @@
                 "winner": "Colours",
                 "whites_score": 11,
                 "colours_score": 12,
-                "raw_text": "Close 12-11 win to the colours.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-06-15",
             "match_date": "2026-06-16",
             "whites": [
                 "Tony",
@@ -543,12 +500,10 @@
                 "winner": "Draw",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": "Very close draw good game",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-06-23",
             "match_date": "2026-06-23",
             "whites": [
                 "Tony",
@@ -570,12 +525,10 @@
                 "winner": "Whites",
                 "whites_score": 11,
                 "colours_score": 10,
-                "raw_text": "In too good close game 11-10 to the whites",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-06-30",
             "match_date": "2026-06-30",
             "whites": [
                 "Tony",
@@ -597,12 +550,10 @@
                 "winner": "Whites",
                 "whites_score": 12,
                 "colours_score": 8,
-                "raw_text": "12 8 win to the whites.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-07-07",
             "match_date": "2026-07-07",
             "whites": [
                 "Tony",
@@ -624,12 +575,10 @@
                 "winner": "Colours",
                 "whites_score": 8,
                 "colours_score": 10,
-                "raw_text": "Close game 8 all until 2 late Argentinian type goals. 10 - 8 to the colours",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-07-10",
             "match_date": "2026-07-14",
             "whites": [
                 "Tony",
@@ -651,12 +600,10 @@
                 "winner": "Whites",
                 "whites_score": 8,
                 "colours_score": 7,
-                "raw_text": "Another close one 8-7 to the whites..",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-07-21",
             "match_date": "2026-07-21",
             "whites": [
                 "Tony",
@@ -678,12 +625,10 @@
                 "winner": "Colours",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": "Colours win table out tomorrow",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-07-26",
             "match_date": "2026-07-28",
             "whites": [
                 "Tony",
@@ -705,12 +650,10 @@
                 "winner": "Draw",
                 "whites_score": null,
                 "colours_score": null,
-                "raw_text": null,
                 "source": "inferred"
             }
         },
         {
-            "team_sheet_date": "2026-07-31",
             "match_date": "2026-08-04",
             "whites": [
                 "Tony",
@@ -732,12 +675,10 @@
                 "winner": "Draw",
                 "whites_score": 7,
                 "colours_score": 7,
-                "raw_text": "Close 7-7 draw in a deluge ..",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-08-09",
             "match_date": "2026-08-11",
             "whites": [
                 "Tony",
@@ -759,12 +700,10 @@
                 "winner": "Draw",
                 "whites_score": 7,
                 "colours_score": 7,
-                "raw_text": "Players in next week pls. After a 7-7 draw again last night",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-08-18",
             "match_date": "2026-08-18",
             "whites": [
                 "Tony",
@@ -786,12 +725,10 @@
                 "winner": "Whites",
                 "whites_score": 12,
                 "colours_score": 9,
-                "raw_text": "Close 12-9 whites win",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-08-25",
             "match_date": "2026-08-25",
             "whites": [
                 "Tony",
@@ -813,12 +750,10 @@
                 "winner": "Colours",
                 "whites_score": 8,
                 "colours_score": 12,
-                "raw_text": "Close game colours stormed ahead last 15 mins to seal 12 -8 victory.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-09-01",
             "match_date": "2026-09-01",
             "whites": [
                 "Tony",
@@ -840,12 +775,10 @@
                 "winner": "Whites",
                 "whites_score": 11,
                 "colours_score": 8,
-                "raw_text": "11-8 to a rare whites win.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-09-07",
             "match_date": "2026-09-08",
             "whites": [
                 "Tony",
@@ -867,13 +800,10 @@
                 "winner": "Colours",
                 "whites_score": 5,
                 "colours_score": 10,
-                "raw_text": "10-5 colours win.  Super sub edged it",
                 "source": "chat"
-            },
-            "notes": "Ste replaced Aaron (who couldn't get there in time) on the day."
+            }
         },
         {
-            "team_sheet_date": "2026-09-14",
             "match_date": "2026-09-15",
             "whites": [
                 "Tony",
@@ -895,12 +825,10 @@
                 "winner": "Whites",
                 "whites_score": 15,
                 "colours_score": 10,
-                "raw_text": "Whites 15 - 10 win",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-09-21",
             "match_date": "2026-09-22",
             "whites": [
                 "Tony",
@@ -922,12 +850,10 @@
                 "winner": "Whites",
                 "whites_score": 12,
                 "colours_score": 9,
-                "raw_text": "12 - 9 whites win.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-09-28",
             "match_date": "2026-09-29",
             "whites": [
                 "Tony",
@@ -949,12 +875,10 @@
                 "winner": "Colours",
                 "whites_score": 9,
                 "colours_score": 11,
-                "raw_text": "Close game colours pinched it late 11-9.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-10-06",
             "match_date": "2026-10-06",
             "whites": [
                 "Tony",
@@ -978,13 +902,10 @@
                 "winner": "Draw",
                 "whites_score": 6,
                 "colours_score": 6,
-                "raw_text": "Strange game ended up 6 all.",
                 "source": "chat"
-            },
-            "notes": "7 a side."
+            }
         },
         {
-            "team_sheet_date": "2026-10-10",
             "match_date": "2026-10-13",
             "whites": [
                 "Tony",
@@ -1006,12 +927,10 @@
                 "winner": "Colours",
                 "whites_score": 3,
                 "colours_score": 5,
-                "raw_text": "5-3 colours win. Low scoring game.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-10-20",
             "match_date": "2026-10-20",
             "whites": [
                 "Tony",
@@ -1031,13 +950,10 @@
                 "winner": "Whites",
                 "whites_score": 13,
                 "colours_score": 11,
-                "raw_text": "Whites nicked it 13-11 late on.",
                 "source": "chat"
-            },
-            "notes": "5 a side."
+            }
         },
         {
-            "team_sheet_date": "2026-10-26",
             "match_date": "2026-10-27",
             "whites": [
                 "Tony",
@@ -1057,13 +973,10 @@
                 "winner": "Draw",
                 "whites_score": 9,
                 "colours_score": 9,
-                "raw_text": "Close 9-9 draw last night.",
                 "source": "chat"
-            },
-            "notes": "5 a side. Mark replaced Paul B (dropped out) on colours."
+            }
         },
         {
-            "team_sheet_date": "2026-11-02",
             "match_date": "2026-11-03",
             "whites": [
                 "Tony",
@@ -1085,12 +998,10 @@
                 "winner": "Colours",
                 "whites_score": 9,
                 "colours_score": 10,
-                "raw_text": "10-9 to colours.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-11-10",
             "match_date": "2026-11-10",
             "whites": [
                 "Tony",
@@ -1112,12 +1023,10 @@
                 "winner": "Colours",
                 "whites_score": 9,
                 "colours_score": 13,
-                "raw_text": "13-9 to colours",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-11-16",
             "match_date": "2026-11-17",
             "whites": [
                 "Tony",
@@ -1139,12 +1048,10 @@
                 "winner": "Colours",
                 "whites_score": 9,
                 "colours_score": 11,
-                "raw_text": "11-9 win to the colours.",
                 "source": "chat"
             }
         },
         {
-            "team_sheet_date": "2026-12-01",
             "match_date": "2026-12-01",
             "whites": [
                 "Tony",
@@ -1167,13 +1074,10 @@
                 "winner": "Colours",
                 "whites_score": 5,
                 "colours_score": 16,
-                "raw_text": "Total performance by the 6 v the 7 Destroyed 16-5",
                 "source": "chat"
-            },
-            "notes": "6 v 7 (Tom W and Duncan dropped out on the day); Alex W moved to colours and Aaron to whites."
+            }
         },
         {
-            "team_sheet_date": "2026-12-07",
             "match_date": "2026-12-08",
             "whites": [
                 "Shrav",
@@ -1195,13 +1099,10 @@
                 "winner": "Whites",
                 "whites_score": 12,
                 "colours_score": 10,
-                "raw_text": "12-10 to whites...",
                 "source": "chat"
-            },
-            "notes": "Tony and Mark were added on the day, 6 a side."
+            }
         },
         {
-            "team_sheet_date": "2026-12-15",
             "match_date": "2026-12-15",
             "whites": [
                 "Carl",
@@ -1223,10 +1124,8 @@
                 "winner": "Colours",
                 "whites_score": 7,
                 "colours_score": 8,
-                "raw_text": null,
                 "source": "manual"
-            },
-            "notes": "Added in the app."
+            }
         }
     ]
 }

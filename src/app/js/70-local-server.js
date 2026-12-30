@@ -53,11 +53,11 @@ $('mf').addEventListener('submit',e=>{
   if(win==='Whites'&&wsn<=csn)return say('Whites won, so the Whites score must be higher.','err');
   if(win==='Colours'&&csn<=wsn)return say('Colours won, so the Colours score must be higher.','err');
  }
- added.push({team_sheet_date:date,match_date:date,whites:w,colours:c,
-  result:{winner:win,whites_score:wsn,colours_score:csn,raw_text:null,source:'manual'},notes:$('nt').value.trim()||'Added in the app.'});
+ added.push({match_date:date,whites:w,colours:c,
+  result:{winner:win,whites_score:wsn,colours_score:csn,source:'manual'}});
  save();
  Object.keys(sel).forEach(k=>delete sel[k]);extra=[];
- $('ws').value='';$('cs').value='';$('nt').value='';document.querySelectorAll('input[name=win]').forEach(r=>r.checked=false);
+ $('ws').value='';$('cs').value='';document.querySelectorAll('input[name=win]').forEach(r=>r.checked=false);
  $('md').value=nextDate();
  drawPlayers();drawAdded();refreshPages();
  const newP=w.concat(c).filter(p=>PLAYERS.indexOf(p)<0);

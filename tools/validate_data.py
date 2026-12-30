@@ -8,8 +8,8 @@ warnings or nothing. The build (tools/build_site.py) runs the same checks and st
 
 Data format (version 2), data/seasons/<season>/matches.json:
     {"schema_version": 2, "season": 2026, "matches": [ {match}, ... ]}
-A match has: team_sheet_date, match_date, whites, colours, result. It can also have notes (text).
-result has: winner (Whites, Colours or Draw), whites_score, colours_score, raw_text, source.
+A match has: match_date, whites, colours, result.
+result has: winner (Whites, Colours or Draw), whites_score, colours_score, source.
 source is "manual" (typed in by a person in the Add a game day tab; use this for new matches). Two more values are
 only for the old 2026 data: "chat" and "inferred". Do not use them for new matches.
 The match date is unique, so it is also the id of the match.
@@ -141,13 +141,10 @@ def validate(meta, matches, players=None):
         if not isinstance(m, dict):
             E('%s: must be an object.' % tag)
             continue
-        for k in ('team_sheet_date', 'match_date', 'whites', 'colours', 'result'):
+        for k in ('match_date', 'whites', 'colours', 'result'):
             if k not in m:
                 E('%s: missing "%s".' % (tag, k))
-        if 'notes' in m and not isinstance(m['notes'], str):
-            E('%s: notes must be text.' % tag)
         d = parse_date(m.get('match_date'))
-        s = parse_date(m.get('team_sheet_date'))
         if d is None:
             E('%s: match_date must be a date like 2026-03-31.' % tag)
         else:
@@ -161,10 +158,6 @@ def validate(meta, matches, players=None):
             if prev is not None and m['match_date'] <= prev:
                 E('%s: matches must be in date order, oldest first.' % tag)
             prev = m['match_date']
-            if s is not None and s > d:
-                E('%s: team_sheet_date is after match_date.' % tag)
-        if m.get('team_sheet_date') is not None and s is None:
-            E('%s: team_sheet_date must be a date like 2026-03-31.' % tag)
 
         teams = {}
         for side in ('whites', 'colours'):

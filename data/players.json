@@ -1,23 +1,20 @@
 {
   "schema_version": 1,
-  "description": "Every player who has played. \"name\" is the one spelling used in the match data. \"aliases\" are other spellings seen in the chat. \"active\" is set by hand: true means the player played in the last 10 matches when the list was made.",
+  "description": "Every player who has played. \"name\" is the one spelling used in the match data. \"aliases\" are other spellings seen in the chat.",
   "players": [
     {
       "name": "Colin",
       "aliases": [
         "Col"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Tony",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Carl",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Alex W",
@@ -25,46 +22,39 @@
         "Alex",
         "Alex of old",
         "Old Alex"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Joe",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Jon G",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Matt",
       "aliases": [
         "Matt old"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Tom W",
       "aliases": [
         "Tommy"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Jon C",
       "aliases": [
         "Jonc"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Shrav",
       "aliases": [
         "Sharav"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Alex P",
@@ -72,83 +62,65 @@
         "New Alex",
         "Alex new",
         "Alex p"
-      ],
-      "active": true,
-      "note": "First played on 3 Feb 2026 as a guest of Jon G."
+      ]
     },
     {
       "name": "Mitch",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Ste",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Aaron",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Paul B",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Tom H",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Duncan",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Paul G",
       "aliases": [
         "Paul Garratt"
-      ],
-      "active": true
+      ]
     },
     {
       "name": "Ian",
-      "aliases": [],
-      "active": false
+      "aliases": []
     },
     {
       "name": "Chris",
-      "aliases": [],
-      "active": false
+      "aliases": []
     },
     {
       "name": "James",
-      "aliases": [],
-      "active": false,
-      "note": "Guest of Jon G on 3 Feb 2026."
+      "aliases": []
     },
     {
       "name": "Mark",
-      "aliases": [],
-      "active": true
+      "aliases": []
     },
     {
       "name": "Kieran",
-      "aliases": [],
-      "active": false
+      "aliases": []
     },
     {
       "name": "Matt new",
-      "aliases": [],
-      "active": false,
-      "note": "A different person from Matt. Played one game on 1 Sep 2026. He is not in Tony's table."
+      "aliases": []
     },
     {
       "name": "Sam",
-      "aliases": [],
-      "active": false
+      "aliases": []
     }
   ]
 }

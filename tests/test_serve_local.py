@@ -73,9 +73,8 @@ class ServeLocalTests(unittest.TestCase):
         return json.loads((self.work / 'data/seasons/2026/matches.json').read_text(encoding='utf-8'))['matches']
 
     def new_match(self, date, **kw):
-        m = {'team_sheet_date': date, 'match_date': date, 'whites': ['Tony', 'Matt'], 'colours': ['Colin', 'Carl'],
-             'result': {'winner': 'Whites', 'whites_score': 5, 'colours_score': 3, 'raw_text': None, 'inferred': False},
-             'notes': 'Added in the app.'}
+        m = {'match_date': date, 'whites': ['Tony', 'Matt'], 'colours': ['Colin', 'Carl'],
+             'result': {'winner': 'Whites', 'whites_score': 5, 'colours_score': 3, 'inferred': False}}
         m.update(kw)
         return m
 

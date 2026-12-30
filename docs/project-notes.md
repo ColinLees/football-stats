@@ -14,7 +14,6 @@ What the project builds:
 2. A set of pages: a player league table with a match-by-match dropdown, a title race chart, a teammate heat map and a player profile.
 3. One combined page, `dist/index.html`, with eight tabs. It holds the four single pages and more tabs: Match predictor, Team picker, Add a game day, and Settings.
 4. A public site on GitHub Pages with the four single pages.
-5. An Excel workbook with the heat maps and win % per pair (2026 only).
 
 ## 2. Project layout
 
@@ -37,8 +36,6 @@ public/                           generated, never committed: the public site
 docs/                             project-notes.md (this file)
 ```
 
-The workbook is built by `tools/build_workbook.py` and needs `pip install -r requirements.txt`.
-
 ## 3. Data model
 
 `data/seasons/<year>/matches.json` uses data format version 2. It is an object: `{"schema_version": 2, "season": 2026, "matches": [...]}`. The `matches` list holds the matches in date order. One match looks like this:
@@ -48,15 +45,14 @@ The workbook is built by `tools/build_workbook.py` and needs `pip install -r req
   "match_date": "2026-12-15",
   "whites":  ["Tony", "Colin", "Matt", "Shrav", "Alex P", "Joe"],
   "colours": ["Jon C", "Carl", "Ian", "Mitch", "Aaron", "Alex W"],
-  "result": {"winner": "Colours", "whites_score": 7, "colours_score": 8, "raw_text": null, "source": "manual"},
-  "notes": "Added in the app."
+  "result": {"winner": "Colours", "whites_score": 7, "colours_score": 8, "source": "manual"}
 }
 ```
 
 - `winner` is `"Whites"`, `"Colours"` or `"Draw"`. Scores are null when they are not known.
 - `source` says how the result got into the file. New matches use `manual` (a person typed it in the Add a game day tab). Older 2026 matches carry the label of the import.
 - The match date is unique. It is the id of the match. There is no separate id field.
-- `data/players.json` lists every known player with aliases, an `active` flag and a note. The validator rejects a name that is not in the list. Add a player with `python tools/add_player.py "Name"`.
+- `data/players.json` lists every known player with aliases. The validator rejects a name that is not in the list. Add a player with `python tools/add_player.py "Name"`.
 - The teams are the **final teams that played**, after substitutions.
 - Team sizes: normally 6 v 6. Other sizes are allowed.
 
@@ -72,15 +68,15 @@ One folder per year in `data/seasons/`. The newest season is the default page. A
 
 Table corrections for a season are in its `adjustments.json` (the build checks it). 2026 has one: Colin and Alex W each get one more win and one fewer draw from match 44 (8 Dec) onward. The league table and the title race show them with an asterisk and a footnote. The player profile and the heat map count the match data only.
 
-A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). A locked season cannot be edited, and the build and the server refuse changes to it. 2026 was locked on 16 Dec 2026 with 45 matches. `tools/build_workbook.py` works on 2026 only.
+A season can be locked with `tools/lock_season.py` (it adds `locked` and `lock_checksum` to `matches.json`). A locked season cannot be edited, and the build and the server refuse changes to it. 2026 was locked on 16 Dec 2026 with 45 matches.
 
 ## 5. Adding game data
 
-The owner adds game data in the app: the Add a game day tab and the local server (`python tools/serve_local.py`). The server writes `matches.json`, rebuilds, commits, and pushes if asked. The private chat export and phone number map, if present, stay in `private/` only as a record and are never published.
+The owner adds game data in the app: the Add a game day tab and the local server (`python tools/serve_local.py`). The server writes `matches.json`, rebuilds, commits, and pushes if asked.
 
 ## 6. Tools
 
-Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed. The workbook tool also needs `openpyxl` (`pip install -r requirements.txt`).
+Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed.
 
 | Tool | Purpose |
 |---|---|
@@ -89,7 +85,6 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 | `tools/serve_local.py` | Runs the app on `127.0.0.1` only. The Add tab gets Save buttons. The server adds new matches to `matches.json`, rebuilds, commits, and pushes if asked. It rejects a request that did not come from its own page. With `--public` it builds `public/` and serves it read only on port 8766, to preview the GitHub Pages site. Tests: `tests/test_serve_local.py`, on a copy of the project with a local git remote. |
 | `tools/add_player.py` | Adds a name to `data/players.json`. It refuses a name or alias that is already in use. |
 | `tests/` | Run `python -m unittest discover -s tests`. The tests cover the data, the build, and the JavaScript calculations (Node is needed for those). `tests/fixtures/matches-2026-44.json` is a frozen copy of the data for 44 matches. |
-| `tools/build_workbook.py` | Builds `dist/exports/player-combinations-2026.xlsx`. All counts are formulas over a `Match Data` sheet. The file has no stored values, so recalculate it in Excel or LibreOffice before use. |
 
 ## 7. The deliverables
 
@@ -104,7 +99,7 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 - **Player profile** (`src/pages/player-profile.html`): pick a player, or press the Profile link that shows when you hover a row in the league table. It shows the player's record, the team mates they played with most often (top 10, or all), and their win, draw and loss record against every other player (minimum games setting, default 3). Click a heading to sort, or a name to open that player. It counts the match data only, so Colin and Alex W differ from the league table by the correction, and the page says so. Public: yes.
 - **Settings**: changes how every tab looks and saves the choices in the browser (local storage key `tuesdayFootballSettings`). Appearance: same as the device, light, or dark. Colour theme: Pitch green (the default), Ocean blue, Sunset orange, Berry purple, Rose red, Slate grey, and High contrast. Chart and result colours: standard (green and red) or colour-blind friendly (blue and orange). A reset button restores the defaults. The combined page sets CSS variables (`--bg`, `--card`, `--bd`, `--fg`, `--mut`, `--h`, `--up`, `--dn` and others) on its own page and on the three iframes, so the original pages follow the choice. To add a theme, add an entry to `THEMES` in `src/app/index.template.html` with a light and a dark set of colours. Dark accent colours must work with white text on the league table points cells. The standalone pages keep their own default look.
 - **Teammate heat map**: grid of games on the same team (diagonal = games played), plus most and least frequent teammates among regulars. Hover for a pair.
-- **Add a game day**: a form with the date, the players on each team (the teams can be different sizes), the winner (Whites, Colours, or Draw), an optional score, and optional notes. It checks that the date is after the last match on file and not already used, that each team has a player, and that the score agrees with the winner. New players can be added by name.
+- **Add a game day**: a form with the date, the players on each team (the teams can be different sizes), the winner (Whites, Colours, or Draw), and an optional score. It checks that the date is after the last match on file and not already used, that each team has a player, and that the score agrees with the winner. New players can be added by name.
 
 **How the predictor works.** The code is in `src/app/js/40-predict-model.js` (the `// <predict>` block). Each player gets a rating. A team score is the sum of its player ratings, plus a fixed Whites v Colours effect. An ordered logistic model turns the score difference into three chances: Whites win, draw, Colours win. The ratings are fitted on all matches on file with a ridge penalty (lambda 8), so ratings stay small. The likely ranges are the 10th to 90th percentile of 40 refits on resampled matches.
 
@@ -113,8 +108,6 @@ Run every tool from any folder with `python tools/<name>.py`. Python 3 is needed
 **How added matches are stored.** They are saved in the browser (local storage) and are lost if the browser data is cleared. The "Export all matches (JSON)" button downloads the full dataset in the project format. To keep the matches in the project: save the export over `data/seasons/2026/matches.json`, then run `python tools/build_site.py`. Added matches have `source: "manual"`, and the note "Added in the app." unless you write one.
 
 **Standalone pages.** The four source pages still work alone. Their text "44 matches" is fixed in the page, so it is wrong after a rebuild with more matches. The combined page rewrites this text by itself.
-
-**Workbook** (sheets): Summary, Teammate Games (heat map), Win % Together (heat map; minimum games in cell B3, default 5), Pairs (212 pairs with record, filterable), Best & Worst Pairs (min 8 games, with two bar charts), Match Data (source of every formula).
 
 Sanity checks if you rebuild (44 matches): league table leaders are Colin 66*, Matt 65, Carl 62; top teammates are Carl and Joe (24 games), Colin and Alex W (23), Tony and Joe (22); lowest regular pair is Tony and Jon C (1 game together). The longest winning run is 6 games (Colin) and the longest unbeaten run is 10 games (Matt). Matt's team won 11 of 14 games against Tony's team.
 
@@ -131,11 +124,3 @@ Sanity checks if you rebuild (44 matches): league table leaders are Colin 66*, M
 - Game data is entered with the application, not imported.
 - 2026 is locked. Colin and Alex W show a correction in the league table (section 4).
 - The public site has four pages: Player league table, Title race, Player profile, Teammate heat map.
-
-**Still open**
-- Do goals matter enough to build goal difference for the matches that have scores?
-
-**Ideas not built yet**
-- Lucky charms: each player's win rate with and without a given teammate.
-- Season story: Whites v Colours balance, draws over time, goals per game, biggest result.
-- "Most improved" by month.

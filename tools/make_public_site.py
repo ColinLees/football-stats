@@ -3,7 +3,7 @@
 Usage (after python tools/build_site.py):
     python tools/make_public_site.py
 
-Only the league table and the teammate heat map are public. They hold no chat text and no notes.
+Only the league table and the teammate heat map are public. They hold no chat text.
 The combined page (dist/index.html) holds the full match data, so it is never published.
 Every season is published in its own folder (public/<year>/). The newest season is also in the main folder.
 """

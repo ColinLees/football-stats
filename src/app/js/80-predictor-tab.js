@@ -34,12 +34,6 @@ function predictRender(){
   '<div class="pleg"><span><span class="dot" style="background:var(--s2)"></span><b>Whites win '+W+'%</b> <span class="mu">(likely range '+rw[0]+' to '+rw[1]+'%)</span></span>'+
   '<span><span class="dot" style="background:var(--mut)"></span><b>Draw '+D+'%</b> <span class="mu">(range '+rd[0]+' to '+rd[1]+'%)</span></span>'+
   '<span><span class="dot" style="background:var(--s3)"></span><b>Colours win '+C+'%</b> <span class="mu">(likely range '+rc[0]+' to '+rc[1]+'%)</span></span></div></div>';
- const notes=[],bt=M.bt,unk=w.concat(c).filter(x=>!(M.G[x]>0)),few=w.concat(c).filter(x=>M.G[x]>0&&M.G[x]<5);
- if(w.length!==c.length)notes.push('The teams have different sizes ('+w.length+' v '+c.length+'). Only 5 past matches had uneven teams, so treat this result with extra care.');
- if(unk.length)notes.push('No history for '+unk.join(', ')+'. The model treats them as an average player.');
- if(few.length)notes.push('Fewer than 5 games: '+few.join(', ')+'.');
- if(noSkill)notes.unshift('Low confidence: on past matches this model did not beat the simple guess of always picking Colours. See the box below.');
- h+=notes.map(n=>'<p class="s" style="margin:0 0 6px">'+esc(n)+'</p>').join('');
  const rows=w.map(x=>[x,'Whites']).concat(c.map(x=>[x,'Colours'])).map(([x,t])=>({x,t,r:M.model.rating[x]||0,g:M.G[x]||0})).sort((a,b)=>b.r-a.r||cmp(a.x,b.x));
  h+='<details><summary>Player ratings used</summary><table class="st" style="margin-top:6px"><tr><th class="l">Player</th><th>Team</th><th>Games</th><th title="Positive means the team did better with this player">Rating</th></tr>'+
   rows.map(r=>'<tr><td class="l">'+esc(r.x)+'</td><td>'+r.t+'</td><td>'+r.g+'</td><td>'+(r.r>=0?'+':'')+r.r.toFixed(2)+'</td></tr>').join('')+

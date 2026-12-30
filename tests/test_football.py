@@ -45,7 +45,7 @@ def earlier_season(year, count=12):
     doc['matches'] = doc['matches'][:count]
     shift = datetime.timedelta(days=364 * (2026 - year))
     for m in doc['matches']:
-        for k in ('match_date', 'team_sheet_date'):
+        for k in ('match_date',):
             m[k] = (datetime.date.fromisoformat(m[k]) - shift).isoformat()
     return doc
 
@@ -122,7 +122,6 @@ class LockTests(unittest.TestCase):
         try:
             root = make_data_root(tmp, {2026: (LIVE, ADJ_FIXTURE)})
             doc = json.loads((root / 'seasons/2026/matches.json').read_text(encoding='utf-8'))
-            doc['matches'][3]['notes'] = 'edited by mistake'
             (root / 'seasons/2026/matches.json').write_text(json.dumps(doc), encoding='utf-8')
             run = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_site.py'),
                                   '--data-root', str(root), '--out', str(tmp / 'out')], capture_output=True, text=True)
@@ -247,7 +246,7 @@ class BuildTests(unittest.TestCase):
             # When the season gets its first match the upcoming marker goes away.
             first = json.loads(FIXTURE.read_text(encoding='utf-8'))
             first['season'] = 2027
-            first['matches'] = [dict(first['matches'][0], match_date='2027-01-12', team_sheet_date='2027-01-12')]
+            first['matches'] = [dict(first['matches'][0], match_date='2027-01-12')]
             first['matches'][0]['result']['source'] = 'manual'
             empty.write_text(json.dumps(first), encoding='utf-8')
             shutil.copy(empty, root / 'seasons' / '2027' / 'matches.json')

@@ -14,13 +14,6 @@ python tools/build_site.py
 
 This writes the site to `dist/`. Open `dist/index.html` in a browser. It works offline.
 
-To build the Excel workbook, install the extra package first:
-
-```powershell
-pip install -r requirements.txt
-python tools/build_workbook.py
-```
-
 ## Check the data and run the tests
 
 ```powershell
@@ -96,4 +89,3 @@ Without the server, press **Export this season (JSON)** and save the file over `
 ## Privacy
 
 The old chat export has phone numbers and personal messages. It must stay in `private/`. Do not publish it.
-Check the notes in `matches.json` for personal details before you publish the data.
