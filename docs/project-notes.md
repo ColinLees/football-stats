@@ -11,7 +11,7 @@ The 2026 season was imported from external data and corrected. It is locked. The
 What the project builds:
 
 1. A match-by-match JSON dataset for each season (2026: 45 matches, 25 players).
-2. A Blazor WebAssembly site (C#, .NET 10) with the pages: a player league table with a match-by-match menu, a title race chart, a teammate heat map and a player profile.
+2. A Blazor WebAssembly site (C#, .NET 11) with the pages: a player league table with a match-by-match menu, a title race chart, a teammate heat map and a player profile.
 3. Four more tabs that show only when the local server runs: Match predictor, Team picker, Add a game day, and Settings.
 4. A public site on GitHub Pages with the four public pages.
 
